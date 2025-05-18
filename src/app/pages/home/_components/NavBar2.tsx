@@ -14,7 +14,6 @@ const NavBar2 = () => {
         <ul className="list-none text-[20px] text-white flex flex-row justify-between items-center w-full ">
           <li className="flex flex-col items-start justify-start pb-2">
             <Link href={"/pages/home"} prefetch={true}>
-              {" "}
               <Image
                 alt="logo"
                 src={"/logo/vstocks2.png"}

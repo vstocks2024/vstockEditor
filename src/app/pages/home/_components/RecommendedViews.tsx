@@ -1,40 +1,45 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import React, { memo } from "react";
-import "@/app/globals.css";
+import "../../../globals.css";
 import Image from "next/image";
 import Link from "next/link";
 
-
 const RecommendedViews = () => {
-   return (
-    <div className="bg-[#F1F4FB] font-primary">
-      <div className="container mx-auto">
-        <div className="py-8 px-10 md:px-25 max-w-[1440px]">
-          <h2 className="text-center md:text-start  text-[#001A5B]  font-medium  not-italic text-nowrap text-[20px] sm:text-[22px] md:text-[24px] lg:text-[26px] xl:text-[28px]">
+  return (
+    <div className="bg-[#F1F4FB] font-primary pt-10">
+      <div className="flex flex-col justify-center items-center mx-[120px]">
+        <div className="w-full flex flex-row justify-center items-center">
+          <h2 className="text-center md:text-start text-[#001A5B]  font-medium  not-italic text-nowrap text-[20px] sm:text-[22px] md:text-[24px] lg:text-[26px] xl:text-[28px] w-full xl:max-w-[1111px] 2xl:max-w-[1440px]">
             Recommended to You
           </h2>
         </div>
-        <div className="flex flex-col m-1 p-1  justify-center items-center pb-6  px-8 md:flex-row md:space-x-8">
-          
-{/*             
+        <div className="w-full flex flex-row justify-center items-center mt-10">
+          <div className="flex flex-col xl:max-w-[1111px] 2xl:max-w-[1440px]  justify-center items-center pb-6   md:flex-row md:space-x-8">
+            {/*             
             <Link href={{pathname:"/"}}> 
             <img className="w-[264px] h-[188px] md:w-[557px] md:h-[395px] justify-self-center" src="/images/Navratri1.svg" alt=""/>
             </Link> */}
-            <Link className="" href={"/" }>
-            <div className="cursor-pointer flex flex-col items-center justify-center">
+            <Link
+              className="cursor-pointer flex flex-col items-center justify-center"
+              href={"/"}
+            >
               <video
                 muted
-                 autoPlay
-                className="w-[264px] h-[188px]  md:w-[557px] md:h-[395px] justify-self-center bg-no-repeat rounded-[15px]"
-                src="https://uqmdwdzmfmvegzpietkc.supabase.co/storage/v1/object/public/vstock.bucket.1/admin_animations/animation-2.mp4"
-              />
-              </div>
-            </Link> 
-          
-          <div className=" m-1 p-1 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-4">
-            <div className="">
-              <Link href={"/" }>
+                autoPlay
+                loop
+                playsInline
+                className="w-[264px]  md:w-[565px] aspect-video bg-cover  rounded-[20px]  justify-self-center"
+              >
+                <source
+                  src="https://uqmdwdzmfmvegzpietkc.supabase.co/storage/v1/object/public/vstock.bucket.1/admin_animations/animation-2.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </Link>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-4">
+              <Link href={"/pages/home"}>
                 <Image
                   width={264}
                   height={187.217}
@@ -43,9 +48,7 @@ const RecommendedViews = () => {
                   alt={""}
                 />
               </Link>
-            </div>
-            <div className="">
-              <Link href={"/" }>
+              <Link href={"/pages/home"}>
                 <Image
                   width={264}
                   height={187.217}
@@ -54,9 +57,8 @@ const RecommendedViews = () => {
                   alt={""}
                 />
               </Link>
-            </div>
-            <div className="">
-              <Link href={"/" }>
+
+              <Link href={"/"}>
                 <Image
                   width={264}
                   height={187.217}
@@ -65,9 +67,8 @@ const RecommendedViews = () => {
                   alt={""}
                 />
               </Link>
-            </div>
-            <div className="">
-              <Link href={"/" }>
+
+              <Link href={"/"}>
                 <Image
                   width={264}
                   height={187.217}

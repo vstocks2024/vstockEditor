@@ -7,7 +7,7 @@ import { useState } from "react";
 import {
   Exactly10Digits,
   Exactly6Digits,
-} from "@/functions/validations";
+} from "../../../../functions/validations";
 import { useRouter } from "next/navigation";
 
 const Login = () => {

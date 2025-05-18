@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { IoReorderThree } from "react-icons/io5";
 import NavBarLoginButton0 from "./NavBarLoginButton0";
+import SheetBar from "./SheetBar";
 
 const NavBar0 = () => {
   return (
@@ -10,7 +11,13 @@ const NavBar0 = () => {
       <nav className="flex flex-row items-center justify-center w-full">
         <ul className="list-none text-[20px] text-white flex flex-row justify-between items-center w-full ">
           <li className="flex flex-row items-start justify-between pb-2 gap-x-3">
-            <IoReorderThree fill="white" className="cursor-pointer" size={30} />
+            <SheetBar>
+              <IoReorderThree
+                fill="white"
+                className="cursor-pointer"
+                size={30}
+              />
+            </SheetBar>
             <Link href={"/pages/home"} prefetch>
               {" "}
               <Image
@@ -24,7 +31,6 @@ const NavBar0 = () => {
           <NavBarLoginButton0 />
         </ul>
       </nav>
-
     </div>
   );
 };

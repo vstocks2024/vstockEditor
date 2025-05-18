@@ -1,4 +1,4 @@
-import { TemplateMenuContextProvider } from '@/context/useTemplateMenu'
+import { TemplateMenuContextProvider } from '../../../../context/useTemplateMenu'
 import React from 'react'
 import TemplatesList from './TemplatesList'
 
