@@ -12,7 +12,7 @@ const NavBar2 = () => {
     <div className=" hidden xl:flex xl:flex-row items-center justify-center w-full">
       <nav className=" xl:flex xl:flex-row xl:items-center max-w-[1440px] xl:justify-center xl:w-full">
         <ul className="list-none text-[20px] text-white flex flex-row justify-between items-center w-full ">
-          <li className="flex flex-col items-start justify-start pb-2">
+          <li className="flex flex-col items-start justify-start mb-3">
             <Link href={"/pages/home"} prefetch={true}>
               <Image
                 alt="logo"

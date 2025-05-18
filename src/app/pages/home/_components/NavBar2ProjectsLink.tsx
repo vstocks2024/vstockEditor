@@ -12,7 +12,7 @@ const NavBar2ProjectsLink = () => {
   return (
     <li>
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
-        <Link href={"/pages/projects"}>My Projects</Link>
+        <Link href={"/pages/user/projects"}>My Projects</Link>
       ) : (
         <ProjectLinkLoginAlertBtn />
       )}

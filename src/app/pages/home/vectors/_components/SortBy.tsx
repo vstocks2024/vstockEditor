@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState, memo, useEffect } from "react";
+import React, { memo } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -16,17 +15,13 @@ import { MdKeyboardArrowDown } from "react-icons/md";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const SortBy = () => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const router = useRouter();
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const sp = new URLSearchParams(searchParams);
-    const [sortBy, setSortBy] = useState<string>(sp.get("sortby") ?? "");
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const router = useRouter();
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const sp = new URLSearchParams(searchParams);
 
-  useEffect(() => {
-
-  }, [sortBy]);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -41,28 +36,88 @@ const SortBy = () => {
           />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 bg-white">
+      <DropdownMenuContent className="w-56 bg-white border border-gray-300 p-2 text-[16px]">
         <DropdownMenuLabel className="font-primary">Sort By</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={sortBy} onValueChange={setSortBy}>
-          <DropdownMenuRadioItem  className="font-primary cursor-pointer" value="alpha">
-            <BsSortAlphaDown size={16} />
+        <DropdownMenuItem
+          className={`font-primary flex flex-row items-center justify-start cursor-pointer focus:outline-none relative px-4`}
+          onClick={() => {
+            sp.set("sort", "asc");
+            router.push(`${pathname}?${sp.toString()}`, { scroll: false });
+          }}
+        >
+          <span
+            className={`${
+              sp.get("sort") === "asc"
+                ? "before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:content-['✓']"
+                : ""
+            } cursor-pointer`}
+          >
             Alphabetically
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem className=" font-primary cursor-pointer" value="ralpha">
-            <BsSortAlphaDownAlt size={16} />
-            Alphabetically
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem className="font-primary cursor-pointer" value="likes">
-            Most Popular
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem className="font-primary cursor-pointer" value="created_at">
-            Date
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem className="font-primary cursor-pointer" value="relevance">
-            Most Relevant
-          </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
+          </span>
+          <BsSortAlphaDown size={16} />
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="font-primary cursor-pointer flex flex-row items-center justify-start relative px-4 focus:outline-none"
+          onClick={() => {
+            sp.set("sort", "desc");
+            router.push(`${pathname}?${sp.toString()}`, { scroll: false });
+          }}
+        >
+                    <span
+            className={`${
+              sp.get("sort") === "desc"
+                ? "before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:content-['✓']"
+                : ""
+            } cursor-pointer`}
+          >Alphabetically</span>
+          <BsSortAlphaDownAlt size={16} />
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="font-primary cursor-pointer flex flex-row items-center justify-start relative px-4 focus:outline-none"
+          onClick={() => {
+            sp.set("sort", "popular");
+            router.push(`${pathname}?${sp.toString()}`, { scroll: false });
+          }}
+        >
+                    <span
+            className={`${
+              sp.get("sort") === "popular"
+                ? "before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:content-['✓']"
+                : ""
+            } cursor-pointer`}
+          >Most Popular</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="font-primary cursor-pointer flex flex-row items-center justify-start relative px-4 focus:outline-none"
+          onClick={() => {
+            sp.set("sort", "oldest");
+            router.push(`${pathname}?${sp.toString()}`, { scroll: false });
+          }}
+        >
+                    <span
+            className={`${
+              sp.get("sort") === "oldest"
+                ? "before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:content-['✓']"
+                : ""
+            } cursor-pointer`}
+          >Date</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="font-primary cursor-pointer flex flex-row items-center justify-start relative px-4 focus:outline-none"
+          onClick={() => {
+            sp.set("sort", "newest");
+            router.push(`${pathname}?${sp.toString()}`, { scroll: false });
+          }}
+        >
+                    <span
+            className={`${
+              sp.get("sort") === "newest"
+                ? "before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:content-['✓']"
+                : ""
+            } cursor-pointer`}
+          >Most Relevant</span>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

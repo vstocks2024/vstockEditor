@@ -22,9 +22,10 @@ const VectorsData = () => {
           896: 2,
           1280: 3,
           1664: 4,
+          1920:5
         }  }
       >
-        <Masonry columnsCount={ openVectorFilter ? 4 : 4}>
+        <Masonry columnsCount={ openVectorFilter ? 4 : 5}>
       {/* {vectors &&
         (vectors.length > 0 ? (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any

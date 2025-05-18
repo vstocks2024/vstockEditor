@@ -14,7 +14,7 @@ const NavBar1 = () => {
           <li className="flex flex-row items-start justify-between pb-2 gap-x-3">
        <SheetBar>
                <IoReorderThree
-                 fill="white"
+                 color="white"
                  className="cursor-pointer"
                  size={45}
                />

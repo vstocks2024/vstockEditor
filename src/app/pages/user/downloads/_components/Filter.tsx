@@ -1,5 +1,4 @@
 "use client";
-import { MdClose } from "react-icons/md";
 import { CiFileOn } from "react-icons/ci";
 import { memo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -20,14 +19,12 @@ const Filter=()=>{
   router.push(`${pathname}?${sp.toString()}`, { scroll: false });
   }
  return (
-    <>
+    <div className="block xl:flex">
       <div
-        className={`border rounded-r-xl p-1 left-0 shadow-xl top-0 z-20 absolute  w-[300px]  lg:z-0 lg:static h-fit bg-white  hidden lg:block`}
+        className={`border rounded-r-xl p-1  shadow-xl  w-[300px]  h-fit bg-white`}
       >
         <div className="flex flex-row items-center justify-between ">
           <div className="flex items-center w-1/2">
-            <MdClose onClick={() =>{}} className="cursor-pointer lg:hidden" size={22} />
-              &nbsp;&nbsp;
             <span className="text-lg font-primary">Fliter</span>
           </div>
           <div className="flex justify-end items-end w-1/2">
@@ -41,14 +38,13 @@ const Filter=()=>{
             <CiFileOn color="black" size={18} />
             &nbsp;&nbsp;<h4 className="text-lg text-black font-semibold font-primary">File Type</h4>
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-row items-center justify-start space-x-2">
            <FileVectorBtn/>
            <FileVideosBtn/>
           </div>
         </div>
- 
+ </div>
       </div>
-    </>
   );
 }
 
