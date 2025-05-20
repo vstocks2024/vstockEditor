@@ -8,7 +8,7 @@ import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 import useLoggedInUser from "@/context/useLoggedInUser";
 import { useRouter } from "next/navigation";
 import VectorJPEGDownloadLinkLoginAlert from "./VectorJPEGDownloadLinkLoginAlert";
-import {  Bounce, toast } from "react-toastify";
+import { Bounce, toast } from "react-toastify";
 
 const VectorJPEGDownloadLink = () => {
   const { selectedVector } = useVectorModal();
@@ -29,23 +29,65 @@ const VectorJPEGDownloadLink = () => {
           .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
           .download(selectedVector?.jpeg_path);
         if (error) throw new Error(error.message);
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(data);
-        link.download = `${selectedVector?.jpeg_path.split("/")[2]}`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        toast.success("JPEG File Download", {
-          position: "top-right",
-          autoClose: 4000,
-          hideProgressBar: true,
-          closeOnClick: false,
-          pauseOnHover: false,
-          draggable: true,
-          progress: undefined,
-          theme: "light",
-          transition: Bounce,
-        });
+        else {
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(data);
+          link.download = `${selectedVector?.jpeg_path.split("/")[2]}`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          toast.success("JPEG File Download", {
+            position: "top-right",
+            autoClose: 4000,
+            hideProgressBar: true,
+            closeOnClick: false,
+            pauseOnHover: false,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+            transition: Bounce,
+          });
+
+          if (loggedInUser && !loggedInAdmin) {
+            const { count, error } = await supabase
+              .from("user_vector_download")
+              .select("*", { count: "exact" })
+              .eq("user_id", loggedInUser?.id)
+              .eq("vector_id", selectedVector?.vector_id);
+            if (error) throw new Error(error.message);
+            if (count === 0) {
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              const { data, error: dataError } = await supabase
+                .from("user_vector_download")
+                .insert([
+                  {
+                    user_id: loggedInUser?.id,
+                    vector_id: selectedVector?.vector_id,
+                  },
+                ]);
+              if (dataError) throw new Error(dataError.message);
+            }
+          } else if (!loggedInUser && loggedInAdmin) {
+            const { count, error } = await supabase
+              .from("user_vector_download")
+              .select("*", { count: "exact" })
+              .eq("user_id", loggedInAdmin?.id)
+              .eq("vector_id", selectedVector?.vector_id);
+            if (error) throw new Error(error.message);
+            if (count === 0) {
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              const { data, error: dataError } = await supabase
+                .from("user_vector_download")
+                .insert([
+                  {
+                    user_id: loggedInAdmin?.id,
+                    vector_id: selectedVector?.vector_id,
+                  },
+                ]);
+              if (dataError) throw new Error(dataError.message);
+            }
+          }
+        }
       } catch (error) {
         console.error("Error downloading file", error);
         toast.error("Something went wrong with JPEG", {
@@ -80,7 +122,6 @@ const VectorJPEGDownloadLink = () => {
             JPEG&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
-
         </>
       ) : (
         <VectorJPEGDownloadLinkLoginAlert />

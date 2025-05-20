@@ -4,7 +4,7 @@ import DownloadedTable from './DownloadedTable';
 
 const FilterAndTable=()=> {
   return (
-    <div className='block lg:flex lg:flex-row lg:mx-[120px] my-6 items-center justify-start'>
+    <div className='block xl:flex xl:flex-row mx-[120px] my-6  xl:items-start xl:justify-start'>
           <Filter/>
           <DownloadedTable/>
     </div>

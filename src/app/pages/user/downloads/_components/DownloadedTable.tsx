@@ -1,3 +1,4 @@
+import { IoMdInformationCircleOutline } from "react-icons/io";
 import {
   Table,
   TableBody,
@@ -13,22 +14,23 @@ import React, { memo } from 'react'
 
 const DownloadedTable=()=> {
   return (
-    <Table className="ml-2">
-  <TableCaption>A list of your recent invoices.</TableCaption>
-  <TableHeader>
-    <TableRow>
-      <TableHead className="w-[100px]">Invoice</TableHead>
-      <TableHead>Status</TableHead>
-      <TableHead>Method</TableHead>
-      <TableHead className="text-right">Amount</TableHead>
+    <Table className="bg-[#F0F0F0] mt-6 xl:mt-0">
+  <TableCaption></TableCaption>
+  <TableHeader className="">
+    <TableRow className="">
+      <TableHead className="w-[50%]">Details</TableHead>
+      <TableHead className="w-[20%]">Download Date</TableHead>
+      <TableHead className="w-[30%] flex flex-row items-center  justify-end">
+        <IoMdInformationCircleOutline color="white"  size={14}/><span>howToAttribute</span>
+        </TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
-    <TableRow>
-      <TableCell className="font-medium">INV001</TableCell>
-      <TableCell>Paid</TableCell>
-      <TableCell>Credit Card</TableCell>
-      <TableCell className="text-right">$250.00</TableCell>
+    <TableRow className="bg-[#F7F7F7]">
+      <TableCell className="w-[50%]">INV001</TableCell>
+      <TableCell className="w-[20%]">Paid</TableCell>
+      <TableCell className="w-[30%]">Credit Card</TableCell>
+  
     </TableRow>
   </TableBody>
 </Table>

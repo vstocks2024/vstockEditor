@@ -1,5 +1,4 @@
 "use client";
-
 import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 import useLoggedInUser from "@/context/useLoggedInUser";
 import useVectorModal from "@/context/useVectorModal";
@@ -46,6 +45,45 @@ const VectorSVGDownloadLink = () => {
           theme: "light",
           transition: Bounce,
         });
+            if (loggedInUser && !loggedInAdmin) {
+            const { count, error } = await supabase
+              .from("user_vector_download")
+              .select("*", { count: "exact" })
+              .eq("user_id", loggedInUser?.id)
+              .eq("vector_id", selectedVector?.vector_id);
+            if (error) throw new Error(error.message);
+            if (count === 0) {
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              const { data, error: dataError } = await supabase
+                .from("user_vector_download")
+                .insert([
+                  {
+                    user_id: loggedInUser?.id,
+                    vector_id: selectedVector?.vector_id,
+                  },
+                ]);
+              if (dataError) throw new Error(dataError.message);
+            }
+          } else if (!loggedInUser && loggedInAdmin) {
+            const { count, error } = await supabase
+              .from("user_vector_download")
+              .select("*", { count: "exact" })
+              .eq("user_id", loggedInAdmin?.id)
+              .eq("vector_id", selectedVector?.vector_id);
+            if (error) throw new Error(error.message);
+            if (count === 0) {
+              // eslint-disable-next-line @typescript-eslint/no-unused-vars
+              const { data, error: dataError } = await supabase
+                .from("user_vector_download")
+                .insert([
+                  {
+                    user_id: loggedInAdmin?.id,
+                    vector_id: selectedVector?.vector_id,
+                  },
+                ]);
+              if (dataError) throw new Error(dataError.message);
+            }
+          }
       } catch (error) {
         console.error("Error downloading file:", error);
         toast.error("Something went wrong", {

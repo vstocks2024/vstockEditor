@@ -64,7 +64,7 @@ const SheetContent = React.forwardRef<
       className={cn(sheetVariants({ side }), className)}
       {...props}
     >
-      <SheetPrimitive.Close  className="absolute right-1.5  top-1.5 rounded-sm ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
+      <SheetPrimitive.Close  className="absolute right-1.5  top-1.5 rounded-sm transition-opacity hover:opacity-100 focus:outline-none  disabled:pointer-events-none data-[state=open]:bg-secondary">
         <X color="white" fill="white" size={24} className="cursor-pointer" />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close>

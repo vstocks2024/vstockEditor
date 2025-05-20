@@ -1,5 +1,8 @@
 "use client";
 import React, { createContext, useContext, useState } from "react";
+
+
+
 type TemplateMenuContextType = {
   openTemplateMenu: boolean;
   setOpenTemplateMenu: React.Dispatch<React.SetStateAction<boolean>>;
@@ -8,6 +11,7 @@ type TemplateMenuContextType = {
 const TemplateMenuContext = createContext<TemplateMenuContextType | undefined>(
   undefined
 );
+
 
 export const TemplateMenuContextProvider = ({
   children,

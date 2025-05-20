@@ -19,16 +19,16 @@ const Filter=()=>{
   router.push(`${pathname}?${sp.toString()}`, { scroll: false });
   }
  return (
-    <div className="block xl:flex">
+    <div className="block xl:flex xl:mr-2">
       <div
-        className={`border rounded-r-xl p-1  shadow-xl  w-[300px]  h-fit bg-white`}
+        className={`rounded-r-xl p-1  shadow-xl  w-[250px]  h-fit bg-white`}
       >
-        <div className="flex flex-row items-center justify-between ">
+        <div className="flex flex-row items-center justify-between ml-2">
           <div className="flex items-center w-1/2">
             <span className="text-lg font-primary">Fliter</span>
           </div>
           <div className="flex justify-end items-end w-1/2">
-            <Button  onClick={handleClearAll} className="border font-primary  cursor-pointer hover:text-white hover:border-white hover:bg-[#2E67DD] border-black p-1 rounded-lg">
+            <Button  onClick={handleClearAll} className="border text-[12px] font-primary  cursor-pointer hover:text-white hover:border-white hover:bg-[#2E67DD] border-black px-2 py-1 rounded-md">
               Clear All
             </Button>
           </div>

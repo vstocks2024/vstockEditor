@@ -15,7 +15,7 @@ const CategoryAnimationLink=()=> {
                 autoPlay
               />
               <h3 className="text-center hover:font-bold hover:transition-all hover:ease-in-out font-normal font-poppins text-[#1E1E1E]   leading-normal text-[clamp(14px,14px_+_1.2vw,22px)]">
-                Video Animations
+                Videos
               </h3>
             </div>
           </Link>

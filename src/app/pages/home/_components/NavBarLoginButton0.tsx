@@ -13,20 +13,19 @@ const NavBarLoginButton0 = async () => {
     <li className="flex flex-row items-center justify-between gap-x-4 ">
       {user ? (
         <LoggedInUser
-        emailId={user.email}
+          emailId={user.email}
           name={user.user_metadata["full_name"] || null}
           picture_url={user.user_metadata["avatar_url"] || null}
         />
       ) : (
-                   <Link
-            className=" flex flex-row items-center justify-center space-x-3 border-white dark:border-white border rounded-full px-3 py-0.5 hover:cursor-pointer text-nowrap"
-            href={"/pages/login"}
-            prefetch
-          >
-            <FaRegUser color="white" size={10}/>
-            <span className="text-white text-[16px]">Login</span>
-          </Link>
-        
+        <Link
+          className=" flex flex-row items-center justify-center space-x-3 border-white dark:border-white border rounded-full px-3 py-0.5 hover:cursor-pointer text-nowrap"
+          href={"/pages/login"}
+          prefetch
+        >
+          <FaRegUser color="white" size={10} />
+          <span className="text-white text-[16px]">Login</span>
+        </Link>
       )}
     </li>
   );
