@@ -2,6 +2,7 @@ import React from "react";
 import DefaultLayout from "../../_components/Layouts/DefaultLayout";
 import Breadcrumb from "../../_components/Breadcrumbs/Breadcrumb";
 import VideosContextWrapper from "./_components/VideosContextWrapper";
+import AddNewVideoBtn from "./_components/AddNewVideoBtn";
 
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default function VideosPage() {
       <main className="mx-auto w-full ">
         <Breadcrumb pageName="Uploads / Videos" />
         <div className="container mx-auto py-2">
+        <AddNewVideoBtn/>
         <VideosContextWrapper/>
         </div>
       </main>

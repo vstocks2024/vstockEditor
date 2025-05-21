@@ -9,8 +9,8 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
+  // hour: '2-digit',
+  // minute: '2-digit',
 }).format(date);
   return (
        <TableCell className="w-[70px] text-center p-1">

@@ -1,43 +1,66 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 import { IoMdInformationCircleOutline } from "react-icons/io";
+import useVectorsDownloadedData from "@/context/useVectorsDownloadedData";
 import {
   Table,
   TableBody,
-  TableCaption,
+  // TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "../_components/table";
 
+import React, { memo } from "react";
+import { nanoid } from "nanoid";
+import ImageTableCell from "./ImageTableCell";
+import DownloadedTableCell from "./DownloadedTableCell";
+import AttributeTableCell from "./AttributeTableCell";
 
-import React, { memo } from 'react'
-
-const DownloadedTable=()=> {
+const DownloadedTable = () => {
+  const { vectors } = useVectorsDownloadedData();
   return (
     <Table className="bg-[#F0F0F0] mt-6 xl:mt-0">
-  <TableCaption></TableCaption>
-  <TableHeader className="">
-    <TableRow className="">
-      <TableHead className="w-[50%]">Details</TableHead>
-      <TableHead className="w-[20%]">Download Date</TableHead>
-      <TableHead className="w-[30%] flex flex-row items-center  justify-end">
-        <IoMdInformationCircleOutline color="white"  size={14}/><span>howToAttribute</span>
-        </TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow className="bg-[#F7F7F7]">
-      <TableCell className="w-[50%]">INV001</TableCell>
-      <TableCell className="w-[20%]">Paid</TableCell>
-      <TableCell className="w-[30%]">Credit Card</TableCell>
-  
-    </TableRow>
-  </TableBody>
-</Table>
-
-  )
-}
+      {/* <TableCaption></TableCaption> */}
+      <TableHeader className="">
+        <TableRow className="">
+          <TableHead className="w-[60%]">Details</TableHead>
+          <TableHead className="w-[20%]">Download Date</TableHead>
+          <TableHead className="w-[20%]">
+            <div className="flex flex-row items-center justify-end-safe w-full space-x-1">
+              <IoMdInformationCircleOutline
+                color="black"
+                className=""
+                size={16}
+              />
+              <span>howToAttribute</span>
+            </div>
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {vectors &&
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          vectors.map((item: any) => {
+            return (
+              <TableRow
+                key={nanoid().toString()}
+                className="bg-[#F7F7F7] h-[250px]"
+              >
+                <ImageTableCell
+                  vectorPath={item.jpeg_path}
+                  name={item.name}
+                  description={item.description}
+                />
+                <DownloadedTableCell vectorId={item.vector_id} />
+                <AttributeTableCell vectorPath={item.jpeg_path} />
+              </TableRow>
+            );
+          })}
+      </TableBody>
+    </Table>
+  );
+};
 
 export default memo(DownloadedTable);
-
-

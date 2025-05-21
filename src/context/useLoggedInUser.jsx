@@ -14,7 +14,7 @@ export const LoggedInUserContextProvider = ({ children }) => {
       const decodedToken = jwtDecode(session?.access_token);
       // console.log("Decoded Token",decodedToken);
       if (decodedToken.user_role !== "admin") {
-        console.log(user);
+        // console.log(user);
         setLoggedInUser(user);
       } else {
         setLoggedInUser(null);

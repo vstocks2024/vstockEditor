@@ -4,6 +4,7 @@ import { MdFacebook } from "react-icons/md";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa";
 import Image from "next/image";
+import FooterBtnLinkWrapper from "./FooterBtnLinkWrapper";
 
 const Footer = () => {
   return (
@@ -25,23 +26,7 @@ const Footer = () => {
             There are three responses to a piece <br />
             of design - yes, no, and WOW!
           </p>
-          <div className="font-normal py-2 sm:py-4 text-white flex flex-col md:flex-row items-center  space-y-4 md:space-y-0  sm:font-medium  md:space-x-6 lg:space-x-12 justify-between">
-            <span className="text-[10px] sm:text-[12px] md:text-[14px] lg:-text-[16px] xl:text-[18px] 2xl:[text-20px]  hover:font-bold hover:transition-all duration-100 hover:brightness-200 cursor-pointer  ">
-              Privacy Policy
-            </span>
-            <span className=" text-[10px] sm:text-[12px] md:text-[14px] lg:-text-[16px] xl:text-[18px] 2xl:[text-20px] hover:font-bold hover:transition-all duration-100 hover:brightness-200 cursor-pointer   ">
-              Contact Us
-            </span>
-            <span className=" text-[10px] sm:text-[12px] md:text-[14px] lg:-text-[16px] xl:text-[18px] 2xl:[text-20px] hover:font-bold hover:transition-all duration-100 hover:brightness-200 cursor-pointer  ">
-              Terms and conditions
-            </span>
-            <span className=" text-[10px] sm:text-[12px] md:text-[14px] lg:-text-[16px] xl:text-[18px] 2xl:[text-20px] hover:font-bold hover:transition-all duration-100 hover:brightness-200 cursor-pointer  ">
-              About
-            </span>
-            <span className=" text-[10px] sm:text-[12px] md:text-[14px] lg:-text-[16px] xl:text-[18px] 2xl:[text-20px] hover:font-bold hover:transition-all duration-100 hover:brightness-200 cursor-pointer  ">
-              FAQs
-            </span>
-          </div>
+        <FooterBtnLinkWrapper/>
           <div className="flex flex-row justify-center items-center py-2 sm:py-4">
             <Link href={"/"} className=" cursor-pointer">
               <div className="rounded-full p-2 m-1 ">

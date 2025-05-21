@@ -16,7 +16,7 @@ const Login = () => {
   const router = useRouter();
   // const pathname=usePathname();
   return (
-    <div className="flex flex-col  items-center justify-between w-full lg:w-[60%] p-1 font-primary">
+    <div className="flex flex-col  items-center justify-between w-full xl:w-[60%] p-1 font-primary">
       <div className="mb-[40px] gap-y-4 px-1 flex flex-col items-center justify-start w-full lg:w-3/5">
         <div className="">
           <h1 className=" font-poppins600 not-italic  text-[30px]  lg:text-[40px] text-center  font-bold text-[#2E67DD]">
@@ -51,12 +51,12 @@ const Login = () => {
         </div>
         <div className=" items-center justify-center  flex flex-col gap-y-4  w-3/5">
           <div className=" flex flex-col items-center justify-center  gap-y-2 w-full ">
-            <div className=" relative flex flex-row items-center justify-center w-full max-w-[400px]">
+            <div className=" relative flex flex-row items-center justify-center w-full min-w-[340px] max-w-[400px]">
               <input
                 onChange={(event) => {
                   setMobileState(Exactly10Digits(event.target.value));
                 }}
-                className="focus:outline-1 min-w-[340px]  focus:outline-[#858585] bg-[#F2F2F2] rounded-md relative  w-full  p-4  placeholder-[#9A9A9A]"
+                className="focus:outline-1 focus:outline-[#858585] bg-[#F2F2F2] rounded-md  w-full  p-4  placeholder-[#9A9A9A]"
                 placeholder="Mobile Number"
               />
               <button

@@ -1,6 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 import { BiLoaderCircle } from "react-icons/bi";
 import { useDebouncedCallback } from "use-debounce";
 import React from "react";
@@ -15,7 +15,7 @@ const VectorsSearchInput = () => {
   const handleSearch = useDebouncedCallback(async (event) => {
     if (event.target.value !== "") {
       setIsSearching(true);
-      let { data, error } = await supabase
+      const { data, error } = await supabase
       .from('vector_details_jpeg_view')
       .select("*")
       .ilike('name', `%${event.target.value}%`)

@@ -8,7 +8,7 @@ import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 const DropdownUser = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { loggedInAdmin } = useLoggedInAdmin();
-  console.log(loggedInAdmin);
+  // console.log(loggedInAdmin);
   return (
     <ClickOutside onClick={() => setDropdownOpen(false)} className="relative">
       <button

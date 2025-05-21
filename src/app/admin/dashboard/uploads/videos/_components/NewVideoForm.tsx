@@ -3,10 +3,13 @@ import { Button, Label, TextInput, Textarea } from "flowbite-react";
 import React, { memo, useActionState } from "react";
 import VideoFileUpload from "./VideoFileUpload";
 import { handleNewVideoSubmitForm } from "@/actions/admin/dashboard/videos";
+import VideoCategory from "./VideoCategory";
+import VideoTags from "./VideoTags";
 
 const initialState = {
   videoname: undefined,
   videodescription: undefined,
+  videocategory:undefined,
   videofile: undefined,
 };
 
@@ -20,7 +23,7 @@ const NewVideoForm = () => {
   return (
     <form
       action={action}
-      className="mx-2 my-2 p-4  w-[80%] flex flex-col  gap-4 border-2 font-primary  rounded-md border-gray-400"
+      className="mx-2 my-2 p-4 w-full flex flex-col  gap-4 border-2 font-primary  rounded-md border-gray-400"
     >
       <div>
         <div className="my-2 block">
@@ -48,10 +51,18 @@ const NewVideoForm = () => {
           </Label>
         </div>
         <Textarea
-          name="videodescription"
-          placeholder="Enter Video Description"
+          className=" w-full h-[150px]  resize-none "
+          id="vectordescription"
+          name="vectordescription"
+          placeholder="Enter Vector Description"
           required
         />
+      </div>
+      <div>
+        <VideoCategory/>
+      </div>
+      <div>
+        <VideoTags/>
       </div>
       <div>
         <VideoFileUpload />

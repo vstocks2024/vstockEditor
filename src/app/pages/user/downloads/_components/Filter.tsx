@@ -20,21 +20,21 @@ const Filter=()=>{
   }
  return (
     <div className="block xl:flex xl:mr-2">
-      <div
-        className={`rounded-r-xl p-1  shadow-xl  w-[250px]  h-fit bg-white`}
-      >
+      <div className={`rounded-r-xl p-1  shadow-xl  w-[250px]  h-fit bg-white`}>
         <div className="flex flex-row items-center justify-between ml-2">
           <div className="flex items-center w-1/2">
             <span className="text-lg font-primary">Fliter</span>
           </div>
           <div className="flex justify-end items-end w-1/2">
-            <Button  onClick={handleClearAll} className="border text-[12px] font-primary  cursor-pointer hover:text-white hover:border-white hover:bg-[#2E67DD] border-black px-2 py-1 rounded-md">
+            <Button  onClick={handleClearAll} className="border text-[12px] font-primary
+              cursor-pointer hover:text-white hover:border-white
+             hover:bg-[#2E67DD] border-black px-2 py-1 rounded-md">
               Clear All
             </Button>
           </div>
         </div>
         <div className="flex flex-col w-full justify-start px-2 py-3 gap-2">
-          <div className="flex items-center justify-start p-1">
+          <div className="flex items-center justify-start px-1.5 py-1">
             <CiFileOn color="black" size={18} />
             &nbsp;&nbsp;<h4 className="text-lg text-black font-semibold font-primary">File Type</h4>
           </div>
@@ -43,7 +43,7 @@ const Filter=()=>{
            <FileVideosBtn/>
           </div>
         </div>
- </div>
+       </div>
       </div>
   );
 }
