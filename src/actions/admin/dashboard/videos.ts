@@ -4,6 +4,8 @@ import { createClient } from "@/utils/supabase/server";
 type prevStateType = {
   videoname: string | undefined;
   videodescription: string | undefined;
+  videocategory: string[] | undefined;
+  videotags: string[] | undefined;
   videofile: File | undefined;
 };
 
@@ -12,18 +14,30 @@ export async function handleNewVideoSubmitForm(
   formData: FormData
 ): Promise<prevStateType> {
   const videoname = (formData.get("videoname") as string) || undefined;
-  const videodescription =
-    (formData.get("videodescription") as string) || undefined;
+  const videodescription =(formData.get("videodescription") as string) || undefined;
+  const videocategory =(formData.getAll("videocategory") as string[]) || undefined;
+  const videotags = (formData.getAll("videotags") as string[]) || undefined;
   const videofile = (formData.get("videofile") as File) || undefined;
-  
+
+
+console.log(videodescription);
+
   try {
     const supabase = await createClient();
-    if (videoname && videodescription && videofile) {
+    if (
+      videoname &&
+      videodescription &&
+      videocategory &&
+      videotags &&
+      videofile
+    ) {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { data, error } = await supabase.storage
         .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
         .upload(
-          `${process.env.NEXT_PUBLIC_SUPABASE_STORAGE_ADMIN_VIDEOS_FOLDER}/${videoname}.${videofile.name.split(".")[1]}`,
+          `${
+            process.env.NEXT_PUBLIC_SUPABASE_STORAGE_ADMIN_VIDEOS_FOLDER
+          }/${videoname}.${videofile.name.split(".")[1]}`,
           videofile,
           {
             cacheControl: "3600",
@@ -31,14 +45,23 @@ export async function handleNewVideoSubmitForm(
           }
         );
       if (error) throw new Error(error.message);
-      
-      handleVideoDetailsSubmit(
-        data.id,
-       `${videoname}.${videofile.name.split(".")[1]}`,
-        videodescription,
-        data.path,
-        data.fullPath
-      );
+      else {
+        const { data: videoData, error: videoDataError } = await supabase.rpc(
+          "insert_video_data",
+          {
+            p_video_id: `${data.id}`,
+            p_name: videoname,
+            p_description: videodescription,
+            p_path: `${data.path}`,
+            p_tag_ids: videotags,
+            p_category_ids: videocategory,
+          }
+        );
+        if (videoDataError) throw new Error(videoDataError.message);
+        else {
+          console.log("Video data inserted successfully:", videoData);
+        }
+      }
     }
   } catch (error) {
     console.error("Error uploading file:", error);
@@ -46,6 +69,8 @@ export async function handleNewVideoSubmitForm(
     return {
       videoname,
       videodescription,
+      videocategory,
+      videotags,
       videofile,
     };
   }
@@ -87,9 +112,9 @@ export async function handleVideoDelete(videoPath: string, formData: FormData) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { data, error } = await supabase.storage
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-      
-      .remove([videoPath.toString()])
-      
+
+      .remove([videoPath.toString()]);
+
     if (error) throw new Error(error.message);
   } catch (error) {
     console.error("Error deleting video:", error);

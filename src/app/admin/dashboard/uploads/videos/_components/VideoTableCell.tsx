@@ -1,13 +1,14 @@
 "use client";
 import { TableCell } from "flowbite-react";
-import { memo, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 
 type VideoTableCellPropType = {
-    videoFullPath: string;
+    videoPath: string;
 }
 
 const VideoTableCell = ({props}:{props:VideoTableCellPropType}) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  console.log(process.env.NEXT_PUBLIC_SUPABASE_OBJECT_PATH,props.videoPath);
   function handleVideoPlay() {
     if (!videoRef.current) return;
     videoRef.current.play();
@@ -26,17 +27,27 @@ const VideoTableCell = ({props}:{props:VideoTableCellPropType}) => {
     link.click();
     document.body.removeChild(link);
   }
+useEffect(()=>{
+  const currentVideoRef = videoRef.current;
+  if(!currentVideoRef) return; 
+  currentVideoRef.addEventListener("mouseenter", handleVideoPlay);
+  currentVideoRef.addEventListener("mouseleave", handleVideoPause);
+  currentVideoRef.addEventListener("click", handleVideoDownload);
+  return ()=>{
+    currentVideoRef.removeEventListener("mouseenter", handleVideoPlay);
+    currentVideoRef.removeEventListener("mouseleave", handleVideoPause);
+    currentVideoRef.removeEventListener("click", handleVideoDownload);
+  } 
+},[])
+
   return (
     <TableCell className="w-[300px] text-center">
       <video
       className="w-[250px] aspect-auto cursor-pointer rounded-md"
         ref={videoRef}
-        onMouseLeave={handleVideoPause}
-        onMouseEnter={handleVideoPlay}
-        onClick={handleVideoDownload}
         controls={false}
         muted
-        src={`${process.env.NEXT_PUBLIC_SUPABASE_OBJECT_PATH}/${props.videoFullPath}`}
+        src={`${process.env.NEXT_PUBLIC_SUPABASE_OBJECT_PATH}/${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}/${props.videoPath}`}
         onContextMenu={(e) => {
           e.preventDefault();
           return false;

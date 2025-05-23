@@ -56,7 +56,9 @@ const DownloadedTableCell = ({ vectorId }: { vectorId: string }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <TableCell className="">{downloadedAt}</TableCell>;
+  return (<TableCell className="hidden lg:flex">
+    <div className="hidden lg:flex">{downloadedAt}</div>
+    </TableCell>);
 };
 
 export default memo(DownloadedTableCell);

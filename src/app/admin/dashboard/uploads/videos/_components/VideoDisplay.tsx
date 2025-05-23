@@ -7,11 +7,11 @@ const VideoDisplay = ({ videoSrc }: { videoSrc: string }) => {
   const [videoUrl,setVideoUrl]=useState(videoSrc);
   async function getVideoUrl(){
     console.log(videoSrc);
-    const { data } = supabase
+    const { data:{publicUrl} } = supabase
     .storage
     .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
     .getPublicUrl(videoSrc);
-    setVideoUrl(data.publicUrl);
+    setVideoUrl(publicUrl);
   }
   async function handleLoadedData(){
     if(!videoRef.current) return;

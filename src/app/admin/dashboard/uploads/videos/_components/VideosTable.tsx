@@ -52,7 +52,7 @@ const VideoTable = () => {
                   className="bg-white dark:border-gray-700 dark:bg-gray-800"
                 >
                   <VideoTableCell
-                    props={{ videoFullPath: `${item.fullpath}` }}
+                    props={{ videoPath: `${item.path}` }}
                   />
                   <TableCell>{item.video_id}</TableCell>
                   <TableCell>{item.name}</TableCell>

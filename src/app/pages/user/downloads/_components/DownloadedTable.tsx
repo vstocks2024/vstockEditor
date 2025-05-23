@@ -21,13 +21,13 @@ import AttributeTableCell from "./AttributeTableCell";
 const DownloadedTable = () => {
   const { vectors } = useVectorsDownloadedData();
   return (
-    <Table className="bg-[#F0F0F0] mt-6 xl:mt-0">
+    <Table className="bg-[#F0F0F0] mt-6 xl:mt-0 table-fixed">
       {/* <TableCaption></TableCaption> */}
       <TableHeader className="">
         <TableRow className="">
-          <TableHead className="w-[60%]">Details</TableHead>
-          <TableHead className="w-[20%]">Download Date</TableHead>
-          <TableHead className="w-[20%]">
+          <TableHead className="w-[70%] lg:w-[60%]">Details</TableHead>
+          <TableHead className="hidden lg:flex lg:w-full lg:align-middle">Download Date</TableHead>
+          <TableHead className="w-[30%] lg:w-[20%]">
             <div className="flex flex-row items-center justify-end-safe w-full space-x-1">
               <IoMdInformationCircleOutline
                 color="black"
@@ -46,7 +46,7 @@ const DownloadedTable = () => {
             return (
               <TableRow
                 key={nanoid().toString()}
-                className="bg-[#F7F7F7] h-[250px]"
+                className="bg-[#F7F7F7] h-[150px] lg:h-[250px]"
               >
                 <ImageTableCell
                   vectorPath={item.jpeg_path}

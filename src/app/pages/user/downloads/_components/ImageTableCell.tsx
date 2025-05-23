@@ -20,7 +20,7 @@ const ImageTableCell = ({ vectorPath,name,description }: { vectorPath: string;na
         className="h-[81px]  cursor-pointer aspect-auto object-cover rounded-md"
         alt="Downloaded Image"
       />
-      <div className="w-[320px] block">
+      <div className="w-[320px]  hidden xl:block">
        <span><strong>Name&nbsp;{name}</strong></span> 
        <p className="text-justify"><strong>Description</strong><br/>{description}</p>
       </div>

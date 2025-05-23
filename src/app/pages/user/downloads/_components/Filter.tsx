@@ -36,7 +36,7 @@ const Filter=()=>{
         <div className="flex flex-col w-full justify-start px-2 py-3 gap-2">
           <div className="flex items-center justify-start px-1.5 py-1">
             <CiFileOn color="black" size={18} />
-            &nbsp;&nbsp;<h4 className="text-lg text-black font-semibold font-primary">File Type</h4>
+            &nbsp;&nbsp;<h4 className="text-lg text-black font-semibold font-primary">Asset Type</h4>
           </div>
           <div className="flex flex-row items-center justify-start space-x-2">
            <FileVectorBtn/>
