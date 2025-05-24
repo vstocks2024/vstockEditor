@@ -18,10 +18,6 @@ export async function handleNewVideoSubmitForm(
   const videocategory =(formData.getAll("videocategory") as string[]) || undefined;
   const videotags = (formData.getAll("videotags") as string[]) || undefined;
   const videofile = (formData.get("videofile") as File) || undefined;
-
-
-console.log(videodescription);
-
   try {
     const supabase = await createClient();
     if (

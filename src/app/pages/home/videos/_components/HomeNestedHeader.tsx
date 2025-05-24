@@ -5,8 +5,6 @@ import NavBar0 from "../../_components/NavBar0";
 import NavBar1 from "../../_components/NavBar1";
 import NavBar2 from "../../_components/NavBar2";
 
-
-
 const HomeNestedHeader = () => {
   return (
     <div className={`bg-[#2E67DD]  font-primary`}>

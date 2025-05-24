@@ -7,6 +7,8 @@ import VideoCategory from "./VideoCategory";
 import VideoTags from "./VideoTags";
 import VideoName from "./VideoName";
 import VideoDescription from "./VideoDescription";
+import VideoLicense from "./VideoLicense";
+import VideoOrientation from "./VideoOrientation";
 
 const initialState = {
   videoname: undefined,
@@ -32,6 +34,8 @@ const NewVideoForm = () => {
       <VideoDescription />
       <VideoCategory />
       <VideoTags />
+      <VideoLicense/>
+      <VideoOrientation/>
       <VideoFileUpload />
 
       <div className="flex flex-row my-2 items-center space-x-4">
