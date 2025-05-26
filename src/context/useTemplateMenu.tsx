@@ -1,11 +1,15 @@
 "use client";
 import React, { createContext, useContext, useState } from "react";
 
-
+type TemplateMenuType={
+  vectors:boolean;
+  videos:boolean;
+  illustartions:boolean;
+}
 
 type TemplateMenuContextType = {
-  openTemplateMenu: boolean;
-  setOpenTemplateMenu: React.Dispatch<React.SetStateAction<boolean>>;
+  openTemplateMenu: TemplateMenuType;
+  setOpenTemplateMenu: React.Dispatch<React.SetStateAction<TemplateMenuType>>;
 };
 
 const TemplateMenuContext = createContext<TemplateMenuContextType | undefined>(
@@ -18,7 +22,11 @@ export const TemplateMenuContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const [openTemplateMenu, setOpenTemplateMenu] = useState<boolean>(false);
+  const [openTemplateMenu, setOpenTemplateMenu] = useState<TemplateMenuType>({
+    vectors: false,
+    videos: false,
+    illustartions: false,
+  });
   return (
     <TemplateMenuContext.Provider
       value={{ openTemplateMenu, setOpenTemplateMenu }}

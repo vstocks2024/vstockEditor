@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-const CategoryList=()=> {
+const VideosCategoryList=()=> {
       const [category, setCategory] = useState<unknown[]>([]);
   const supabase = createClient();
   async function handleCategoryName() {
@@ -26,7 +26,7 @@ const CategoryList=()=> {
               <Link
                 className="text-black  px-1.5 py-0.5 font-normal text-[13px]  text-nowrap cursor-pointer hover:underline hover:font-bold hover:transition-all  duration-100"
                 key={item.id}
-                href={`/pages/home/vectors/category/${item.name}?page=1`}
+                href={`/pages/home/videos/category/${item.name}?page=1`}
               >
                 {item.name}
               </Link>
@@ -37,4 +37,4 @@ const CategoryList=()=> {
   )
 }
 
-export default memo(CategoryList);
+export default memo(VideosCategoryList);

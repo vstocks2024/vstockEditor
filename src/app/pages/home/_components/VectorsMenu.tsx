@@ -10,7 +10,7 @@ const VectorsMenu=()=>{
         // setOpenTemplateMenu(false);
       // }
       function handleOpen() {
-        setOpenTemplateMenu(true);
+        setOpenTemplateMenu({vectors: true, videos: false, illustartions: false});
       }
     
       useEffect(()=>{
