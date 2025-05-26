@@ -29,7 +29,7 @@ const SearchTags1 = async () => {
             <Fragment key={nanoid().toString()}>
               <Link
                 href={"/"}
-                className=" px-3 py-2 inline-flex flex-row items-center  justify-around rounded-[75.2px] bg-mycolor2 text-white border-white bg-[#3D72DF]  cursor-pointer  border-solid gap-x-2"
+                className=" px-3 py-1 inline-flex flex-row items-center  justify-around rounded-[75.2px]  text-white border border-white bg-none  cursor-pointer  border-solid gap-x-2"
               >
                 <h3 className="text-[12px]  font-poppins text-nowrap ">
                   {item.name}
