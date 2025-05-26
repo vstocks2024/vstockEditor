@@ -1,20 +1,17 @@
 import { memo } from "react";
-import NavBar2  from "./NavBar2";
+import NavBar  from "./NavBar";
 import HomeSearchBar from "./HomeSearchBar";
-import NavBar1 from "./NavBar1";
-import NavBar0 from "./NavBar0";
-
+import Banner from "./Banner";
 const Header = () => {
   return (
     <>
-      <div className={`bg-[#2E67DD] relative font-primary`}>
-        <header className="mx-[10px] sm:mx-[50px] md:mx-[80px] pt-[30px] lg:mx-[120px] lg:pt-[60px]">
-          <NavBar0/>
-          <NavBar1/>
-          <NavBar2/>
+      <header className={`bg-none relative font-primary`}>
+        <Banner/>
+        <div className=" absolute  inset-0  mx-[10px] sm:mx-[50px] md:mx-[80px] pt-[30px] lg:mx-[120px] lg:pt-[60px]">
+          <NavBar/>
           <HomeSearchBar/>
-        </header>
-      </div>
+          </div>
+      </header>
     </>
   );
 };
