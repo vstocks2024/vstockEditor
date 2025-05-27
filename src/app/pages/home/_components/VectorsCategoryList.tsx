@@ -16,6 +16,7 @@ const VectorsCategoryList=()=> {
   
   useEffect(() => {
     handleCategoryName();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
         <div className="grid grid-cols-3 grid-flow-row-dense gap-0.5 w-full ml-2">
