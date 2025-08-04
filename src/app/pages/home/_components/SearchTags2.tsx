@@ -23,8 +23,8 @@ const SearchTags2 = async () => {
           {data.map((item) => {
             return (
               <Fragment key={nanoid().toString()}>
-                <Link href={"/"} className=" px-3 py-1 inline-flex flex-row items-center  justify-around rounded-[75.2px]  text-white border-white
-                bg-none  cursor-pointer border   border-solid gap-x-2">
+                <Link href={"/"} className=" px-3 py-1 inline-flex flex-row items-center  justify-around rounded-[75.2px]  text-white 
+                bg-none  cursor-pointer border-searchtags-border border   border-solid  gap-x-2">
                   <h3 className="text-[12px] font-primary text-nowrap ">
                     {item.name}
                   </h3>

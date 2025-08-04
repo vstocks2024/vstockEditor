@@ -1,16 +1,16 @@
 import React, { memo } from 'react'
 
 const Policy=()=> {
-  return (<div>
+  return (<div  className='mt-10 mb-8'>
     <h1 className='text-2xl font-bold mb-4'>Privacy Policy</h1>
-    <p className='mb-2'>Last updated: May 26, 2025</p>
+    <p className='mb-2'>Last updated: May 28, 2025</p>
     <p className='mb-4'>This Privacy Policy describes how your personal information is collected, used, and shared when you visit or make a purchase from our website.</p>
     
     <h2 className='text-xl font-semibold mb-2'>Information We Collect</h2>
     <p className='mb-4'>We collect information about you when you visit our site, make a purchase, or interact with us in other ways. This includes:</p>
     <ul className='list-disc pl-5 mb-4'>
       <li>Personal details (name, email address, etc.)</li>
-      <li>Payment information (credit card details)</li>
+      <li>Payment information (credit card , debit card and UPI details)</li>
       <li>Browsing data (IP address, browser type, etc.)</li>
     </ul>
 

@@ -1,23 +1,33 @@
 "use client";
-import { memo } from "react";
+import { memo ,Suspense,use } from "react";
 import Image from "next/image";
 import { createClient } from "../../../../../utils/supabase/client";
-
 import useVectorModal from "../../../../../context/useVectorModal";
+import LoadingVector from "./LoadingVector";
 
+async function fetchPublicUrl(url:string){
+  const supabase = createClient();
+  const { data :{publicUrl} } =  supabase.storage
+    .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
+    .getPublicUrl(`${url}`);
+  return publicUrl;
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const VectorCard = ({ card }:{card:any}) => {
-  const { setOpenVectorModal, setSelectedVector, setSelectedVectorUrl } =
-    useVectorModal();
-  const supabase = createClient();
-  const { data :{publicUrl} } = supabase.storage
-    .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-    .getPublicUrl(`${card.jpeg_path}`);
+const  VectorCard=({ card }:{card:any})=>{
+  return (<Suspense  fallback={<LoadingVector/>}>
+     <Vector cardData={card}/>
+  </Suspense>)
+}
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const Vector= ({ cardData }:{cardData:any}) => {
+  // console.log(cardData);
+  const { setOpenVectorModal, setSelectedVector, setSelectedVectorUrl } = useVectorModal();
+  const publicUrl = use(fetchPublicUrl(cardData.jpeg_path));
   function handleVectorCardClick() {
-    console.log(card);
-    setSelectedVector(card);
+    console.log(cardData);
+    setSelectedVector(cardData);
     setSelectedVectorUrl(publicUrl);
     setOpenVectorModal(true);
   }
@@ -30,7 +40,7 @@ const VectorCard = ({ card }:{card:any}) => {
             src={publicUrl}
             width={400}
             height={400}
-          />);
+          />)
 };
 
 export default memo(VectorCard);

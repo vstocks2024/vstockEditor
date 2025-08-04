@@ -1,7 +1,7 @@
 "use client";
 import useVectorModal from "@/context/useVectorModal";
 import { createClient } from "@/utils/supabase/client";
-import { memo, Suspense } from "react";
+import { memo } from "react";
 import { useEffect, useState } from "react";
 import SimilarVectorCard from "./SimilarVectorCard";
 import useVectorsData from "@/context/useVectorsData";
@@ -113,9 +113,7 @@ const SimilarVectors = () => {
        {similarVectors && 
    // eslint-disable-next-line @typescript-eslint/no-explicit-any
         similarVectors.map((item:any)=>{
-          return (<Suspense key={item.vector_id}>
-            <SimilarVectorCard  props={{vectorId:`${item.vector_id}`,jpegPath:`${item.jpeg_path}`}}/>
-            </Suspense>)
+          return (<SimilarVectorCard key={item.vector_id}  props={{vectorId:`${item.vector_id}`,jpegPath:`${item.jpeg_path}`}}/> )
         })}
         </Masonry>
       </ResponsiveMasonry>

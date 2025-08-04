@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 type Params = Promise<{ name: string }>
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
 
@@ -12,6 +12,6 @@ export default async function VectorsNamePage({
     const {name}=await params;
     const { page } = await searchParams;
     if(name.toLowerCase()!=="category" &&  name.toLowerCase()!=="categories")
-    redirect(`/pages/home/vectors/category/${name}?page=${page || 1}`);
-    else redirect(`/pages/home/vectors?page=${page || 1}`);
+    permanentRedirect(`/pages/home/vectors/category/${name}?page=${page || 1}`);
+    else permanentRedirect(`/pages/home/vectors?page=${page || 1}`);
 }

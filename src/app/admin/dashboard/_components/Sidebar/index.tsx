@@ -106,7 +106,7 @@ const menuGroups = [
       {
         icon: <HiOutlineUserGroup size={24}/>,
         label: "Subscribers",
-        route: "/admin/dashboard",
+        route: "/admin/dashboard/subscribers",
       },
       {
         icon: <BsCalendarEvent size={24}/>,

@@ -17,6 +17,7 @@
   /* --font-mono: var(--font-geist-mono); */
   /* --font-poppins:var(--font-open-sans); */
   --font-primary:var(--font-open-sans);
+  --color-searchtags-border:#ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
