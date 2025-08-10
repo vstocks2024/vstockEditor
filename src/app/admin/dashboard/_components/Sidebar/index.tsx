@@ -20,6 +20,7 @@ import { HiOutlinePrinter } from "react-icons/hi2";
 import { FaVectorSquare } from "react-icons/fa";
 import { RiHashtag } from "react-icons/ri";
 import { FaPaintRoller } from "react-icons/fa6";
+import { MdOutlineSubscriptions } from "react-icons/md";
 
 interface SidebarProps {
   sidebarOpen: boolean;
@@ -107,6 +108,11 @@ const menuGroups = [
         icon: <HiOutlineUserGroup size={24}/>,
         label: "Subscribers",
         route: "/admin/dashboard/subscribers",
+      },
+      {
+        icon: <MdOutlineSubscriptions size={24}/>,
+        label: "Subscription Plans",
+        route: "/admin/dashboard/subscription-plans",
       },
       {
         icon: <BsCalendarEvent size={24}/>,

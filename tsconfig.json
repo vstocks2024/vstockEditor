@@ -22,6 +22,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/context/useVectorModal.jsx", "src/app/(admin)/admin/dashboard/vectors/_components/SelectCategory.jsx", "src/app/(admin)/admin/dashboard/vectors/_components/SelectTags.jsx", "src/app/(admin)/admin/dashboard/categories/_components/CategorySearchInput.jsx", "src/app/(admin)/admin/dashboard/uploads/videos/_components/EditVideoForm.jsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/context/useVectorModal.jsx", "src/app/(admin)/admin/dashboard/vectors/_components/SelectCategory.jsx", "src/app/(admin)/admin/dashboard/vectors/_components/SelectTags.jsx", "src/app/(admin)/admin/dashboard/categories/_components/CategorySearchInput.jsx", "src/app/(admin)/admin/dashboard/uploads/videos/_components/EditVideoForm.jsx", "src/context/useSubscriptionPlanContext.jsx"],
   "exclude": ["node_modules"]
 }
