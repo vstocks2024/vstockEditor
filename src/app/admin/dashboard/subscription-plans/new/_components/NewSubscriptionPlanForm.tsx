@@ -7,6 +7,7 @@ import Discount from './Discount';
 import Description from './Description';
 import { Button } from 'flowbite-react';
 import { handleNewSubscriptionPlanSubmitForm } from '@/actions/admin/dashboard/subscription-plan';
+import SubscriptionPlanTableBtn from '../../_components/SubscriptionPlanTableBtn';
 
 const initialState = {
   category:  undefined,
@@ -22,7 +23,8 @@ const NewSubscriptionPlanForm=()=>{
       handleNewSubscriptionPlanSubmitForm,
       initialState
     );
-  return (
+  return (<div>
+  <div className='flex flex-row items-center justify-end'><SubscriptionPlanTableBtn/></div>
     <form action={action} className="mx-2 my-2 p-4  w-full flex-col  gap-4 border-2  rounded-md border-gray-400">
      <SelectCategory/>
      <Duration/>
@@ -44,6 +46,7 @@ const NewSubscriptionPlanForm=()=>{
              </Button>
            </div>
     </form>
+    </div>
   )
 }
 

@@ -26,7 +26,7 @@ const Video = ({ cardData }: { cardData: any }) => {
   const { setOpenVideoModal, setSelectedVideo, setSelectedVideoUrl } =useVideoModal();
   const videoRef = useRef<HTMLVideoElement>(null);
   const publicUrl = use(fetchPublicUrl(cardData.path));
-  const [formatedVideoLength, setFormatedVideoLength] =useState("00:00");
+  // const [formatedVideoLength, setFormatedVideoLength] =useState("00:00");
   function handleVideoCardClick() {
     console.log(cardData);
     setSelectedVideo(cardData);
@@ -45,13 +45,13 @@ videoRef.current?.pause();
   useEffect(() => {
     const currentRef=videoRef.current;
     if (currentRef) {
-      currentRef.addEventListener("click", handleVideoCardClick);
+      // currentRef.addEventListener("click", handleVideoCardClick);
       currentRef.addEventListener("mouseover", handleMouseOverVideo);
       currentRef.addEventListener("mouseout", handleMouseOutVideo);
     }
     return () => {
       if (currentRef) {
-        currentRef.removeEventListener("click", handleVideoCardClick);
+        // currentRef.removeEventListener("click", handleVideoCardClick);
         currentRef.removeEventListener("mouseover", handleMouseOverVideo);
         currentRef.removeEventListener("mouseout", handleMouseOutVideo);
       }
@@ -60,15 +60,16 @@ videoRef.current?.pause();
 
   return (
     <div className="rounded-[20px] bg-transparent  flex flex-col items-center justify-start relative">
-      <div className="bg-transparent text-white py-1 absolute  text-sm bottom-2 left-2">
+      {/* <div className="bg-transparent text-white py-1 absolute  text-sm bottom-2 left-2">
         <strong>  {formatedVideoLength}</strong>
-          </div>
+          </div> */}
     <video
-            onLoadedData={() => {
-            const videoLength = videoRef.current?.duration ?? 0;
-            setFormatedVideoLength(formatTimeToMinSec(videoLength));
+          //   onLoadedData={() => {
+          //   const videoLength = videoRef.current?.duration ?? 0;
+          //   setFormatedVideoLength(formatTimeToMinSec(videoLength));
             
-          }}
+          // }}
+      onClick={handleVideoCardClick}
       ref={videoRef}
       muted
       autoPlay={true}

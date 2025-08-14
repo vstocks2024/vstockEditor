@@ -1,6 +1,5 @@
 "use client";
 import { TableCell } from "flowbite-react";
-import { MdEdit } from "react-icons/md";
 import Link from "next/link";
 import React, { memo } from "react";
 
@@ -9,8 +8,9 @@ const VideoEditButton = ({videoId}:{videoId:string}) => {
     <TableCell>
       <Link
         href={`/admin/dashboard/uploads/videos/edit/${videoId}`}
+        className="text-blue-600 hover:underline hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-700"
       >
-        <MdEdit fill="blue" size={30} />
+        Edit
       </Link>
     </TableCell>
   );

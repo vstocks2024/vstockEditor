@@ -3,8 +3,12 @@ import { memo } from "react";
 import PriceCard from "./PriceCard";
 import { useState } from "react";
 import { nanoid } from "nanoid";
+import supabase from "@/utils/supabase/supabaseBrowserClient";
 
 const MonthlyYearlyBtn = () => {
+
+  // const [monthlycards, setMonthlyCards] = useState([]);
+  // const [yearlycards, setYearlyCards] = useState([]);
   const monthlycards = [
     {
       picurl: "/images/Group 8.png",
@@ -31,21 +35,21 @@ const MonthlyYearlyBtn = () => {
 
   const yearlycards = [
     {
-      picurl: "/images/Group 8.png",
+      picurl: "/images/free.png",
       plan: "FREE",
       desc: "We provide complete features and certainly no less competitive with other video applications",
       money: 0,
       avaliability: "Try For Free",
     },
     {
-      picurl: "/images/Group 6.png",
+      picurl: "/images/basic.png",
       plan: "BASIC",
       desc: "We proide complete features and certoiny no less competitve with other video oppliconons",
       money: 4999,
       avaliability: "Try Basic",
     },
     {
-      picurl: "/images/Group 7.png",
+      picurl: "/images/pro.png",
       plan: "PRO",
       desc: "We proide complete features and certoiny no less competitve with other video oppliconons",
       money: 6999,
@@ -54,10 +58,24 @@ const MonthlyYearlyBtn = () => {
   ];
 
   const [switcher, setSwitcher] = useState<string>("Monthly");
-  const handleSwitcher = () => {
+  const handleSwitcher = async () => {
     if (switcher === "Monthly") {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { data, error } = await supabase
+        .from("subscription_plan")
+        .select("*")
+        .eq("duration", "yearly");
+      if (error) throw new Error(error.message);
+      console.log(data);
       setSwitcher("Yearly");
     } else if (switcher === "Yearly") {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { data, error } = await supabase
+        .from("subscription_plan")
+        .select("*")
+        .eq("duration", "monthly");
+      if (error) throw new Error(error.message);
+      console.log(data);
       setSwitcher("Monthly");
     }
   };

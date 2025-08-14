@@ -6,6 +6,8 @@ type prevStateType = {
   videodescription: string | undefined;
   videocategory: string[] | undefined;
   videotags: string[] | undefined;
+  videolicense: string | undefined;
+  videoorientation: string | undefined;
   videofile: File | undefined;
 };
 
@@ -16,7 +18,9 @@ export async function handleNewVideoSubmitForm(
   const videoname = (formData.get("videoname") as string) || undefined;
   const videodescription =(formData.get("videodescription") as string) || undefined;
   const videocategory =(formData.getAll("videocategory") as string[]) || undefined;
-  const videotags = (formData.getAll("videotags") as string[]) || undefined;
+const videotags = (formData.getAll("videotags") as string[]) || undefined;
+  const videolicense = (formData.get("videolicense") as string) || undefined;
+  const videoorientation = (formData.get("videoorientation") as string) || undefined;
   const videofile = (formData.get("videofile") as File) || undefined;
   try {
     const supabase = await createClient();
@@ -25,6 +29,8 @@ export async function handleNewVideoSubmitForm(
       videodescription &&
       videocategory &&
       videotags &&
+      videolicense &&
+      videoorientation &&
       videofile
     ) {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -49,6 +55,8 @@ export async function handleNewVideoSubmitForm(
             p_name: videoname,
             p_description: videodescription,
             p_path: `${data.path}`,
+            p_license: videolicense,
+            p_orientation: videoorientation,
             p_tag_ids: videotags,
             p_category_ids: videocategory,
           }
@@ -67,6 +75,8 @@ export async function handleNewVideoSubmitForm(
       videodescription,
       videocategory,
       videotags,
+      videolicense,
+      videoorientation,
       videofile,
     };
   }
@@ -107,8 +117,7 @@ export async function handleVideoDelete(videoPath: string, formData: FormData) {
     console.log("videoPath", videoPath);
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { data, error } = await supabase.storage
-      .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-
+      .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
       .remove([videoPath.toString()]);
 
     if (error) throw new Error(error.message);

@@ -15,6 +15,8 @@ import { memo } from "react";
 import CreatePlanBtn from "./CreatePlanBtn";
 import PlanDateCell from "./PlanDateCell";
 import useSubscriptionPlanContext from "@/context/useSubscriptionPlanContext";
+import SubscriptionDeleteBtn from "./SubscriptionPlanDeleteBtn";
+import SubscriptionPlanDeleteBtn from "./SubscriptionPlanDeleteBtn";
 
 
 const PlanTable = () => {
@@ -24,14 +26,15 @@ const PlanTable = () => {
   return (
     <div className="overflow-x-overflow">
      <div className="flex flex-row items-center  justify-end mb-2"> <CreatePlanBtn /></div>
-      <Table className="border" hoverable>
+      <Table className="border rounded-[10px]" hoverable>
         <TableHead>
           <TableRow>
-            <TableHeadCell className="w-[180px] px-1 text-center">Plan Id</TableHeadCell>
+            <TableHeadCell className="w-[200px] px-1 text-center">Plan Id</TableHeadCell>
             <TableHeadCell className="w-[80px] px-1 text-center">Category</TableHeadCell>
             <TableHeadCell className="w-[500px] px-1 text-center">Description</TableHeadCell>
-            <TableHeadCell className="w-[100px] px-1 text-center">Price</TableHeadCell>
-            <TableHeadCell className="w-[100px] px-1 text-center">Duration</TableHeadCell>
+            <TableHeadCell className="w-[70px] px-1 text-center">Price</TableHeadCell>
+            <TableHeadCell className="w-[50px] px-1 text-center">Discount</TableHeadCell>
+            <TableHeadCell className="w-[50px] px-1 text-center">Duration</TableHeadCell>
             <TableHeadCell className="w-[100px] px-1 text-center">Created At</TableHeadCell>
             <TableHeadCell className="w-[70px] px-1 text-center">
               <span className="sr-only">Edit</span>
@@ -46,14 +49,17 @@ const PlanTable = () => {
             subscriptionPlans.map((item: any) => {
               return (
                 <TableRow
-                  key={nanoid()}
+                  key={nanoid().toString()}
                   className="bg-white dark:border-gray-700 dark:bg-gray-800"
                 >
-                  <TableCell className="whitespace-wrap font-medium text-gray-900 dark:text-white">
+                  <TableCell className="whitespace-wrap text-center px-1 font-medium text-gray-900 dark:text-white">
                     {item.plan_id}
                   </TableCell>
-                  <TableCell>{item.category}</TableCell>
-                  <TableCell>{item.description}</TableCell>
+                  <TableCell className="text-center">{item.category}</TableCell>
+                  <TableCell className="text-center px-1">{item.description}</TableCell>
+                  <TableCell className="text-center">{item.price}</TableCell>
+                  <TableCell className="text-center">{item.discount}</TableCell>
+                  <TableCell className="text-center">{item.duration}</TableCell>
                   <PlanDateCell createdAt={item.created_at}/>
                   <TableCell>
                     <Link
@@ -63,15 +69,7 @@ const PlanTable = () => {
                       Edit
                     </Link>
                   </TableCell>
-                  <TableCell>
-                    <Button
-                      className="cursor-pointer"
-                      onClick={() =>{} }
-                      color={"red"}
-                    >
-                      Delete
-                    </Button>
-                  </TableCell>
+   <SubscriptionPlanDeleteBtn planId={item.plan_id}/>
                 </TableRow>
               );
             })}

@@ -1,5 +1,7 @@
 "use server";
 import { createClient } from "@/utils/supabase/server";
+import { revalidateTag } from "next/cache";
+import { permanentRedirect } from "next/navigation";
 
 type prevStateType = {
   category: string | undefined,
@@ -46,4 +48,23 @@ const { data, error } = await supabase
     };
   }
 
+}
+
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function handleSubscriptionPlanDelete(planId: string, formData: FormData) {
+  try {
+    const supabase = await createClient();
+    console.log("planId", planId);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { error } = await supabase
+  .from('subscription_plan')
+  .delete()
+  .eq('plan_id', planId)
+  if(error) throw new Error(`Error deleting subscription plan: ${error.message}`);
+  revalidateTag(planId);
+   permanentRedirect("/admin/dashboard/users"); 
+  } catch (error) {
+    console.error("Error deleting video:", error);
+  }
 }

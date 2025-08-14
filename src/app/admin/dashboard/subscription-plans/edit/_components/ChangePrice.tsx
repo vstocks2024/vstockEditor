@@ -5,7 +5,6 @@ import React, { memo, useEffect, useRef, useState } from 'react'
 import { BiPencil, BiSave } from 'react-icons/bi';
 
 const ChangePrice=()=> {
-  
       const priceRef = useRef<HTMLInputElement>(null);
       const params = useParams<{ planId: string }>();
       const [price, setPrice] = useState<string>("");
@@ -26,7 +25,7 @@ const ChangePrice=()=> {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { data, error } = await supabase
           .from("subscription_plan")
-          .update({ price: price })
+          .update({ price: price, updated_at: new Date() })
           .eq("plan_id", params.planId)
           .select();
         if (error) throw new Error(error.message);
@@ -41,7 +40,7 @@ const ChangePrice=()=> {
         <div className='mt-2'>
           <div className="my-2 block">
             <Label
-              className="after:ml-0.5 after:text-red-500 after:content-['*'] text-lg text-gray-400"
+              className="after:ml-0.5 after:text-red-500 after:content-['*']  text-gray-400"
               htmlFor="planprice"
             >
               Change Price
@@ -50,7 +49,7 @@ const ChangePrice=()=> {
           <div className="flex flex-row items-center justify-between">
             <TextInput
               ref={priceRef}
-              className="w-[90%] text-lg"
+              className="w-[90%]"
               disabled
               id="planprice"
               name="planprice"

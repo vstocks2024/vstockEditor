@@ -26,7 +26,7 @@ console.log(e.target.value);
         <div className="flex flex-row justify-center items-center gap-2">
           <Radio
             className="cursor-pointer"
-            name="free"
+            name="videolicense"
             value="free"
             onChange={handleLicenseChange}
           />
@@ -35,7 +35,7 @@ console.log(e.target.value);
         <div className="flex flex-row justify-center items-center gap-2">
           <Radio
             className="cursor-pointer"
-            name="premium"
+            name="videolicense"
             value="premium"
             onChange={handleLicenseChange}
           />

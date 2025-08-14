@@ -1,7 +1,6 @@
 "use client";
-import { TableCell } from "flowbite-react";
+import { Button, TableCell } from "flowbite-react";
 import React, { memo } from "react";
-import { MdDelete } from "react-icons/md";
 import { handleVideoDelete } from "@/actions/admin/dashboard/videos";
 
 const VideoDeleteButton = ({ videoPath }: { videoPath: string }) => {
@@ -9,12 +8,13 @@ const VideoDeleteButton = ({ videoPath }: { videoPath: string }) => {
   return (
     <TableCell>
       <form action={handleVideoDeleteWithId}>
-        <button
+        <Button
           type="submit"
-          className="border-none p-0 bg-transparent outline-none"
+          className="border-none px-3 py-1 text-white cursor-pointer"
+         color={"red"}
         >
-          <MdDelete fill="red" size={30} className="cursor-pointer" />
-        </button>
+          Delete
+        </Button>
       </form>
     </TableCell>
   );

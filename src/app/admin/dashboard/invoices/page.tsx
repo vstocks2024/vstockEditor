@@ -1,9 +1,19 @@
+import React from "react";
+import DefaultLayout from "../_components/Layouts/DefaultLayout";
+import Breadcrumb from "../_components/Breadcrumbs/Breadcrumb";
+import InvoicesTable from "./_components/InvoicesTable";
+
+export const dynamic = 'force-dynamic';
+
 export default function InvoicesPage() {
   return (
-    <div className="container mx-auto py-2">
-      <h1 className="text-2xl font-bold">Invoices</h1>
-      <p className="mt-4">This page will display the invoices for the admin dashboard.</p>
-      {/* Additional content can be added here */}
-    </div>
+    <DefaultLayout>
+      <main className="mx-auto w-full ">
+        <Breadcrumb pageName="Invoices" />
+        <div className="container mx-auto py-2">
+          <InvoicesTable/>
+        </div>
+      </main>
+    </DefaultLayout>
   );
 }

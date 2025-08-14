@@ -15,6 +15,8 @@ const initialState = {
   videodescription: undefined,
   videocategory: undefined,
   videotags:undefined,
+  videolicense: undefined,
+  videoorientation: undefined,
   videofile: undefined,
 };
 

@@ -25,7 +25,7 @@ const ChangeDuration=()=> {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { data, error } = await supabase
       .from("subscription_plan")
-      .update({ duration: duration })
+      .update({ duration: duration ,updated_at: new Date() })
       .eq("plan_id", params.planId)
       .select();
     if (error) throw new Error(error.message);
@@ -37,13 +37,13 @@ const ChangeDuration=()=> {
     getPlanDuration();
   }, []);
   return (
-    <div>
+    <div className='mt-2'>
       <div className="my-2 block">
         <Label
           className="after:ml-0.5 after:text-red-500 after:content-['*'] text-gray-400"
           htmlFor="planduration"
         >
-          Vector Name
+          Change Duration
         </Label>
       </div>
       <div className="flex flex-row items-center justify-between">

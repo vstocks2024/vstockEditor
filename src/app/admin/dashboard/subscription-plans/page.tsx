@@ -4,7 +4,7 @@ import Breadcrumb from "../_components/Breadcrumbs/Breadcrumb";
 import SubscriptionPlanContextWrapper from "./_components/SubscriptionPlanContextWrapper";
 export const dynamic = 'force-dynamic';
 
-export default function CustomersPage() {
+export default function SubscriptionPlansPage() {
   return (
     <DefaultLayout>
       <main className="mx-auto w-full ">

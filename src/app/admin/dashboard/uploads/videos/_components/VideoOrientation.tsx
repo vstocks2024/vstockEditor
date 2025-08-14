@@ -24,7 +24,7 @@ const VectorOrientationField = () => {
         <div className="flex flex-row justify-center items-center gap-2">
           <Radio
             className="cursor-pointer"
-            name="horizontal"
+            name="videoorientation"
             value="horizontal"
             onChange={handleOrientationChange}
           />
@@ -33,7 +33,7 @@ const VectorOrientationField = () => {
         <div className="flex  flex-row  justify-center items-center gap-2">
           <Radio
             className="cursor-pointer"
-            name="vertical"
+            name="videoorientation"
             value="vertical"
             onChange={handleOrientationChange}
           />
@@ -42,7 +42,7 @@ const VectorOrientationField = () => {
         <div className="flex flex-row justify-center items-center gap-2">
           <Radio
             className="cursor-pointer"
-            name="square"
+            name="videoorientation"
             value="square"
             onChange={handleOrientationChange}
           />

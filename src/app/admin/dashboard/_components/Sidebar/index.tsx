@@ -250,8 +250,8 @@ const menuGroups = [
    {
     icon: <HiOutlinePrinter size={24}/>,
     label: "Invoices",
-    route: "/admin/dashboard",
-    // route: "/admin/dashboard/invoices",
+    // route: "/admin/dashboard",
+    route: "/admin/dashboard/invoices",
    },
    {
     icon: <CgProfile size={24}/>,

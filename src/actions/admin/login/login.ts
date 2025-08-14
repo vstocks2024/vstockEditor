@@ -7,7 +7,7 @@ export async function handleAdminLoginFormSubmit(formData: FormData) {
   try {
     const supabase = await createClient();
     const data = {
-      email: formData.get("adminEmail") as string,
+      email: formData.get("adminEmail")  as string,
       password: formData.get("adminPass") as string,
     };
     const { error } = await supabase.auth.signInWithPassword(data);

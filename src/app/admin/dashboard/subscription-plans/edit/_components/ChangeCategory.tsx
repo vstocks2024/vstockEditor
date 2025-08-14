@@ -16,7 +16,7 @@ const ChangeCategory = () => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { data, error } = await supabase
       .from("subscription_plan")
-      .update({ category: e.target.value.toString() })
+      .update({ category: e.target.value.toString() ,updated_at: new Date() })
       .eq("plan_id", params.planId)
       .select();
     if (error) throw new Error(error.message);
@@ -40,14 +40,14 @@ const ChangeCategory = () => {
     <div className='my-2'>
       <div className="my-2 block">
         <Label
-          className=" after:ml-0.5 after:text-red-500 after:content-['*']  text-lg text-gray-400"
+          className=" after:ml-0.5 after:text-red-500 after:content-['*']  text-gray-400"
           htmlFor="changecategory"
         >
           Change Category
         </Label>
       </div>
 
-      <div className="flex flex-row  items-center justify-start space-x-4 text-lg">
+      <div className="flex flex-row  items-center justify-start space-x-4">
         <div key={nanoid().toString()} className="flex flex-row justify-center items-center gap-2">
           <Radio
             className="cursor-pointer"

@@ -20,7 +20,7 @@ const VideoTable = () => {
   const { videos } = useAdminVideos();
   return (
     <div className="overflow-x-auto">
-      <Table hoverable>
+      <Table className="border rounded-md border-gray-400" hoverable>
         <TableHead>
           <TableRow>
             <TableHeadCell className="w-[300px] text-center">
