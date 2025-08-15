@@ -1,7 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
+import CardLoading from "@/app/pages/home/_components/CardLoading";
 import { createClient } from "@/utils/supabase/client";
 import { TableCell } from "flowbite-react";
-import React, { memo } from "react";
+import React, { memo, Suspense } from "react";
 
 const VectorURLImg = ({ vectorPath }: { vectorPath: string }) => {
   async function handleVectorDownload() {
@@ -24,12 +26,9 @@ const VectorURLImg = ({ vectorPath }: { vectorPath: string }) => {
   }
   return (
     <TableCell className="w-[160px] text-center p-1 font-medium text-gray-900 dark:text-white">
-      <img
-        alt=""
-        onClick={handleVectorDownload}
-        className="aspect-auto rounded-md cursor-pointer"
-        src={`${process.env.NEXT_PUBLIC_SUPABASE_VECTOR_PATH}/${vectorPath}`}
-      />
+      <Suspense fallback={<CardLoading/>}>
+      <img alt="Vector Image" onClick={handleVectorDownload} className="aspect-auto rounded-md cursor-pointer" src={`${process.env.NEXT_PUBLIC_SUPABASE_VECTOR_PATH}/${vectorPath}`} />
+      </Suspense>
     </TableCell>
   );
 };

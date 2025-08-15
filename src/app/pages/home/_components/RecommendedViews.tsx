@@ -1,9 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React, { memo } from "react";
+import React, { memo, Suspense } from "react";
 import "../../../globals.css";
 import Image from "next/image";
 import Link from "next/link";
+import LoadingVideo from "../videos/_components/LoadingVideo";
+import RecommendedVideo from "./RecommendedVideo";
+import LoadingVector from "../vectors/_components/LoadingVector";
 
 const RecommendedViews = () => {
   return (
@@ -24,22 +27,14 @@ const RecommendedViews = () => {
               className="cursor-pointer flex flex-col items-center justify-center"
               href={"/"}
             >
-              <video
-                muted
-                autoPlay
-                loop
-                playsInline
-                className="w-[264px]  md:w-[565px] aspect-video bg-cover  rounded-[20px]  justify-self-center"
-              >
-                <source
-                  src="https://uqmdwdzmfmvegzpietkc.supabase.co/storage/v1/object/public/vstock.bucket.1/admin_animations/animation-2.mp4"
-                  type="video/mp4"
-                />
-              </video>
+              <Suspense fallback={<LoadingVideo/>}>
+              <RecommendedVideo/>
+              </Suspense>
             </Link>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-4">
               <Link href={"/pages/home"}>
+              <Suspense fallback={<LoadingVector/>}>
                 <Image
                   width={264}
                   height={187.217}
@@ -47,8 +42,10 @@ const RecommendedViews = () => {
                   src="/images/r1.svg"
                   alt={""}
                 />
+                </Suspense>
               </Link>
               <Link href={"/pages/home"}>
+              <Suspense fallback={<LoadingVector/>}>
                 <Image
                   width={264}
                   height={187.217}
@@ -56,9 +53,11 @@ const RecommendedViews = () => {
                   src="/images/r3.svg"
                   alt={""}
                 />
+                </Suspense>
               </Link>
 
               <Link href={"/"}>
+              <Suspense fallback={<LoadingVector/>}>
                 <Image
                   width={264}
                   height={187.217}
@@ -66,9 +65,11 @@ const RecommendedViews = () => {
                   src="/images/r2.svg"
                   alt={""}
                 />
+                </Suspense>
               </Link>
 
               <Link href={"/"}>
+              <Suspense fallback={<LoadingVector/>}>
                 <Image
                   width={264}
                   height={187.217}
@@ -76,6 +77,7 @@ const RecommendedViews = () => {
                   src="/images/r4.svg"
                   alt={""}
                 />
+                </Suspense>
               </Link>
             </div>
           </div>

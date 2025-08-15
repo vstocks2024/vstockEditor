@@ -3,7 +3,7 @@ import { memo } from "react";
 import PasswordInputWrapper from "./PasswordInputWrapper";
 import { handleAdminLoginFormSubmit } from "@/actions/admin/login/login";
 // import Link from "next/link";
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { jwtDecode, JwtPayload } from "jwt-decode";
 import { createClient } from "@/utils/supabase/server";
 
@@ -19,7 +19,7 @@ const AdminLoginSection = async () => {
 
   if (session?.access_token) {
     const decodedToken = jwtDecode<ExtendedJwtPayload>(session?.access_token);
-    if (decodedToken.user_role === "admin") redirect("/admin/dashboard/users");
+    if (decodedToken.user_role === "admin") permanentRedirect("/admin/dashboard/users");
   }
     else return (
     <section className="flex flex-col items-center justify-center font-primary w-[400px] h-[350px] bg-gray-100">

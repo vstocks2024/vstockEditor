@@ -1,6 +1,7 @@
 import Breadcrumb from "../../../../_components/Breadcrumbs/Breadcrumb";
 import DefaultLayout from "../../../../_components/Layouts/DefaultLayout";
-// import EditVideoForm from "../../_components/EditVideoForm";
+import EditVideoForm from "../_components/EditVideoForm";
+
 
 export default async function VideoEditByIdPage({
   params,
@@ -14,8 +15,8 @@ export default async function VideoEditByIdPage({
       <main className="mx-auto w-full ">
         <Breadcrumb pageName="Uploads / Videos / Edit" />
         <div className="container mx-auto py-2">
-          {id}
-          {/* <EditVideoForm videoId={id}/> */}
+          
+          <EditVideoForm/>
         </div>
       </main>
     </DefaultLayout>

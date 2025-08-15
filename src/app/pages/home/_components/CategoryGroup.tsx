@@ -1,10 +1,12 @@
-import React, { memo } from 'react'
+import React, { memo, Suspense } from 'react'
 import CategoryGroupOne from './CategoryGroupOne'
 import CategoryGroupTwo from './CategoryGroupTwo'
 import CategoryAnimationLink from './CategoryAnimationLink'
 import CategoryVectorLink from './CategoryVectorLink'
 import CategoryIllustrationsLink from './CategoryIllustrationsLink'
 import CategoryEditorLink from './CategoryEditorLink'
+import LoadingVector from '../vectors/_components/LoadingVector'
+import LoadingVideo from '../videos/_components/LoadingVideo'
 
 const CategoryGroup=() =>{
   return (<>
@@ -13,10 +15,10 @@ const CategoryGroup=() =>{
       <CategoryGroupTwo/>
       </div>
       <div className='hidden xl:flex xl:flex-row xl:items-center xl:justify-between '>
-             <CategoryVectorLink />
-              <CategoryAnimationLink/>
-              <CategoryIllustrationsLink/>
-              <CategoryEditorLink/>
+            <Suspense fallback={<LoadingVector/>}> <CategoryVectorLink /></Suspense>
+              <Suspense fallback={<LoadingVideo/>}><CategoryAnimationLink/></Suspense>
+              <Suspense fallback={<LoadingVector/>}><CategoryIllustrationsLink/></Suspense>
+              <Suspense fallback={<LoadingVideo/>}><CategoryEditorLink/></Suspense>
       </div>
       </>
   )

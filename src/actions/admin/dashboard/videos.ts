@@ -1,5 +1,7 @@
 "use server";
 import { createClient } from "@/utils/supabase/server";
+import { revalidateTag } from "next/cache";
+import { permanentRedirect } from "next/navigation";
 
 type prevStateType = {
   videoname: string | undefined;
@@ -111,16 +113,23 @@ export async function handleVideoDetailsSubmit(
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function handleVideoDelete(videoPath: string, formData: FormData) {
+export async function handleVideoDelete(videoId: string, formData: FormData) {
   try {
     const supabase = await createClient();
-    console.log("videoPath", videoPath);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    console.log("videoId", videoId);
+    const { data:videoData,error:videoDataError } = await supabase
+  .from('video_details')
+  .delete()
+  .eq('video_id', videoId)
+  .select();
+    if (videoDataError) throw new Error(videoDataError.message);
     const { data, error } = await supabase.storage
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-      .remove([videoPath.toString()]);
-
-    if (error) throw new Error(error.message);
+      .remove([videoData[0].path]);
+      if(error) throw new Error(error.message);
+      console.log("Video deleted successfully:", data);
+       revalidateTag(videoId);
+       permanentRedirect("/admin/dashboard/uploads/videos"); 
   } catch (error) {
     console.error("Error deleting video:", error);
   }

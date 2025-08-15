@@ -8,7 +8,7 @@ const VideoEditButton = ({videoId}:{videoId:string}) => {
     <TableCell>
       <Link
         href={`/admin/dashboard/uploads/videos/edit/${videoId}`}
-        className="text-blue-600 hover:underline hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-700"
+        className="text-blue-600 hover:underline text-center hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-700"
       >
         Edit
       </Link>

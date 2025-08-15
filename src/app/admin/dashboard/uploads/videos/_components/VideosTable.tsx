@@ -23,7 +23,7 @@ const VideoTable = () => {
       <Table className="border rounded-md border-gray-400" hoverable>
         <TableHead>
           <TableRow>
-            <TableHeadCell className="w-[300px] text-center">
+            <TableHeadCell className="w-[250px] text-center">
               DOWNLOAD VIDEO
             </TableHeadCell>
             <TableHeadCell className="w-[100px] text-center">
@@ -52,13 +52,13 @@ const VideoTable = () => {
                   className="bg-white dark:border-gray-700 dark:bg-gray-800"
                 >
                   <VideoTableCell
-                    props={{ videoPath: `${item.path}` }}
+                    videoPath={`${item.path}` }
                   />
-                  <TableCell>{item.video_id}</TableCell>
-                  <TableCell>{item.name}</TableCell>
-                  <TableCell>{item.description}</TableCell>
+                  <TableCell className="text-center">{item.video_id}</TableCell>
+                  <TableCell className="text-center">{item.name}</TableCell>
+                  <TableCell className="text-center">{item.description}</TableCell>
                   <VideoEditButton videoId={item.video_id} />
-                  <VideoDeleteButton videoPath={item.path} />
+                  <VideoDeleteButton videoId={item.video_id} />
                 </TableRow>
               );
             })
