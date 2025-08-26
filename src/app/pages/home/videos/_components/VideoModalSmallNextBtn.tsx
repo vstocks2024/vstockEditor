@@ -6,12 +6,13 @@ import { FaChevronRight } from "react-icons/fa";
 
 const VideoModalSmallNextBtn = () => {
   const {videos}=useVideosData();
-  const {selectedVideo,setSelectedVideo}=useVideoModal();
+  const {selectedVideo,setSelectedVideo,setIsPlaying}=useVideoModal();
   function handleModalNextClick() {
     const index = videos.indexOf(selectedVideo);
     const lastIndex = videos.length-1;
     if (index >= 0 && index <= lastIndex) {
          setSelectedVideo(videos.at(index+1));
+          setIsPlaying(false);
     }
   }
 

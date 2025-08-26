@@ -98,18 +98,19 @@ const SimilarVideos = () => {
 
   return (
     <div className="m-0.5">
-      <h4 className="text-[14px] m-0.5 font-semibold">More like this</h4>
-           <ResponsiveMasonry 
+      <h4 className="text-[14px] mx-0.5 mt-0.5 mb-1 font-semibold">More like this</h4>
+           <ResponsiveMasonry  
         columnsCountBreakPoints={{
           384: 1,
-          640: 1,
-          768: 1,
-          1024: 2,
+          512:2,
+          640: 2,
+          768: 2,
+          1024: 3,
           1280: 3,
           1536: 4,
         }}
       >
-        <Masonry gutter="30px" columnsCount={6}>
+        <Masonry gutter="" columnsCount={7}>
        {similarVideos && 
    // eslint-disable-next-line @typescript-eslint/no-explicit-any
         similarVideos.map((item:any)=>{

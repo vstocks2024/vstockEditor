@@ -35,21 +35,21 @@ const MonthlyYearlyBtn = () => {
 
   const yearlycards = [
     {
-      picurl: "/images/free.png",
+      picurl: "/images/Group 8.png",
       plan: "FREE",
       desc: "We provide complete features and certainly no less competitive with other video applications",
       money: 0,
       avaliability: "Try For Free",
     },
     {
-      picurl: "/images/basic.png",
+      picurl: "/images/Group 6.png",
       plan: "BASIC",
       desc: "We proide complete features and certoiny no less competitve with other video oppliconons",
       money: 4999,
       avaliability: "Try Basic",
     },
     {
-      picurl: "/images/pro.png",
+      picurl: "/images/Group 7.png",
       plan: "PRO",
       desc: "We proide complete features and certoiny no less competitve with other video oppliconons",
       money: 6999,

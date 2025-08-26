@@ -21,6 +21,7 @@ export const VideoModalContextProvider = ({ children }) => {
   const [selectedVideo, setSelectedVideo] = useState({});
   const [selectedVideoUrl, setSelectedVideoUrl] = useState();
   const [like, setLike] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   function handleVideoModalSize() {
     if (typeof window !== "undefined") {
@@ -54,7 +55,7 @@ export const VideoModalContextProvider = ({ children }) => {
     if (selectedVideo != {}) {
       const { data :{publicUrl} } = supabase.storage
         .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-        .getPublicUrl(selectedVideo.jpeg_path);
+        .getPublicUrl(selectedVideo.path);
       setSelectedVideoUrl(publicUrl);
     }
   }, [selectedVideo]);
@@ -76,6 +77,8 @@ export const VideoModalContextProvider = ({ children }) => {
     setSelectedVideo,
     like,
     setLike,
+    isPlaying,
+    setIsPlaying,
   };
 
   return (

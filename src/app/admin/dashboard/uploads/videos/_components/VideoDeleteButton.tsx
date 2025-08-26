@@ -10,7 +10,7 @@ const VideoDeleteButton = ({ videoId }: { videoId: string }) => {
       <form action={handleVideoDeleteWithId}>
         <Button
           type="submit"
-          className="border-none px-3 py-1 text-center text-white cursor-pointer"
+          className="border-none px-3 py-1.5 text-center text-white cursor-pointer"
          color={"red"}
         >
           Delete

@@ -15,7 +15,7 @@ const VideoMp4DownloadLink = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
-  async function handleSVGDownload() {
+  async function handleMP4Download() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
       (!loggedInUser && loggedInAdmin) ||
@@ -26,15 +26,15 @@ const VideoMp4DownloadLink = () => {
         const supabase = createClient();
         const { data, error } = await supabase.storage
           .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-          .download(selectedVideo?.svg_path);
+          .download(selectedVideo?.path);
         if (error) throw new Error(error.message);
         const link = document.createElement("a");
         link.href = URL.createObjectURL(data);
-        link.download = `${selectedVideo?.svg_path.split("/")[2]}`;
+        link.download = `${selectedVideo?.path.split("/")[2]}`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        toast.success("SVG File Download", {
+        toast.success("MP4 File Download", {
           position: "top-right",
           autoClose: 4000,
           hideProgressBar: true,
@@ -47,38 +47,38 @@ const VideoMp4DownloadLink = () => {
         });
             if (loggedInUser && !loggedInAdmin) {
             const { count, error } = await supabase
-              .from("user_vector_download")
+              .from("user_video_download")
               .select("*", { count: "exact" })
               .eq("user_id", loggedInUser?.id)
-              .eq("vector_id", selectedVideo?.vector_id);
+              .eq("video_id", selectedVideo?.video_id);
             if (error) throw new Error(error.message);
             if (count === 0) {
               // eslint-disable-next-line @typescript-eslint/no-unused-vars
               const { data, error: dataError } = await supabase
-                .from("user_vector_download")
+                .from("user_video_download")
                 .insert([
                   {
                     user_id: loggedInUser?.id,
-                    vector_id: selectedVideo?.vector_id,
+                    video_id: selectedVideo?.video_id,
                   },
                 ]);
               if (dataError) throw new Error(dataError.message);
             }
           } else if (!loggedInUser && loggedInAdmin) {
             const { count, error } = await supabase
-              .from("user_vector_download")
+              .from("user_video_download")
               .select("*", { count: "exact" })
               .eq("user_id", loggedInAdmin?.id)
-              .eq("vector_id", selectedVideo?.vector_id);
+              .eq("video_id", selectedVideo?.video_id);
             if (error) throw new Error(error.message);
             if (count === 0) {
               // eslint-disable-next-line @typescript-eslint/no-unused-vars
               const { data, error: dataError } = await supabase
-                .from("user_vector_download")
+                .from("user_video_download")
                 .insert([
                   {
                     user_id: loggedInAdmin?.id,
-                    vector_id: selectedVideo?.vector_id,
+                    video_id: selectedVideo?.video_id,
                   },
                 ]);
               if (dataError) throw new Error(dataError.message);
@@ -111,11 +111,11 @@ const VideoMp4DownloadLink = () => {
           <button
             className={`bg-[#0BAC6F]  ${
               loading ? "cursor-progress" : "cursor-pointer"
-            } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
-            onClick={handleSVGDownload}
+            } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-full p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
+            onClick={handleMP4Download}
             disabled={loading}
           >
-            SVG&nbsp;
+             MP4&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
         </>

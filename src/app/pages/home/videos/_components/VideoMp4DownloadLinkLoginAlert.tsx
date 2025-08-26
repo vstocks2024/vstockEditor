@@ -22,10 +22,10 @@ const VideoMp4DownloadLinkLoginAlert = () => {
       <AlertDialog>
         <AlertDialogTrigger asChild>
         <button
-        className={`bg-[#0BAC6F]  cursor-pointer
-        flex flex-row font-primary items-center flex-nowrap text-nowrap justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white`}
+        className={`bg-[#0BAC6F]  cursor-pointer  w-full
+        flex flex-row font-primary items-center flex-nowrap text-nowrap justify-center  p-1 rounded-full text-lg font-normal text-white`}
       >
-        AI&nbsp;
+        MP4&nbsp;
         <FaArrowDownLong size={13} color="#FFFFFF" />
       </button>
         </AlertDialogTrigger>

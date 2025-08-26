@@ -3,21 +3,22 @@
 
 import useVideoModal from "@/context/videos/useVideoModal";
 import { Modal, ModalBody } from "flowbite-react";
-import { memo } from "react";
+import { memo ,useState ,useRef, useEffect } from "react";
 import VideoModalCloseButton from "./VideoModalCloseButton";
 import VideoModalPreviousBtn from "./VideoModalPreviousBtn";
 import VideoModalNextBtn from "./VideoModalNextBtn";
 import RelatedTag from "./RelatedTag";
 import SimilarVideos from "./SimilarVideos";
 import { PiShareFatFill } from "react-icons/pi";
-import Link from "next/link";
 import VideoLikeShareWrapper from "./VideoLikeShareWrapper";
 import { FaHeart } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import { Bounce, ToastContainer } from "react-toastify";
 import VideoModalSmallPreviousBtn from "./VideoModalSmallPreviousBtn";
 import VideoModalSmallNextBtn from "./VideoModalSmallNextBtn";
-import VideoDownloadLink from "./VideoDownloadLink";
+import VideoMp4DownloadLink from "./VideoMp4DownloadLink";
+import VideoPlayBtn from "./VideoPlayBtn";
+import VideoPauseBtn from "./VideoPauseBtn";
 
 
 const VideoModal = () => {
@@ -27,8 +28,58 @@ const VideoModal = () => {
     setOpenVideoModal,
     sizeVideoModal,
     selectedVideoUrl,
+    isPlaying,
+    setIsPlaying,
   } = useVideoModal();
   const router = useRouter();
+  
+  const videoRef =useRef<HTMLVideoElement>(null);
+  const playIconRef=useRef<HTMLButtonElement>(null);
+  const pauseIconRef=useRef<HTMLButtonElement>(null);
+  function handleVideoPlaying(){
+    if(videoRef.current){
+      if(isPlaying===true){
+        videoRef.current?.pause();
+        setIsPlaying(false);
+      
+      }else if(isPlaying===false){
+      const playPromise = videoRef.current?.play();
+      if(playPromise !== undefined){
+        playPromise
+        .then(() => {
+        videoRef.current?.play();
+        setIsPlaying(true);
+        })
+        .catch((error) => {
+          console.log("Auto-play was prevented",error);
+          videoRef.current?.pause();
+          setIsPlaying(false);
+        })
+      }
+    }
+  }
+}
+
+    useEffect(() => {
+  const currentPlayIconRef= playIconRef.current;
+  const currentPauseIconRef= pauseIconRef.current;
+  const currentRef= videoRef.current;
+    
+    if (currentPlayIconRef && currentPauseIconRef  && currentRef) {
+      // currentRef.addEventListener("click", handleVideoPlaying);
+      // currentPlayIconRef.addEventListener("click", handleVideoPlaying);
+      // currentPauseIconRef.addEventListener("click", handleVideoPlaying);
+
+    }
+    return () => {
+      if (currentPlayIconRef && currentPauseIconRef && currentRef ) {
+        // currentRef.removeEventListener("click", handleVideoPlaying);
+        // currentPlayIconRef.removeEventListener("click", handleVideoPlaying);
+        // currentPauseIconRef.removeEventListener("click", handleVideoPlaying);
+   
+      }
+    };
+  }, []);
   return (
     <>
       <Modal
@@ -41,20 +92,20 @@ const VideoModal = () => {
       >
         <VideoModalPreviousBtn />
         <VideoModalCloseButton />
-        <ModalBody>
+        <ModalBody className="p-4">
           <div className="m-0.5  flex flex-col font-primary">
             <div className=" m-0.5  justify-start items-start flex flex-col  lg:flex-row">
               <div className="relative  m-0.5   flex flex-col items-center justify-center  w-full  lg:w-[60%] xl:w-[65%]">
-                <Link className="cursor-pointer" href={"/"}>
-                
+                {/* <Link className="cursor-pointer" href={"/"}> */}
                 <video
+                ref={videoRef}
+                onClick={handleVideoPlaying}
                   muted
-                  autoPlay
-                  loop
-                  className={`h-[250px] sm:h-[350px] md:h-[375px] lg:h-[400px] xl:h-[425px] 2xl:h-[450px] rounded-md cursor-pointer aspect-auto`}
+                  className={`rounded-[10px] cursor-pointer  aspect-video`}
                    src={selectedVideoUrl}
                   />
-                </Link>
+                  {isPlaying ? <VideoPauseBtn onClick={handleVideoPlaying}  />  : <VideoPlayBtn onClick={handleVideoPlaying} />}
+                {/* </Link> */}
                 <div className="absolute inline-block -translate-x-[10%] -translate-y-[15%] top-[2%] right-[1%] items-center justify-center space-y-1 lg:hidden">
                   <FaHeart fill="black" className="cursor-pointer" size={30} />
                   <PiShareFatFill fill="black" className="cursor-pointer" size={30}/>
@@ -80,7 +131,7 @@ const VideoModal = () => {
                   </p>
 
                   <div className="flex flex-row w-full items-center justify-around  m-0.5 p-1">
-                 <VideoDownloadLink/>
+                 <VideoMp4DownloadLink/>
                   </div>
                 </div>
                 <div className=" hidden lg:flex lg:flex-col bg-[#F3F3F3] h-auto w-full  items-center space-y-1 px-3 py-1">

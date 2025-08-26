@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import _ from "lodash";
 import supabase from "@/utils/supabase/supabaseBrowserClient";
@@ -12,6 +12,8 @@ export const VectorsDataContextProvider = ({ children }) => {
   const params = useParams();
   const [totalPages, setTotalPages] = useState(0);
   const pageLimit = 30;
+
+
 
   async function getVectorsData() {
     try {
