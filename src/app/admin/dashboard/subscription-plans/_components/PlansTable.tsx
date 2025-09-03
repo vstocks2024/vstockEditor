@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import {
-  Button,
   Table,
   TableBody,
   TableCell,
@@ -15,7 +14,6 @@ import { memo } from "react";
 import CreatePlanBtn from "./CreatePlanBtn";
 import PlanDateCell from "./PlanDateCell";
 import useSubscriptionPlanContext from "@/context/useSubscriptionPlanContext";
-import SubscriptionDeleteBtn from "./SubscriptionPlanDeleteBtn";
 import SubscriptionPlanDeleteBtn from "./SubscriptionPlanDeleteBtn";
 
 
@@ -56,7 +54,7 @@ const PlanTable = () => {
                     {item.plan_id}
                   </TableCell>
                   <TableCell className="text-center">{item.category}</TableCell>
-                  <TableCell className="text-center px-1">{item.description}</TableCell>
+                  <TableCell className="text-justify px-1">{item.description}</TableCell>
                   <TableCell className="text-center">{item.price}</TableCell>
                   <TableCell className="text-center">{item.discount}</TableCell>
                   <TableCell className="text-center">{item.duration}</TableCell>

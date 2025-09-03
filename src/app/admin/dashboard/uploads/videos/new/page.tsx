@@ -5,6 +5,7 @@ import NewVideoForm from "../_components/NewVideoForm";
 import GoToVideos from "../_components/GoToVideos";
 
 export default function NewVideosPage() {
+  // if(Math.random()>0.1) throw new Error("Radmon Error Testing");
   return (
     <DefaultLayout>
       <main className="mx-auto w-full ">

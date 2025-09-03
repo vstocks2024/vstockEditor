@@ -1,7 +1,6 @@
 "use client";
 import VideoFilters from "./VideoFilters";
 import VideoModal from "./VideoModal";
-import { memo } from "react";
 import VideosData from "./VideosData";
 import useVideoFilter from "@/context/videos/useVideoFilter";
 
@@ -16,4 +15,4 @@ const VideosGrid = () => {
   );
 };
 
-export default memo(VideosGrid);
+export default VideosGrid;

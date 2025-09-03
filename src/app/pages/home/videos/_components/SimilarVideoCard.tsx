@@ -1,8 +1,9 @@
 "use client";
-import React, { memo ,useState ,useRef } from 'react';
-import { createClient } from '@/utils/supabase/client';
+import React, { memo ,useState ,useRef, useEffect } from 'react';
+import supabase from '@/utils/supabase/supabaseBrowserClient';
 import useVideosData from '@/context/videos/useVideosData';
 import useVideoModal from '@/context/videos/useVideoModal';
+import LoadingVideo from './LoadingVideo';
 import { formatTimeToMinSec } from "@/utils";
 type SimilarVideoCardPropsType={
     videoId:string;
@@ -13,19 +14,56 @@ const SimilarVideoCard=({props}:{props:SimilarVideoCardPropsType})=>{
 const videoRef = useRef<HTMLVideoElement>(null);
   const {videos}= useVideosData();
   const {setSelectedVideo}=useVideoModal();
+  const [publicUrl, setPublicUrl] = useState<string | undefined>(undefined);
   const [formatedVideoLength, setFormatedVideoLength] =useState("00:00");
-   const supabase=createClient();
-   const { data :{publicUrl} } = supabase
-  .storage
-  .from('vstock.bucket.1')
-  .getPublicUrl(`${props.videoPath}`);
-
+    
   function handleClickSimilarVideo(){
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const result = videos.find((obj:any) => obj.video_id === props.videoId);
-  // console.log(result);
   setSelectedVideo(result)
   }
+
+    function handleMouseOverVideo() {
+      videoRef.current?.play();
+    }
+  
+    function handleMouseOutVideo() {
+      videoRef.current?.pause();
+    }
+  
+    useEffect(() => {
+      // const currentRef = videoRef.current;
+      // if (currentRef) {
+        // currentRef.addEventListener("click", handleVideoCardClick);
+      //   currentRef.addEventListener("mouseover", handleMouseOverVideo);
+      //   currentRef.addEventListener("mouseout", handleMouseOutVideo);
+      // }
+
+      const fetchPublicUrl =   () => {
+        const { data: { publicUrl } } =   supabase.storage
+          .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
+          .getPublicUrl(`${props.videoPath}`);
+        setPublicUrl(publicUrl ?? undefined);
+      };
+      fetchPublicUrl();
+    // return () => {
+        // if (currentRef) {
+          // currentRef.removeEventListener("click", handleVideoCardClick);
+      //     currentRef.removeEventListener("mouseover", handleMouseOverVideo);
+      //     currentRef.removeEventListener("mouseout", handleMouseOutVideo);
+      //   }
+      // };
+    }, [props.videoPath]);
+  
+  
+
+
+  
+
+  
+  
+
+    if(publicUrl===undefined) return (<LoadingVideo/>);
 
     return (
             <div className="rounded-[20px] bg-transparent  flex flex-col items-center justify-start relative">
@@ -37,12 +75,14 @@ const videoRef = useRef<HTMLVideoElement>(null);
                 const videoLength = videoRef.current?.duration ?? 0;
                 setFormatedVideoLength(formatTimeToMinSec(videoLength));
               }}
+      ref={videoRef}
       onClick={handleClickSimilarVideo}
+      onMouseOver={handleMouseOverVideo}
+      onMouseOut={handleMouseOutVideo}
       muted
-      autoPlay
       className="w-[400px]  aspect-auto rounded-[20px]  justify-self-center cursor-pointer"
       src={publicUrl}
-      preload="none"
+      preload="metadata"
     />
         </div>
       )

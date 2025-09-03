@@ -56,7 +56,7 @@ const VideoTable = () => {
                   />
                   <TableCell className="text-center">{item.video_id}</TableCell>
                   <TableCell className="text-center">{item.name}</TableCell>
-                  <TableCell className="text-center">{item.description}</TableCell>
+                  <TableCell className="text-justify">{item.description}</TableCell>
                   <VideoEditButton videoId={item.video_id} />
                   <VideoDeleteButton videoId={item.video_id} />
                 </TableRow>

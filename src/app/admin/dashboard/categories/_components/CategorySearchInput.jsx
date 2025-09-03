@@ -1,6 +1,6 @@
 "use client";
 import { createClient } from "@/utils/supabase/client";
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 import { BiLoaderCircle } from "react-icons/bi";
 import { useDebouncedCallback } from "use-debounce";
 import React from "react";

@@ -4,6 +4,7 @@ import Breadcrumb from "../_components/Breadcrumbs/Breadcrumb";
 import TagsContextWrapper from "./_components/TagsContextWrapper";
 
 export const dynamic = 'force-dynamic';
+export const revalidate=0;
 
 export default function TagsPage() {
   return (

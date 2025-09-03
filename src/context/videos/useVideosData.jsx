@@ -11,11 +11,12 @@ export const VideosDataContextProvider = ({ children }) => {
   const sp = new URLSearchParams(searchParams);
   const params = useParams();
   const [totalPages, setTotalPages] = useState(0);
-  const pageLimit = 30;
+  // const pageLimit = 20;
 
   async function getVideosData() {
     try {
       const page = Number(searchParams.get("page") ?? 1);
+      const pageLimit = Number(searchParams.get("limit") ?? 20);
       if (params.name === undefined || null || "") {
         const license = searchParams.get("license") ?? undefined;
         const orientation = searchParams.get("orientation") ?? undefined;
@@ -839,6 +840,7 @@ export const VideosDataContextProvider = ({ children }) => {
 
   async function getTotalPages() {
     try {
+      const pageLimit = Number(searchParams.get("limit") ?? 20);
       if (params.name === undefined || null || "") {
         const license = searchParams.get("license") ?? undefined;
         const orientation = searchParams.get("orientation") ?? undefined;

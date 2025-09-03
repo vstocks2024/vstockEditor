@@ -4,6 +4,7 @@ import Breadcrumb from "../_components/Breadcrumbs/Breadcrumb";
 import InvoicesTable from "./_components/InvoicesTable";
 
 export const dynamic = 'force-dynamic';
+export const revalidate=0;
 
 export default function InvoicesPage() {
   return (

@@ -4,6 +4,7 @@ import Breadcrumb from "../_components/Breadcrumbs/Breadcrumb";
 import VectorTableContextWrapper from "./_components/VectorTableContextWrapper";
 
 export const dynamic = 'force-dynamic';
+export const revalidate=0;
 
 export default function VectorsPage() {
   return (

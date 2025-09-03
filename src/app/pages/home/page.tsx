@@ -7,14 +7,12 @@ import EditOwn from "./_components/EditOwn";
 import RecommendedViews from "./_components/RecommendedViews";
 
 export default function HomePage() {
-
+// if(Math.random()>0.2) throw new Error("Random error for testing error boundary");
   return (
     <MainHomeLayout>
-      
         <Category />
         <div className="mt-[40px] " />
         <NewlyAdded />
-      
       <EditOwn/>
       <div className="mt-[45px]">
         <PromotionalViews/>

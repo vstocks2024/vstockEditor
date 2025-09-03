@@ -16,7 +16,7 @@ const VideosPagination = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const currentPage = Number(searchParams.get("page") ?? 1);
-  const { totalPages } = useVideosData();
+  const { totalPages,setVideos } = useVideosData();
   
   return (
     <>
@@ -27,6 +27,7 @@ const VideosPagination = () => {
               <PaginationContent className="cursor-pointer">
                 <PaginationItem>
                     <PaginationPrevious
+                    onClick={()=>setVideos([])}
                     className="cursor-pointer"
                     href={
                      `${pathname}?${new URLSearchParams({
@@ -40,6 +41,8 @@ const VideosPagination = () => {
                   <>
                     <PaginationItem>
                       <PaginationLink
+                      onClick={()=>setVideos([])}
+                      
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "1",
@@ -52,7 +55,9 @@ const VideosPagination = () => {
                     </PaginationItem>
                     {currentPage === 1 ? (
                       <PaginationItem>
-                        <PaginationLink
+                        <PaginationLink 
+                        onClick={()=>setVideos([])}
+                        
                           href={`${pathname}?${new URLSearchParams({
                             ...Object.fromEntries(searchParams),
                             page: "2",
@@ -77,7 +82,7 @@ const VideosPagination = () => {
                   <>
                     {currentPage - 1 >= 2 ? (
                       <PaginationItem>
-                        <PaginationLink
+                        <PaginationLink onClick={()=>setVideos([])} 
                           href={`${pathname}?${new URLSearchParams({
                             ...Object.fromEntries(searchParams),
                             page: String(currentPage - 1),
@@ -92,7 +97,7 @@ const VideosPagination = () => {
                     )}
 
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: String(currentPage),
@@ -106,7 +111,7 @@ const VideosPagination = () => {
 
                     {currentPage + 1 <= totalPages - 1 ? (
                       <PaginationItem>
-                        <PaginationLink
+                        <PaginationLink 
                           href={`${pathname}?${new URLSearchParams({
                             ...Object.fromEntries(searchParams),
                             page: String(currentPage + 1),
@@ -136,7 +141,7 @@ const VideosPagination = () => {
                   <>
                     {currentPage === totalPages ? (
                       <PaginationItem>
-                        <PaginationLink
+                        <PaginationLink 
                           href={`${pathname}?${new URLSearchParams({
                             ...Object.fromEntries(searchParams),
                             page: String(currentPage - 1),
@@ -150,7 +155,7 @@ const VideosPagination = () => {
                       <></>
                     )}
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: String(totalPages),
@@ -195,7 +200,7 @@ const VideosPagination = () => {
                 {totalPages === 1 ? (
                   <>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "1",
@@ -213,7 +218,7 @@ const VideosPagination = () => {
                 {totalPages === 2 ? (
                   <>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "1",
@@ -225,7 +230,7 @@ const VideosPagination = () => {
                       </PaginationLink>
                     </PaginationItem>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "2",
@@ -243,7 +248,7 @@ const VideosPagination = () => {
                 {totalPages === 3 ? (
                   <>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "1",
@@ -255,7 +260,7 @@ const VideosPagination = () => {
                       </PaginationLink>
                     </PaginationItem>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "2",
@@ -267,7 +272,7 @@ const VideosPagination = () => {
                       </PaginationLink>
                     </PaginationItem>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "3",
@@ -285,7 +290,7 @@ const VideosPagination = () => {
                 {totalPages === 4 ? (
                   <>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "1",
@@ -297,7 +302,7 @@ const VideosPagination = () => {
                       </PaginationLink>
                     </PaginationItem>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "2",
@@ -309,7 +314,7 @@ const VideosPagination = () => {
                       </PaginationLink>
                     </PaginationItem>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "3",
@@ -321,7 +326,7 @@ const VideosPagination = () => {
                       </PaginationLink>
                     </PaginationItem>
                     <PaginationItem>
-                      <PaginationLink
+                      <PaginationLink 
                         href={`${pathname}?${new URLSearchParams({
                           ...Object.fromEntries(searchParams),
                           page: "4",
@@ -338,7 +343,7 @@ const VideosPagination = () => {
                 )}
 
                 <PaginationItem>
-                <PaginationNext 
+                <PaginationNext  
                            href={`${pathname}?${new URLSearchParams({
                             ...Object.fromEntries(searchParams),
                             page: currentPage + 1 > totalPages ?  String(Number(totalPages)):String(Number(currentPage)+1),

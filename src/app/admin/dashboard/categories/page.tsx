@@ -4,6 +4,8 @@ import Breadcrumb from "../_components/Breadcrumbs/Breadcrumb";
 import CategoryContextWrapper from "./_components/CategoryContextWrapper";
 
 export const dynamic = 'force-dynamic';
+export const revalidate=0;
+
 export default function CategoryPage(){
    return (
     <DefaultLayout>

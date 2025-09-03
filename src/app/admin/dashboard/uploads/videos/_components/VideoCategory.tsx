@@ -100,6 +100,8 @@ import React, { memo, useEffect, useState } from "react";
 
 const VideoCategory = () => {
   const [categories, setCategories] = useState<unknown[] | null>([]);
+  const [error,setError]=useState<string | null>(null);
+
   async function getCategory() {
     const supabase = createClient();
     const { data, error } = await supabase.from("category").select("*");
@@ -111,7 +113,17 @@ const VideoCategory = () => {
   useEffect(() => {
     getCategory();
   }, []);
+  function handleCategoryValidation(e: React.ChangeEvent<HTMLSelectElement>) {
+    if(!e.target) return;
+    setError(null);
+    const selectedOptions = Array.from(e.target.selectedOptions).map(
+      (option) => option.value
+    );
+    if(selectedOptions.length===0){
+      setError("Please select at least one category.");
+    }
 
+  }
   return (
     <div>
       <div className="my-2 block  font-primary">
@@ -124,13 +136,17 @@ const VideoCategory = () => {
       </div>
       <div className="flex flex-row items-start  justify-start space-x-2">
         <select id="videocategory" 
+        onChange={handleCategoryValidation}
+        onFocus={handleCategoryValidation}
+        onBlur={()=>setError(null)}
         name="videocategory"
         multiple 
         required
         className="w-[40%] h-[200px] border focus:outline-[#2E67DD] p-2 cursor-pointer  rounded-md">
-          {categories &&
+          {
+            categories &&
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            categories.map((item: any) => {
+            categories?.map((item: any) => {
               return (
                 <option value={item.id} key={nanoid().toString()}>
                   {item.name}
@@ -138,7 +154,9 @@ const VideoCategory = () => {
               );
             })}
         </select>
+        
       </div>
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
     </div>
   );
 };

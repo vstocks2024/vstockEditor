@@ -102,14 +102,12 @@ const SimilarVectors = () => {
            <ResponsiveMasonry 
         columnsCountBreakPoints={{
           384: 1,
-          640: 1,
-          768: 1,
-          1024: 2,
-          1280: 3,
+          640: 2,
+          1024: 3,
           1536: 4,
         }}
       >
-        <Masonry gutter="30px" columnsCount={6}>
+        <Masonry gutter="30px" columnsCount={4}>
        {similarVectors && 
    // eslint-disable-next-line @typescript-eslint/no-explicit-any
         similarVectors.map((item:any)=>{

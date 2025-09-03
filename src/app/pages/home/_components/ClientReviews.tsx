@@ -10,18 +10,21 @@ import { nanoid } from "nanoid";
 
 const clients = [
   {
+    id:"teLFgzXblR0WuGwe21WMjJ1nVGNdph55IQEnGpBWkW4=",
     name: "James Pattinson",
     star: 3,
     review: `"Lobortis leo pretium facilisis amet nisl at nec. Scelerisque risus tortor donec ipsum consequat semper consequat adipiscing ultrices."`,
     picture: "/images/men1.png",
   },
   {
+    id:"Kxr8l0acFCXo0Y1jXUdq0xXytsmDZV20q+kTdYxMeKA=",
     name: "Greg Stuart",
     star: 5,
     review: `"Vestibulum, cum nam non amet consectetur morbi aenean condimentum eget. Ultricies integer nunc neque accumsan laoreet. Viverra nibh ultrices."`,
     picture: "/images/men2.png",
   },
   {
+    id:"/cLYf1C/nYX5P3+SZqDoPJZeKPsIS/OYVEGs43wNxiU=",
     name: "Trevor Mitchell",
     star: 5,
     review: `“Ut tristique viverra sed porttitor senectus. A facilisis metus pretium ut habitant lorem. Velit vel bibendum eget aliquet sem nec, id sed. Tincidunt.”`,
@@ -55,7 +58,7 @@ const ClientReview = () => {
                 return (
                   <>
                     <ClientCard
-                      key={nanoid().toString().toLowerCase()}
+                      key={client.id}
                       name={client.name}
                       star={client.star}
                       review={client.review}

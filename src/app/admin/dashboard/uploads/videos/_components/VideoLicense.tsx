@@ -9,7 +9,7 @@ const VideoLicenseField = () => {
 const handleLicenseChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
 console.log(e.target.value);
 
-  };
+};
 
   return (
     <div>

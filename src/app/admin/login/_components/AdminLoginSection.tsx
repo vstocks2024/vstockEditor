@@ -2,7 +2,6 @@ import React from "react";
 import { memo } from "react";
 import PasswordInputWrapper from "./PasswordInputWrapper";
 import { handleAdminLoginFormSubmit } from "@/actions/admin/login/login";
-// import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import { jwtDecode, JwtPayload } from "jwt-decode";
 import { createClient } from "@/utils/supabase/server";
@@ -13,9 +12,7 @@ interface ExtendedJwtPayload extends JwtPayload {
 
 const AdminLoginSection = async () => {
   const supabase = await createClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+  const { data: { session } } = await supabase.auth.getSession();
 
   if (session?.access_token) {
     const decodedToken = jwtDecode<ExtendedJwtPayload>(session?.access_token);

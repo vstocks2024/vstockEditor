@@ -5,6 +5,7 @@ import React, { memo, useEffect, useState } from "react";
 
 const VideoTags = () => {
   const [tags, setTags] = useState<unknown[]>([]);
+  const [error,setError]=useState<string | null>(null);
   async function getTags() {
     const supabase = createClient();
     const { data, error } = await supabase.from("tags").select("*");
@@ -13,6 +14,17 @@ const VideoTags = () => {
       setTags(data);
     }
   }
+
+    function handleTagsValidation(e: React.ChangeEvent<HTMLSelectElement>) {
+      if(!e.target) return;
+      setError(null);
+      const selectedOptions = Array.from(e.target.selectedOptions).map(
+        (option) => option.value
+      );
+      if(selectedOptions.length===0){
+        setError("Please select at least one category.");
+      }
+    }
 
   useEffect(() => {
     getTags();
@@ -29,6 +41,9 @@ const VideoTags = () => {
       </div>
       <div className="">
         <select
+        onChange={handleTagsValidation}
+        onFocus={handleTagsValidation}
+        onBlur={()=>setError(null)}
         id="videotags"
         name="videotags"
         multiple
@@ -46,6 +61,7 @@ const VideoTags = () => {
             })}
         </select>
       </div>
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
     </div>
   );
 };

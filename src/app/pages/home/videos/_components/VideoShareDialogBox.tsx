@@ -27,12 +27,13 @@ const VideoShareDialogBox = ({ children }: { children: React.ReactNode }) => {
   async function handleGetSignedUrl() {
     const { data, error } = await supabase.storage
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-      .createSignedUrl(`${selectedVideo.jpeg_path}`, 60);
+      .createSignedUrl(`${selectedVideo.path}`, 3600);
     if (error) throw new Error(error.message);
     setSignedUrl(data.signedUrl);
   }
   async function handleClickShare() {
     try {
+      console.log(selectedVideo.video_id);
       if (loggedInUser && !loggedInAdmin) {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { data, error } = await supabase
@@ -59,7 +60,7 @@ const VideoShareDialogBox = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     handleGetSignedUrl();
-  }, []);
+  },[selectedVideo.path]);
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -77,6 +78,7 @@ const VideoShareDialogBox = ({ children }: { children: React.ReactNode }) => {
             </Label>
             <Input
               id="link"
+              className="text-black"
               defaultValue={signedUrl ? signedUrl : ""}
               readOnly
             />

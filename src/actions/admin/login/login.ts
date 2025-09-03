@@ -8,7 +8,6 @@ import { cookies } from "next/headers";
 export async function handleAdminLoginFormSubmit(formData: FormData) {
   try {
     const supabase = await createClient();
-    
     const data = {
       email: formData.get("adminEmail")  as string,
       password: formData.get("adminPass") as string,

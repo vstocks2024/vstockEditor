@@ -11,9 +11,9 @@ export async function handleCategoryFormSubmit(
   prevState: prevStateType,
   formData: FormData
 ): Promise<prevStateType> {
+  try{
   const categoryname = (formData.get("categoryname") as string) || undefined;
-  const categorydescription =
-    (formData.get("categorydescription") as string) || undefined;
+  const categorydescription =  (formData.get("categorydescription") as string) || undefined;
   const supabase = await createClient();  
   const { data, error } = await supabase.from('category').insert([{ name: `${categoryname}`, description: `${categorydescription}` }]).select()
   if (error) throw new Error(error.message);
@@ -22,4 +22,9 @@ export async function handleCategoryFormSubmit(
     categoryname,
     categorydescription,
   };
+}
+catch(error){
+  console.log(error);
+  throw new Error(`${error}`);
+}
 }

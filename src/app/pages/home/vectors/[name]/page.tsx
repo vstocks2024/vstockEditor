@@ -12,6 +12,6 @@ export default async function VectorsNamePage({
     const {name}=await params;
     const { page } = await searchParams;
     if(name.toLowerCase()!=="category" &&  name.toLowerCase()!=="categories")
-    permanentRedirect(`/pages/home/vectors/category/${name}?page=${page || 1}`);
-    else permanentRedirect(`/pages/home/vectors?page=${page || 1}`);
+    return permanentRedirect(`/pages/home/vectors/category/${name}?page=${page || 1}`);
+    else return permanentRedirect(`/pages/home/vectors?page=${page || 1}`);
 }
