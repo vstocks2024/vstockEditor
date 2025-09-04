@@ -24,7 +24,7 @@ const Category = () => {
     <div>
       <div className="my-2 block">
         <Label
-          className="after:ml-0.5 after:text-red-500 after:content-['*'] text-gray-400"
+          className="after:ml-0.5 after:text-red-500 after:content-['*'] text-black/80"
           htmlFor="category"
         >
           Category

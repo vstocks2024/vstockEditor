@@ -15,6 +15,9 @@ const initialState = {
   price: undefined,
   discount:undefined,
   description: undefined,
+    status:undefined,
+  statusCode: undefined,
+  message:undefined
 };
 
 const NewSubscriptionPlanForm=()=>{
@@ -46,6 +49,7 @@ const NewSubscriptionPlanForm=()=>{
              </Button>
            </div>
     </form>
+    {data && <p className={`${data.status==="OK" ?  "text-green-500":"text-red-500"} text-sm`}>{data?.message}</p> }
     </div>
   )
 }

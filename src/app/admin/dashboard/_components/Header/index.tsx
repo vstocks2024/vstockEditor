@@ -1,10 +1,10 @@
 import Link from "next/link";
-import DarkModeSwitcher from "./DarkModeSwitcher";
+// import DarkModeSwitcher from "./DarkModeSwitcher";
 // import DropdownNotification from "./DropdownNotification";
-
 import Image from "next/image";
-import SearchForm from "./SearchForm";
+// import SearchForm from "./SearchForm";
 import DropdownUserContextWrapper from "./DropdownUserContextWrapper";
+import { GiHamburgerMenu } from "react-icons/gi";
 
 const Header = (props: {
   sidebarOpen: string | boolean | undefined;
@@ -12,7 +12,7 @@ const Header = (props: {
 }) => {
   return (
     <header className="sticky top-0 z-999 flex w-full border-b border-stroke bg-white dark:border-stroke-dark dark:bg-gray-dark">
-      <div className="flex flex-grow items-center justify-between px-4 py-5 shadow-2 md:px-5 2xl:px-10">
+      <div className="flex flex-grow items-center justify-between px-2.5 py-5 shadow-2 md:px-4 2xl:px-6">
         <div className="flex items-center gap-2 sm:gap-4 lg:hidden">
           {/* <!-- Hamburger Toggle BTN --> */}
           <button
@@ -23,7 +23,7 @@ const Header = (props: {
             }}
             className="z-99999 block rounded-sm border border-stroke bg-white p-1.5 shadow-sm dark:border-dark-3 dark:bg-dark-2 lg:hidden"
           >
-            <span className="relative block h-5.5  w-5.5 cursor-pointer">
+            {/* <span className="relative block h-5.5  w-5.5 cursor-pointer">
               <span className="du-block absolute right-0 h-full w-full">
                 <span
                   className={`relative left-0 top-0 my-1 block h-0.5 w-0 rounded-sm bg-dark  delay-0 duration-200 ease-in-out dark:bg-white ${
@@ -53,7 +53,8 @@ const Header = (props: {
                   }`}
                 ></span>
               </span>
-            </span>
+            </span> */}
+            <GiHamburgerMenu fill="black" size={24}/>
           </button>
           {/* <!-- Hamburger Toggle BTN --> */}
 
@@ -77,7 +78,7 @@ const Header = (props: {
 
         <div className="hidden xl:block">
           <div>
-            <h1 className="mb-0.5 text-heading-5 font-bold text-dark dark:text-white">
+            <h1 className="mb-0.5  text-xl font-bold text-black/80">
               Dashboard
             </h1>
             {/* <p className="font-medium">Next.js Admin Dashboard Solution</p> */}
@@ -87,11 +88,11 @@ const Header = (props: {
         <div className="flex items-center justify-normal gap-2 2xsm:gap-4 lg:w-full lg:justify-between xl:w-auto xl:justify-normal">
           <ul className="flex items-center gap-2 2xsm:gap-4">
             {/* <!-- Search Form --> */}
-            <SearchForm />
+            {/* <SearchForm /> */}
             {/* <!-- Search Form --> */}
 
             {/* <!-- Dark Mode Toggle --> */}
-            <DarkModeSwitcher />
+            {/* <DarkModeSwitcher /> */}
             {/* <!-- Dark Mode Toggle --> */}
 
             {/* <!-- Notification Menu Area --> */}

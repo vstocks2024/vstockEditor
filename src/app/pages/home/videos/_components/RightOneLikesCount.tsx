@@ -5,10 +5,13 @@ import supabase from '@/utils/supabase/supabaseBrowserClient';
 import React, { memo, useEffect,useState } from 'react';
 
 const RightOneLikesCount=()=>{
-  const [likes,setLikes] = useState(0);
-  const {selectedVideo} = useVideoModal();
   
+  const {selectedVideo} = useVideoModal();
+  const [likes,setLikes] = useState(selectedVideo.likes);
+  console.log(selectedVideo.video_id);
+  console.log(selectedVideo.likes);
   useEffect(()=>{
+    setLikes(selectedVideo.likes);
     const channels = supabase.channel('custom-update-channel').on(
     'postgres_changes',
     { event:"UPDATE", schema: 'public', table: 'video_details' ,filter: `video_id=eq.${selectedVideo.video_id}` },

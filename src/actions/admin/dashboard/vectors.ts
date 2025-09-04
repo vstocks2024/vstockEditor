@@ -1,41 +1,63 @@
 "use server";
 
 import { createClient } from "@/utils/supabase/server";
+import { revalidatePath } from "next/cache";
 
 type prevStateType = {
-  vectorname: string | undefined;
-  vectordescription: string | undefined;
-  vectorcategories: string[] | undefined;
-  vectortags: string[] | undefined;
-  vectorlicense: string | undefined;
-  vectororientation: string | undefined;
-  vectorjpegfile: File | undefined;
-  vectorsvgfile: File | undefined;
-  vectoraifile: File | undefined;
-};
+      vectorname: string | undefined,
+      vectordescription: string | undefined,
+      vectorcategories: string[] | undefined,
+      vectortags: string[] | undefined,
+      vectorlicense: string | undefined,
+      vectororientation: string | undefined,
+      vectorjpegfile: File | undefined,
+      vectorsvgfile: File | undefined,
+      vectoraifile: File | undefined,
+      status: string | undefined,
+      statusCode: number | undefined,
+      message: string | undefined,
+    }
+  | null;
 
 export async function handleVectorFormSubmit(
   prevState: prevStateType,
   formData: FormData
 ): Promise<prevStateType> {
+  const vectorname = (formData.get("vectorname") as string) || undefined;
+  const vectordescription =
+    (formData.get("vectordescription") as string) || undefined;
+  const vectorcategories =
+    (formData.getAll("vectorcategories") as string[]) || undefined;
+  const vectortags = (formData.getAll("vectortags") as string[]) || undefined;
+  const vectorlicense = (formData.get("vectorlicense") as string) || undefined;
+  const vectororientation =
+    (formData.get("vectororientation") as string) || undefined;
+
+  const vectorjpegfile = (formData.get("vectorjpegfile") as File) || undefined;
+  const vectorsvgfile = (formData.get("vectorsvgfile") as File) || undefined;
+  const vectoraifile = (formData.get("vectoraifile") as File) || undefined;
+
   try {
     const supabase = await createClient();
-    const vectorname = (formData.get("vectorname") as string) || undefined;
-    const vectordescription =
-      (formData.get("vectordescription") as string) || undefined;
-    const vectorcategories =
-      (formData.getAll("vectorcategories") as string[]) || undefined;
-    const vectortags = (formData.getAll("vectortags") as string[]) || undefined;
-    const vectorlicense =
-      (formData.get("vectorlicense") as string) || undefined;
-    const vectororientation =
-      (formData.get("vectororientation") as string) || undefined;
-
-    const vectorjpegfile =
-      (formData.get("vectorjpegfile") as File) || undefined;
-    const vectorsvgfile = (formData.get("vectorsvgfile") as File) || undefined;
-    const vectoraifile = (formData.get("vectoraifile") as File) || undefined;
-
+    if (vectorname === undefined || vectordescription === undefined || vectorcategories === undefined
+|| vectortags === undefined || vectorlicense === undefined || vectororientation === undefined || vectorjpegfile === undefined
+|| vectorsvgfile === undefined || vectoraifile === undefined ) {
+      return {
+          vectorname: undefined,
+  vectordescription: undefined,
+  vectorcategories: undefined,
+  vectortags: undefined,
+  vectorlicense: undefined,
+  vectororientation: undefined,
+  vectorjpegfile:undefined,
+  vectorsvgfile:undefined,
+  vectoraifile:undefined,
+        status: "Error",
+        statusCode: 400,
+        message: "Please fill all the required fields"
+      };
+    }
+  
     const { data, error } = await supabase.rpc(
       "insert_vector_categories_tags",
       {
@@ -49,8 +71,23 @@ export async function handleVectorFormSubmit(
         p_tag_ids: vectortags,
       }
     );
-    if (error) console.error(error);
-    else {
+    if (error) {
+      console.error(error);
+      return {
+          vectorname: undefined,
+  vectordescription: undefined,
+  vectorcategories: undefined,
+  vectortags: undefined,
+  vectorlicense: undefined,
+  vectororientation: undefined,
+  vectorjpegfile:undefined,
+  vectorsvgfile:undefined,
+  vectoraifile:undefined,
+        status: "Error",
+        statusCode: 400,
+        message: error.message,
+      };
+    } else {
       console.log(data.success, data.vector_id);
       if (
         vectorjpegfile !== undefined &&
@@ -102,28 +139,74 @@ export async function handleVectorFormSubmit(
               p_svg_path: results[1]?.data?.path,
               p_vector_id: `${data.vector_id}`,
             });
-          if (insertedThreeFilesError)
+          if (insertedThreeFilesError) {
             console.error(insertedThreeFilesError.message);
-          else console.log(insertedThreeFiles);
+            return {
+                vectorname: undefined,
+  vectordescription: undefined,
+  vectorcategories: undefined,
+  vectortags: undefined,
+  vectorlicense: undefined,
+  vectororientation: undefined,
+  vectorjpegfile:undefined,
+  vectorsvgfile:undefined,
+  vectoraifile:undefined,
+              status: "Error",
+              statusCode: 400,
+              message: insertedThreeFilesError.message,
+            };
+          } 
         } catch (error) {
           console.error("Error uploading files:", error);
+          return {
+              vectorname: undefined,
+  vectordescription: undefined,
+  vectorcategories: undefined,
+  vectortags: undefined,
+  vectorlicense: undefined,
+  vectororientation: undefined,
+  vectorjpegfile:undefined,
+  vectorsvgfile:undefined,
+  vectoraifile:undefined,
+            status: "Error",
+            statusCode: 400,
+            message: `${error}`,
+          };
         }
       }
     }
-    return {
-      vectorname,
-      vectordescription,
-      vectorcategories,
-      vectortags,
-      vectorlicense,
-      vectororientation,
-      vectorjpegfile,
-      vectorsvgfile,
-      vectoraifile,
-    };
+    revalidatePath("/dashboard/vectors/new");
+    return null;
+  //   return {
+  //     vectorname,
+  //     vectordescription,
+  //     vectorcategories,
+  //     vectortags,
+  //     vectorlicense,
+  //     vectororientation,
+  //     vectorjpegfile,
+  //     vectorsvgfile,
+  //     vectoraifile,
+  //  status: "OK",
+  //             statusCode: 201,
+  //             message: "Vector Data Successfully Added"
+  //   };
   } catch (error) {
     console.error("Error uploading file:", error);
-    throw error;
+          return {
+              vectorname: undefined,
+  vectordescription: undefined,
+  vectorcategories: undefined,
+  vectortags: undefined,
+  vectorlicense: undefined,
+  vectororientation: undefined,
+  vectorjpegfile:undefined,
+  vectorsvgfile:undefined,
+  vectoraifile:undefined,
+            status: "Error",
+            statusCode: 400,
+            message: `${error}`,
+          };
   }
 }
 
@@ -231,19 +314,18 @@ export async function handleChangeVectorAIFile(
     .eq("vector_id", vectorId);
   if (error) throw new Error(error.message);
   else {
-    const { data: uploadedAI, error: uploadedAIError } =
-      await supabase.storage
-        .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-        .upload(
-          `admin_vectors/ai/${
-            vectoraifile.name.split(".")[0]
-          }_${Date.now()}.${vectoraifile.name.split(".")[1]}`,
-          vectoraifile,
-          {
-            cacheControl: "3600",
-            upsert: false,
-          }
-        );
+    const { data: uploadedAI, error: uploadedAIError } = await supabase.storage
+      .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
+      .upload(
+        `admin_vectors/ai/${vectoraifile.name.split(".")[0]}_${Date.now()}.${
+          vectoraifile.name.split(".")[1]
+        }`,
+        vectoraifile,
+        {
+          cacheControl: "3600",
+          upsert: false,
+        }
+      );
     if (uploadedAIError) throw new Error(uploadedAIError.message);
     else {
       const { data: insertedAIData, error: insertedAIDataError } =

@@ -13,7 +13,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   // minute: '2-digit',
 }).format(date);
   return (
-       <TableCell className="w-[70px] text-center p-1">
+       <TableCell className="w-[70px] text-center p- bg-[#FAF9FB]">
            {formattedDate}
         </TableCell>
   )

@@ -38,9 +38,9 @@ const CategoryTable = () => {
     <div className="overflow-x-overflow">
       <CategorySearchInput />
       <NewCategoryLinkBtn/>
-      <Table hoverable>
-        <TableHead>
-          <TableRow>
+      <Table className="border border-black/80 rounded-md "  hoverable>
+        <TableHead className="border-b border-r-black/80">
+          <TableRow className="">
             <TableHeadCell className="w-[100px]">Id</TableHeadCell>
             <TableHeadCell className="w-[100px]">Name</TableHeadCell>
             <TableHeadCell className="w-[500px]">Description</TableHeadCell>
@@ -53,21 +53,21 @@ const CategoryTable = () => {
             </TableHeadCell>
           </TableRow>
         </TableHead>
-        <TableBody className="divide-y">
+        <TableBody className="divide-y bg-[#FAF9FB]">
           {category &&
             category.map((item: any) => {
               return (
                 <TableRow
                   key={nanoid()}
-                  className="bg-white dark:border-gray-700 dark:bg-gray-800"
+                  className="bg-[#FAF9FB] dark:border-gray-700 dark:bg-gray-800"
                 >
-                  <TableCell className="whitespace-wrap font-medium text-gray-900 dark:text-white">
+                  <TableCell className="whitespace-wrap font-medium bg-[#FAF9FB] text-gray-900">
                     {item.id}
                   </TableCell>
-                  <TableCell>{item.name}</TableCell>
-                  <TableCell>{item.description}</TableCell>
+                  <TableCell className="bg-[#FAF9FB]">{item.name}</TableCell>
+                  <TableCell className="bg-[#FAF9FB]">{item.description}</TableCell>
                   <CategoryDateCell createdAt={item.createdAt}/>
-                  <TableCell>
+                  <TableCell className="bg-[#FAF9FB]">
                     <Link
                       href={`/admin/dashboard/categories/edit/${item.id}`}
                       className="font-medium text-[#2E67DD] hover:underline dark:text-[#2E67DD]"
@@ -75,7 +75,7 @@ const CategoryTable = () => {
                       Edit
                     </Link>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="bg-[#FAF9FB]">
                     <Button
                       className="cursor-pointer"
                       onClick={() => handleDeleteClick(item.id)}

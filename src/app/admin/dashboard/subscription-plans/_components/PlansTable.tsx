@@ -48,18 +48,18 @@ const PlanTable = () => {
               return (
                 <TableRow
                   key={nanoid().toString()}
-                  className="bg-white dark:border-gray-700 dark:bg-gray-800"
+                  className="bg-[#FAF9FB] dark:border-gray-700 dark:bg-gray-800"
                 >
-                  <TableCell className="whitespace-wrap text-center px-1 font-medium text-gray-900 dark:text-white">
+                  <TableCell className="whitespace-wrap  bg-[#FAF9FB] text-center px-1 font-medium">
                     {item.plan_id}
                   </TableCell>
-                  <TableCell className="text-center">{item.category}</TableCell>
-                  <TableCell className="text-justify px-1">{item.description}</TableCell>
-                  <TableCell className="text-center">{item.price}</TableCell>
-                  <TableCell className="text-center">{item.discount}</TableCell>
-                  <TableCell className="text-center">{item.duration}</TableCell>
+                  <TableCell className="text-center bg-[#FAF9FB]">{item.category}</TableCell>
+                  <TableCell className="text-justify bg-[#FAF9FB] px-1">{item.description}</TableCell>
+                  <TableCell className="text-center bg-[#FAF9FB]">{item.price}</TableCell>
+                  <TableCell className="text-center bg-[#FAF9FB]">{item.discount}</TableCell>
+                  <TableCell className="text-center bg-[#FAF9FB]">{item.duration}</TableCell>
                   <PlanDateCell createdAt={item.created_at}/>
-                  <TableCell>
+                  <TableCell className="bg-[#FAF9FB]">
                     <Link
                       href={`/admin/dashboard/subscription-plans/edit/${item.plan_id}`}
                       className="font-medium text-[#2E67DD] hover:underline dark:text-[#2E67DD]"

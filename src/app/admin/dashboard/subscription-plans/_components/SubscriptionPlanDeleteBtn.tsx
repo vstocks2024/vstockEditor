@@ -7,7 +7,7 @@ import { handleSubscriptionPlanDelete } from "@/actions/admin/dashboard/subscrip
 const SubscriptionPlanDeleteBtn = ({ planId }: { planId: string }) => {
   const handleSubscriptionPlanDeleteWithId = handleSubscriptionPlanDelete.bind(null, planId);
   return (
-    <TableCell>
+    <TableCell className="bg-[#FAF9FB]">
       <form action={handleSubscriptionPlanDeleteWithId}>
     <Button  type="submit"  className="cursor-pointer"  color={"red"}>
           Delete

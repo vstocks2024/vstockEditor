@@ -20,7 +20,10 @@ const initialState = {
   vectororientation: undefined,
   vectorjpegfile:undefined,
   vectorsvgfile:undefined,
-  vectoraifile:undefined
+  vectoraifile:undefined,
+        status: undefined,
+      statusCode: undefined,
+      message: undefined,
 };
 
 const NewVectorForm = () => {
@@ -30,6 +33,7 @@ const NewVectorForm = () => {
     initialState
   );
   return (
+    <div>
     <form
       action={action}
       className="mx-2 my-2 p-4 w-full flex-col  gap-4 border-2  rounded-md border-gray-400"
@@ -57,6 +61,8 @@ const NewVectorForm = () => {
         </Button>
       </div>
     </form>
+      {data && <p className={`${data?.status==="OK" ?  "text-green-500":"text-red-500"} text-sm`}>{data?.message}</p> }
+    </div>
   );
 };
 

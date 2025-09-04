@@ -381,7 +381,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
       >
  
         {/* <!-- SIDEBAR HEADER --> */}
-        <div className="flex flex-row w-full items-center justify-center  px-6 py-5.5 lg:py-0 xl:py-0">
+        <div className="flex flex-row w-full items-center justify-center  px-4 py-5.5 lg:py-0 xl:py-0">
         <Link  href="/">
             <Image
               width={90}
@@ -389,10 +389,10 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
               src={"/images/logo/logo.svg"}
               alt="Logo"
               priority
-              className="dark:hidden"
+              // className="dark:hidden"
               // style={{ width: "auto", height: "auto" }}
             />
-            <Image
+            {/* <Image
               width={90}
               height={90}
               src={"/images/logo/logo-dark.svg"}
@@ -400,7 +400,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
               priority
               className="hidden dark:block"
               // style={{ width: "auto", height: "auto" }}
-            />
+            /> */}
           </Link>
 
           <button
@@ -409,8 +409,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
           >
             <svg
               className="fill-current"
-              width="20"
-              height="18"
+              width="17"
+              height="15"
               viewBox="0 0 20 18"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -426,7 +426,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
 
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
           {/* <!-- Sidebar Menu --> */}
-          <nav className="mt-1 px-4 lg:px-6">
+          <nav className="mt-1 px-2 lg:px-4">
             {menuGroups.map((group, groupIndex) => (
               <div key={groupIndex}>
                 <h3 className="mb-5 text-sm font-medium text-dark-4 dark:text-dark-6">

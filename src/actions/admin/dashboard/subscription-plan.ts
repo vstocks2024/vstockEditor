@@ -1,6 +1,6 @@
 "use server";
 import { createClient } from "@/utils/supabase/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { permanentRedirect } from "next/navigation";
 
 type prevStateType = {
@@ -9,7 +9,10 @@ type prevStateType = {
   price: string | undefined,
   discount: string | undefined,
   description: string | undefined,
-};
+    status: string |undefined,
+  statusCode: number | undefined,
+  message: string | undefined
+}  | null ;
 
 
 export async function handleNewSubscriptionPlanSubmitForm(  prevState: prevStateType,
@@ -22,21 +25,25 @@ export async function handleNewSubscriptionPlanSubmitForm(  prevState: prevState
  const  price= formData.get("price") as string || undefined;
   const discount= formData.get("discount") as string || undefined;
  const description= formData.get("description") as string || undefined;
- 
-
-const { data, error } = await supabase
+ const { data, error } = await supabase
   .from('subscription_plan')
   .insert([{ category, duration, price, discount, description }])
   .select();
-  if(error) throw new Error(`Error inserting data: ${error.message}`);
+  if(error){
   return {
-    category:data[0].category,
-  duration:data[0].duration,
-  price: data[0].price,
-  discount: data[0].discount,
-  description:  data[0].description,
+    category:undefined,
+  duration:undefined,
+  price:undefined, 
+  discount: undefined,
+  description:  undefined,
+    status: "OK",
+  statusCode: 400,
+  message: error.message
     };
   }
+  revalidatePath("/dashboard/subscription-plan/new");
+  return null;
+}
   catch (error) {
     console.error("Error in handleNewSubscriptionPlanSubmitForm:", error);
     return {
@@ -45,9 +52,11 @@ const { data, error } = await supabase
       price: undefined,
       discount: undefined,
       description: undefined,
-    };
-  }
-
+          status: "OK",
+  statusCode: 400,
+  message: `${error}`
+    }
+    }
 }
 
 

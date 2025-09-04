@@ -42,7 +42,7 @@ const CategoryNameField = () => {
     <div>
       <div className="my-2 block">
         <Label
-          className="after:ml-0.5 after:text-red-500 after:content-['*'] text-gray-400"
+          className="after:ml-0.5 after:text-red-500 after:content-['*'] text-black/80"
           htmlFor="categoryname"
         >
           Category Name
@@ -61,8 +61,8 @@ const CategoryNameField = () => {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <BiPencil className="cursor-pointer" onClick={handleEditBtn} size={24}/>
-        <BiSave className="cursor-pointer" onClick={handleSaveBtn} size={24} />
+        <BiPencil color='#666' className="cursor-pointer" onClick={handleEditBtn} size={24}/>
+        <BiSave color='#666' className="cursor-pointer" onClick={handleSaveBtn} size={24} />
       </div>
     </div>
   );

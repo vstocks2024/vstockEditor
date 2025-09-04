@@ -64,8 +64,9 @@ const VectorNameField = () => {
           className="cursor-pointer"
           onClick={handleEditBtn}
           size={24}
+          color='#666'
         />
-        <BiSave className="cursor-pointer" onClick={handleSaveBtn} size={24} />
+        <BiSave color='#666' className="cursor-pointer" onClick={handleSaveBtn} size={24} />
       </div>
     </div>
   );

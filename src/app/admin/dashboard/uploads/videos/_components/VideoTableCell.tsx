@@ -51,7 +51,7 @@ useEffect(()=>{
 },[])
 
   return (
-    <TableCell className="w-[300px] text-center">
+    <TableCell className="w-[300px] text-center bg-[#FAf9FB]">
       <Suspense fallback={<CardLoading/>}>
       <video
       className="w-[250px] aspect-auto cursor-pointer rounded-md"

@@ -6,7 +6,7 @@ import { handleVideoDelete } from "@/actions/admin/dashboard/videos";
 const VideoDeleteButton = ({ videoId }: { videoId: string }) => {
   const handleVideoDeleteWithId = handleVideoDelete.bind(null, videoId);
   return (
-    <TableCell>
+    <TableCell className="bg-[#FAF9FB]">
       <form action={handleVideoDeleteWithId}>
         <Button
           type="submit"

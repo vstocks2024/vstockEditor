@@ -5,7 +5,7 @@ import RightOneLikeShareDownload from './RightOneLikeShareDownload';
 const VideoModalBodyRightOne=()=>{
     const {selectedVideo}=useVideoModal();
   return (
-    <div className="flex flex-col items-start justify-start lg:hidden w-full mx-0.5 my-1">
+    <div className="flex flex-col items-start justify-start xl:hidden w-full mx-0.5 my-1">
       <RightOneLikeShareDownload/>
       <div className=" mx-0.5 my-1 flex flex-row items-center justify-start ">
                   <h3 className="text-[14px] font-bold text-black font-primary">Name</h3>

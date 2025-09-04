@@ -40,7 +40,7 @@ const ChangePrice=()=> {
         <div className='mt-2'>
           <div className="my-2 block">
             <Label
-              className="after:ml-0.5 after:text-red-500 after:content-['*']  text-gray-400"
+              className="after:ml-0.5 after:text-red-500 after:content-['*']  text-black/80"
               htmlFor="planprice"
             >
               Change Price
@@ -63,8 +63,9 @@ const ChangePrice=()=> {
               className="cursor-pointer"
               onClick={handleEditBtn}
               size={24}
+              color='#666'
             />
-            <BiSave className="cursor-pointer" onClick={handleSaveBtn} size={24} />
+            <BiSave color='#666' className="cursor-pointer" onClick={handleSaveBtn} size={24} />
           </div>
         </div>
       

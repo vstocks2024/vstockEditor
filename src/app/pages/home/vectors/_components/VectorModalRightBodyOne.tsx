@@ -7,7 +7,7 @@ const VectorModalRightBodyOne=()=>{
 
     const {selectedVector} = useVectorModal();
    
-  return (  <div className="flex lg:hidden flex-col items-start justify-between m-0.5 ">
+  return (  <div className="flex xl:hidden flex-col items-start justify-between m-0.5 ">
              <VectorModalRightBodyOneLikesSharesDownloads/>
                   <div className=" m-0.5 p-1 flex flex-row items-center justify-start ">
                     <h3 className="text-sm font-bold text-black font-primary">Name</h3>

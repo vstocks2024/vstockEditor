@@ -97,8 +97,8 @@ router.push(`${pathname}?${sp.toString()}`,{scroll:false});
         <VideoModalCloseButton />
         <ModalBody className="p-2 sm:py-2 sm:pl-2 sm:pr-0">
           <div className="m-0.5  flex flex-col font-primary">
-            <div className=" m-0.5  justify-start items-start flex flex-col  lg:flex-row">
-              <div className="relative  m-0.5 flex flex-col items-center justify-center  w-full  lg:w-[60%] xl:w-[65%]">
+            <div className=" m-0.5  justify-start items-start flex flex-col  xl:flex-row">
+              <div className="relative  m-0.5 flex flex-col items-center justify-center  w-full xl:w-[65%]">
                 <video
                 ref={videoRef}
                 onClick={handleVideoPlaying}

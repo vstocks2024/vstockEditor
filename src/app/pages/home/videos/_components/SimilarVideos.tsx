@@ -38,7 +38,7 @@ const SimilarVideos = () => {
           /////////////////////////
           const commonVideos = videoIdData.filter(obj1 => videos.some((obj2: { video_id: string }) => obj2.video_id === obj1.video_id)).filter((item) => item.video_id !== selectedVideo.video_id);
           const videoIdDataArray = commonVideos.map((item) => item.video_id);
-          console.log(videoIdDataArray);
+          // console.log(videoIdDataArray);
 
            ///////////////////////
 

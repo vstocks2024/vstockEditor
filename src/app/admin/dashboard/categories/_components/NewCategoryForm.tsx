@@ -1,10 +1,13 @@
 "use client";
-import { memo, useActionState, useState } from "react";
+import { memo, useEffect, useState } from "react";
+import { useFormState  } from "react-dom";
 import { Button, Label, Textarea, TextInput } from "flowbite-react";
 import { handleCategoryFormSubmit } from "@/actions/admin/dashboard/category";
+import { SubmitButton } from "./SubmitButton";
 const initialState = {
-  categoryname: undefined,
-  categorydescription: undefined,
+  status: "",
+  statusCode: 0,
+  message: ""
 };
 
 const NewCategoryForm = () => {
@@ -13,9 +16,12 @@ const NewCategoryForm = () => {
   const [error1,setError1]=useState<string | null>(null);
   const [error2,setError2]=useState<string | null>(null);
   
+  useEffect(()=>{
+
+  },[val]);
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [data, action, pending] = useActionState(
+  const [state, formAction ] = useFormState(
     handleCategoryFormSubmit,
     initialState
   );
@@ -48,12 +54,12 @@ const NewCategoryForm = () => {
   return (
     <>
     <form
-      action={action}
+      action={formAction}
       className="mx-2 my-2 p-4 w-full flex-col  gap-4 border-2  rounded-md border-gray-400"
     >
       <div>
         <div className="my-2 block">
-          <Label className=" after:ml-0.5 after:text-red-500 after:content-['*'] text-gray-400"
+          <Label className=" after:ml-0.5 after:text-red-500 after:content-['*'] text-black/80"
            htmlFor="categoryname">Category Name</Label>
         </div>
         <TextInput
@@ -88,23 +94,17 @@ const NewCategoryForm = () => {
       </div>
 
       <div className="flex flex-row my-2.5 items-center space-x-4">
-        <Button
-          className={`${pending ? "cursor-wait" : "cursor-pointer"}  w-[200px]` }
-          disabled={pending || !( !error1 && !error2)}
-          type="submit"
-        >
-          {pending ? "Submitting" : "Submit"}
-        </Button>
+      <SubmitButton/>
         <Button outline className="w-[200px]" type="reset">
           Reset
         </Button>
       </div>
     </form>
     <div>
-      {}
+   { state &&  <p className={`mt-1 text-sm ${state.status==="OK" ? " text-green-500" :"text-red-500"}`}> { typeof state?.message === "string" ? state?.message : "" } </p>}
     </div>
     </>
   );
 };
 
-export default memo(NewCategoryForm);
+export default NewCategoryForm;

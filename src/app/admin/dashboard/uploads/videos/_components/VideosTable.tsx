@@ -21,7 +21,7 @@ const VideoTable = () => {
   return (
     <div className="overflow-x-auto">
       <Table className="border rounded-md border-gray-400" hoverable>
-        <TableHead>
+        <TableHead className="border-b border-b-black">
           <TableRow>
             <TableHeadCell className="w-[250px] text-center">
               DOWNLOAD VIDEO
@@ -49,14 +49,14 @@ const VideoTable = () => {
               return (
                 <TableRow
                   key={item.video_id}
-                  className="bg-white dark:border-gray-700 dark:bg-gray-800"
+                  className="bg-[#FAf9FB] dark:border-gray-700 dark:bg-gray-800"
                 >
                   <VideoTableCell
                     videoPath={`${item.path}` }
                   />
-                  <TableCell className="text-center">{item.video_id}</TableCell>
-                  <TableCell className="text-center">{item.name}</TableCell>
-                  <TableCell className="text-justify">{item.description}</TableCell>
+                  <TableCell className="text-center bg-[#FAF9FB]">{item.video_id}</TableCell>
+                  <TableCell className="text-center bg-[#FAF9FB]">{item.name}</TableCell>
+                  <TableCell className="text-justify bg-[#FAF9FB]">{item.description}</TableCell>
                   <VideoEditButton videoId={item.video_id} />
                   <VideoDeleteButton videoId={item.video_id} />
                 </TableRow>

@@ -11,7 +11,7 @@ const VectorModalRightBodyTwo=()=>{
      const { selectedVector } = useVectorModal();
     const router = useRouter();
   return (
-          <div className="relative hidden lg:flex lg:flex-col lg:items-start lg:justify-between m-0.5 lg:h-auto lg:w-[40%] xl:w-[35%] xl:h-[425px] 2xl:h-[450px]">
+          <div className="relative hidden xl:flex xl:flex-col xl:items-start xl:justify-between m-0.5 xl:h-auto xl:w-[35%] 2xl:h-[450px]">
                 <div className=" m-0.5 p-1 flex flex-row items-center justify-start ">
                   <h3 className="text-lg font-bold text-black font-primary">Name</h3>
                   &nbsp;&nbsp;

@@ -59,10 +59,10 @@ const DropdownUser = () => {
         >
           <div className="flex items-center gap-2.5 px-3 pb-5.5 pt-3.5">
             <span className="block">
-              <span className="block font-medium text-dark dark:text-white">
+              <span className="block font-medium text-black">
                 {loggedInAdmin?.email.split("+")[0]}
               </span>
-              <span className="block font-medium text-[14px] text-dark-5 dark:text-dark-6">
+              <span className="block font-medium text-[14px] text-black">
                 {loggedInAdmin?.email}
               </span>
             </span>
@@ -71,7 +71,7 @@ const DropdownUser = () => {
             <li>
               <Link
                 href="/admin/dashboard/users"
-                className="flex w-full items-center gap-2.5 rounded-[7px] p-2.5 text-sm font-medium text-dark-4 duration-300 ease-in-out hover:bg-gray-2 hover:text-dark dark:text-dark-6 dark:hover:bg-dark-3 dark:hover:text-white lg:text-base"
+                className="flex w-full items-center gap-2.5 rounded-[7px] p-2.5 text-sm font-medium text-dark-4 duration-300 ease-in-out hover:bg-gray-2 text-black lg:text-base"
               >
                 <svg
                   className="fill-current"
@@ -101,7 +101,7 @@ const DropdownUser = () => {
             <li>
               <Link
                 href="/admin/dashboard/users"
-                className="flex w-full items-center gap-2.5 rounded-[7px] p-2.5 text-sm font-medium text-dark-4 duration-300 ease-in-out hover:bg-gray-2 hover:text-dark dark:text-dark-6 dark:hover:bg-dark-3 dark:hover:text-white lg:text-base"
+                className="flex w-full items-center gap-2.5 rounded-[7px] p-2.5 text-sm font-medium text-dark-4 duration-300 ease-in-out hover:bg-gray-2 text-black lg:text-base"
               >
                 <svg
                   className="fill-current"
@@ -132,7 +132,7 @@ const DropdownUser = () => {
             <form action={handleAdminSignout}>
               <button
                 type="submit"
-                className="flex  cursor-pointer w-full items-center gap-2.5 rounded-[7px] p-2.5 text-sm font-medium text-dark-4 duration-300 ease-in-out hover:bg-gray-2 hover:text-dark dark:text-dark-6 dark:hover:bg-dark-3 dark:hover:text-white lg:text-base"
+                className="flex  cursor-pointer w-full items-center gap-2.5 rounded-[7px] p-2.5 text-sm font-medium text-dark-4 duration-300 ease-in-out hover:bg-gray-2 text-black lg:text-base"
               >
                 <svg
                   className="fill-current"
