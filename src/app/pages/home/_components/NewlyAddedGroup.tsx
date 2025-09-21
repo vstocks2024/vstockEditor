@@ -25,10 +25,10 @@ const NewlyAddedGroup = async() => {
         <NewlyAddedGroupTwo props={{ path3: data[2].jpeg_path, path4: data[3].jpeg_path }} />
       </div>
       <div className="hidden xl:flex xl:flex-row items-center justify-between  w-full 2xl:max-w-[1440px]">
-       <Suspense fallback={<LoadingVector/>}> <NewlyAddedImgOne path={data[0].jpeg_path} /></Suspense>
-        <Suspense fallback={<LoadingVector/>}> <NewlyAddedImgTwo path={data[1].jpeg_path} /></Suspense>
-        <Suspense fallback={<LoadingVector/>}> <NewlyAddedImgThree path={data[2].jpeg_path} /></Suspense>
-        <Suspense fallback={<LoadingVector/>}> <NewlyAddedImgFour path={data[3].jpeg_path} /></Suspense>
+       <NewlyAddedImgOne path={data[0].jpeg_path} />
+        <NewlyAddedImgTwo path={data[1].jpeg_path} />
+         <NewlyAddedImgThree path={data[2].jpeg_path} />
+        <NewlyAddedImgFour path={data[3].jpeg_path} />
       </div>
     </>
   );
