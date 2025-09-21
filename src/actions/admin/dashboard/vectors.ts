@@ -2,6 +2,8 @@
 
 import { createClient } from "@/utils/supabase/server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
 
 type prevStateType = {
       vectorname: string | undefined,
@@ -175,7 +177,7 @@ export async function handleVectorFormSubmit(
         }
       }
     }
-    revalidatePath("/dashboard/vectors/new");
+    revalidatePath("/admin/dashboard/vectors/new");
     return null;
   //   return {
   //     vectorname,
@@ -251,6 +253,8 @@ export async function handleChangeVectorJPEGFile(
       if (insertedJPEGDataError) throw new Error(insertedJPEGDataError.message);
       else {
         console.log(insertedJPEGData);
+        revalidatePath("/admin/dashboard/vectors");
+        redirect(`/admin/dashboard/vectors/edit/${vectorId}`)
       }
     }
   }
@@ -297,6 +301,8 @@ export async function handleChangeVectorSVGFile(
       if (insertedSVGDataError) throw new Error(insertedSVGDataError.message);
       else {
         console.log(insertedSVGData);
+        revalidatePath("/admin/dashboard/vectors");
+        redirect(`/admin/dashboard/vectors/edit/${vectorId}`)
       }
     }
   }
@@ -342,6 +348,8 @@ export async function handleChangeVectorAIFile(
       if (insertedAIDataError) throw new Error(insertedAIDataError.message);
       else {
         console.log(insertedAIData);
+        revalidatePath("/admin/dashboard/vectors");
+        redirect(`/admin/dashboard/vectors/edit/${vectorId}`)
       }
     }
   }

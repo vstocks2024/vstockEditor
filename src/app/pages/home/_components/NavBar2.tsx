@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import TemplatesListItem from "./TemplatesListItem";
 import NavBarLoginButton2 from "./NavBarLoginButton2";
-import NavBar2ProjectsLinkContextWrapper from "./NavBar2ProjectsLinkContextWrapper";
+// import NavBar2ProjectsLinkContextWrapper from "./NavBar2ProjectsLinkContextWrapper";
+import NavBar2DownloadsLinkContextWrapper from "./NavBar2DownloadsLinkContextWrapper";
 
 
 
@@ -26,7 +27,8 @@ const NavBar2 = () => {
             <Link href={"/pages/home"} prefetch={true}>Home</Link>
           </li>
           <TemplatesListItem />
-          <NavBar2ProjectsLinkContextWrapper/>          
+          {/* <NavBar2ProjectsLinkContextWrapper/>           */}
+          <NavBar2DownloadsLinkContextWrapper/>
           <li>
             <Link href={"/pages/premium"} prefetch={true}>Premium</Link>
           </li>

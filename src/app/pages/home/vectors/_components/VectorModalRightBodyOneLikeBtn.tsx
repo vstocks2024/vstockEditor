@@ -243,7 +243,7 @@ const VectorModalRightBodyOneLikeBtn = () => {
   return (
     <>
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
-        <FaHeart onClick={handleClickLikeStatus} type="button" fill={like ? "red" : "black"} size={20} />
+        <FaHeart className="cursor-pointer" onClick={handleClickLikeStatus} type="button" fill={like ? "red" : "black"} size={17} />
       ) : (
         <VectorModalRightBodyOneLikesBtnLoginAlert />
       )}

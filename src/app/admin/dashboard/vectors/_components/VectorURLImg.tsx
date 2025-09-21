@@ -22,14 +22,12 @@ const VectorURLImg = ({ vectorPath }: { vectorPath: string }) => {
       document.body.removeChild(link);
     } catch (error) {
       console.error("Error downloading file:", error);
-    } finally {
     }
   }
   return (
     <TableCell className="w-[160px] text-center py-2 pl-2 pr-1 justify-center items-center font-medium bg-[#FAF9FB] text-gray-900 dark:text-white">
       <Suspense fallback={<CardLoading/>}>
-      
-      <Image width={160} height={100} alt="Vector Image" onClick={handleVectorDownload} className="aspect-auto rounded-md cursor-pointer" src={`${process.env.NEXT_PUBLIC_SUPABASE_VECTOR_PATH}/${vectorPath}`} />
+      <Image style={{ width:"auto" , height:"auto"}} width={160} height={100} alt="Vector Image" onClick={handleVectorDownload} className="aspect-auto rounded-md cursor-pointer" src={`${process.env.NEXT_PUBLIC_SUPABASE_VECTOR_PATH}/${vectorPath}`} />
       </Suspense>
     </TableCell>
   );

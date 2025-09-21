@@ -38,7 +38,7 @@ const SimilarVectors = () => {
           /////////////////////////
           const commonVectors = vectorIdData.filter(obj1 => vectors.some((obj2: { vector_id: string }) => obj2.vector_id === obj1.vector_id)).filter((item) => item.vector_id !== selectedVector.vector_id);
           const vectorIdDataArray = commonVectors.map((item) => item.vector_id);
-          console.log(vectorIdDataArray);
+          // console.log(vectorIdDataArray);
 
            ///////////////////////
 

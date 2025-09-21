@@ -6,6 +6,7 @@ import VectorModalRightBodyOneShareBtn from './VectorModalRightBodyOneShareBtn'
 import VectorModalRightBodyOneShares from './VectorModalRightBodyOneShares'
 import VectorModalRightBodyOneDownloadBtn from './VectorModalRightBodyOneDownloadBtn'
 import VectorModalRightBodyOneDownloads from './VectorModalRightBodyOneDownloads'
+import VectorModalRightBodyOneJPEGSVGAIDownload from './VectorModalRightBodyOneJPEGSVGAIDownload';
 
 const VectorModalRightBodyOneLikesSharesDownloads=()=> {
   return (

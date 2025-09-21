@@ -20,6 +20,7 @@ import { useRouter } from "next/navigation";
 import VectorURLImg from "./VectorURLImg";
 import DateTableCell from "./DateTableCell";
 import NewVectorLinkBtn from "./NewVectorLinkBtn";
+import VectorsTableLikesField from "./VectorsTableLikesField";
 
 const VectorsTable = () => {
   const { vectors } = useAdminVectors();
@@ -90,9 +91,7 @@ const VectorsTable = () => {
                   <TableCell className="w-[70px] text-center p-1 bg-[#FAF9FB]">
                     {item.name}
                   </TableCell>
-                  <TableCell className="w-[25px] text-center p-1 bg-[#FAF9FB]">
-                    {item.likes}
-                  </TableCell>
+                  <VectorsTableLikesField vectorId={item.vector_id} likes={item.likes}/>
                   <TableCell className="w-[25px] text-center p-1 bg-[#FAF9FB]">
                     {item.shares}
                   </TableCell>

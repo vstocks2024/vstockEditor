@@ -1,14 +1,14 @@
 import React, { memo } from 'react'
 import VideoMp4DownloadLink from './VideoMp4DownloadLink'
 import useVideoModal from '@/context/videos/useVideoModal';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import VideoLikeShareWrapper from "./VideoLikeShareWrapper";
 import { Bounce, ToastContainer } from "react-toastify";
 
 
 const VideoModalBodyRight=()=> {
       const { selectedVideo } = useVideoModal();
-      const router=useRouter();
+      // const router=useRouter();
   return (
          <div className="relative hidden xl:flex xl:flex-col xl:items-start xl:justify-between m-0.5  xl:w-[35%] xl:h-[425px] 2xl:h-[450px]">
                 <div className=" m-0.5 p-1 flex flex-row items-center justify-start ">
@@ -37,14 +37,16 @@ const VideoModalBodyRight=()=> {
                   <p className="text-lg font-normal m-0.5">OR</p>
                   <div className="flex flex-row items-center w-full justify-around m-0.5 p-1">
                     <button
-                      onClick={() => router.push("/")}
-                      className="rounded-full font-primary text-center cursor-pointer text-nowrap p-2 text-base w-1/2 text-white m-0.5 bg-[#0B85AC]"
+                      // onClick={() => router.push("/")}
+                      disabled={true}
+                      className="rounded-full font-primary opacity-25 text-center cursor-not-allowed text-nowrap p-2 text-base w-1/2 text-white m-0.5 bg-[#0B85AC]"
                     >
                       Edit Online
                     </button>
                     <button
-                      onClick={() => router.push("/")}
-                      className="rounded-full text-center font-primary  cursor-pointer p-2 text-base w-1/2 text-white text-nowrap m-0.5 bg-[#0B85AC]"
+                      // onClick={() => router.push("/")}
+                      disabled={true}
+                      className="rounded-full text-center font-primary opacity-25 cursor-not-allowed  p-2 text-base w-1/2 text-white text-nowrap m-0.5 bg-[#0B85AC]"
                     >
                       Edit Animation
                     </button>

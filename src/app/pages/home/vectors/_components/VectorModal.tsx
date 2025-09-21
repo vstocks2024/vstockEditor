@@ -33,7 +33,7 @@ const VectorModal = () => {
         size={sizeVectorModal}
         onClose={() => setOpenVectorModal(false)}
         position={"center"}
-        className="h-screen py-4 sm:py-0"
+        className="h-screen py-4 sm:py-0 relative"
       >
         <VectorModalPreviousBtn />
         <VectorModalCloseButton />

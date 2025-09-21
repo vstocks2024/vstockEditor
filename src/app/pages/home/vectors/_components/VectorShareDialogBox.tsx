@@ -18,18 +18,54 @@ import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 import useLoggedInUser from "@/context/useLoggedInUser";
 import useVectorModal from "@/context/useVectorModal";
 import supabase from "@/utils/supabase/supabaseBrowserClient";
+import {
+  EmailIcon,
+  EmailShareButton,
+  FacebookIcon,
+  FacebookShareButton,
+  GabShareButton,
+  HatenaShareButton,
+  InstapaperShareButton,
+  LineShareButton,
+  LinkedinIcon,
+  LinkedinShareButton,
+  LivejournalShareButton,
+  MailruShareButton,
+  OKShareButton,
+  PinterestIcon,
+  PinterestShareButton,
+  PocketShareButton,
+  RedditShareButton,
+  TelegramShareButton,
+  ThreadsShareButton,
+  TumblrShareButton,
+  TwitterIcon,
+  TwitterShareButton,
+  ViberShareButton,
+  VKShareButton,
+  WhatsappIcon,
+  WhatsappShareButton,
+  WorkplaceShareButton,
+} from "react-share";
 
 const VectorShareDialogBox = ({ children }: { children: React.ReactNode }) => {
   const { selectedVector } = useVectorModal();
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
-  const [signedUrl, setSignedUrl] = useState<string | null>(null);
+  const [signedUrl, setSignedUrl] = useState<string>("");
   async function handleGetSignedUrl() {
+    console.log(selectedVector.jpeg_path);
+    try{
     const { data, error } = await supabase.storage
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
       .createSignedUrl(`${selectedVector.jpeg_path}`, 60);
     if (error) throw new Error(error.message);
     setSignedUrl(data.signedUrl);
+  }
+  catch(error){
+    console.log(error);
+    throw error;
+  }
   }
   async function handleClickShare() {
     try {
@@ -70,6 +106,7 @@ const VectorShareDialogBox = ({ children }: { children: React.ReactNode }) => {
             {/* Anyone who has this link will be able to view this. */}
           </DialogDescription>
         </DialogHeader>
+        
         <div className="flex items-center space-x-2">
           <div className="grid flex-1 gap-2">
             <Label htmlFor="link" className="sr-only">
@@ -90,6 +127,54 @@ const VectorShareDialogBox = ({ children }: { children: React.ReactNode }) => {
             <span className="sr-only">Copy</span>
             <Copy />
           </Button>
+        </div>
+        <div className="flex flex-col items-center justify-center">
+        <div className="grid grid-cols-8 gap-5">
+               <FacebookShareButton
+          url={signedUrl}
+          hashtag="#react"
+        >
+          <FacebookIcon size={40} round />
+        </FacebookShareButton>
+              <TwitterShareButton
+          url={signedUrl}
+          title={selectedVector.name}
+          hashtags={[`${selectedVector.name}`]}
+        >
+          <TwitterIcon size={40} round />
+        </TwitterShareButton>
+             <LinkedinShareButton
+          url={signedUrl}
+          title={selectedVector.name}
+          summary="This is an amazing article about React development"
+        >
+          <LinkedinIcon size={40} round />
+        </LinkedinShareButton>
+             <WhatsappShareButton
+                 url={signedUrl}
+          title={selectedVector.name}
+          separator=" - "
+        >
+          <WhatsappIcon size={40} round />
+        </WhatsappShareButton>
+                <EmailShareButton
+               url={signedUrl}
+          title={selectedVector.name}
+          body="I thought you might find this interesting:"
+        >
+          <EmailIcon size={40} round />
+        </EmailShareButton>
+        <PinterestShareButton
+        url={signedUrl}
+        media={signedUrl}
+        description={selectedVector.description} 
+        >
+          <PinterestIcon size={40} round/>
+
+          
+        </PinterestShareButton>
+      </div>
+        
         </div>
         <DialogFooter className="sm:justify-start">
           <DialogClose asChild>

@@ -1,84 +1,41 @@
 "use client";
-import { memo } from "react";
+import { memo, useEffect } from "react";
 import PriceCard from "./PriceCard";
 import { useState } from "react";
 import { nanoid } from "nanoid";
 import supabase from "@/utils/supabase/supabaseBrowserClient";
 
 const MonthlyYearlyBtn = () => {
+  const [data, setData] = useState<unknown[]>([]);
+  const [switcher, setSwitcher] = useState<string>("monthly");
 
-  // const [monthlycards, setMonthlyCards] = useState([]);
-  // const [yearlycards, setYearlyCards] = useState([]);
-  const monthlycards = [
-    {
-      picurl: "/images/Group 8.png",
-      plan: "FREE",
-      desc: "We provide complete features and certainly no less competitive with other video applications",
-      money: 0,
-      avaliability: "Try For Free",
-    },
-    {
-      picurl: "/images/Group 6.png",
-      plan: "BASIC",
-      desc: " We provide complete features and certainly no less competitive with other video applications",
-      money: 499,
-      avaliability: "Try Basic",
-    },
-    {
-      picurl: "/images/Group 7.png",
-      plan: "PRO",
-      desc: "We provide complete features and certainly no less competitive with other video applications",
-      money: 899,
-      avaliability: "Try Pro",
-    },
-  ];
-
-  const yearlycards = [
-    {
-      picurl: "/images/Group 8.png",
-      plan: "FREE",
-      desc: "We provide complete features and certainly no less competitive with other video applications",
-      money: 0,
-      avaliability: "Try For Free",
-    },
-    {
-      picurl: "/images/Group 6.png",
-      plan: "BASIC",
-      desc: "We proide complete features and certoiny no less competitve with other video oppliconons",
-      money: 4999,
-      avaliability: "Try Basic",
-    },
-    {
-      picurl: "/images/Group 7.png",
-      plan: "PRO",
-      desc: "We proide complete features and certoiny no less competitve with other video oppliconons",
-      money: 6999,
-      avaliability: "Try Pro",
-    },
-  ];
-
-  const [switcher, setSwitcher] = useState<string>("Monthly");
-  const handleSwitcher = async () => {
-    if (switcher === "Monthly") {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { data, error } = await supabase
-        .from("subscription_plan")
-        .select("*")
-        .eq("duration", "yearly");
-      if (error) throw new Error(error.message);
-      console.log(data);
-      setSwitcher("Yearly");
-    } else if (switcher === "Yearly") {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { data, error } = await supabase
-        .from("subscription_plan")
-        .select("*")
-        .eq("duration", "monthly");
-      if (error) throw new Error(error.message);
-      console.log(data);
-      setSwitcher("Monthly");
-    }
-  };
+  useEffect(() => {
+    const handleSwitcher = async () => {
+      try {
+        if (switcher === "monthly") {
+          const { data, error } = await supabase
+            .from("subscription_plan_category_view")
+            .select("*")
+            .eq("duration", "monthly");
+          if (error) throw new Error(error.message);
+          console.log(data);
+          setData(data);
+        } else if (switcher === "yearly") {
+          const { data, error } = await supabase
+            .from("subscription_plan_category_view")
+            .select("*")
+            .eq("duration", "yearly");
+          if (error) throw new Error(error.message);
+          console.log(data);
+          setData(data);
+        }
+      } catch (error) {
+        console.log(error);
+        throw error;
+      }
+    };
+    handleSwitcher();
+  }, [switcher]);
 
   return (
     <>
@@ -86,14 +43,14 @@ const MonthlyYearlyBtn = () => {
         <div className=" m-0.5 p-0.5 flex flex-col items-center justify-center ">
           <div className="flex-shrink-0 rounded-[66.32px] bg-[#2E67DD] gap-1 p-1 inline-flex flex-row justify-between items-center">
             <button
-              onClick={handleSwitcher}
+              onClick={() => setSwitcher("monthly")}
               className={`${
-                switcher === "Monthly"
+                switcher === "monthly"
                   ? "bg-white text-black"
                   : "bg-[#2E67DD] text-white"
               } w-[150px] h-[50px] text-center  cursor-pointer rounded-[66.32px] `}
             >
-              {switcher === "Monthly" ? (
+              {switcher === "monthly" ? (
                 <h2 className=" font-normal text-[16px] capitalize font-roboto500">
                   Monthly
                 </h2>
@@ -104,14 +61,14 @@ const MonthlyYearlyBtn = () => {
               )}
             </button>
             <button
-              onClick={handleSwitcher}
+              onClick={() => setSwitcher("yearly")}
               className={`${
-                switcher === "Yearly"
+                switcher === "yearly"
                   ? "bg-white text-black"
                   : "bg-[#2E67DD] text-white"
               } w-[150px] h-[50px] text-center rounded-[66.32px] cursor-pointer `}
             >
-              {switcher === "Yearly" ? (
+              {switcher === "yearly" ? (
                 <h2 className="font-normal text-[16px] capitalize font-roboto500">
                   Yearly
                 </h2>
@@ -124,19 +81,23 @@ const MonthlyYearlyBtn = () => {
           </div>
         </div>
       </div>
-      <div className="w-full mx-0.5 p-0.5">
-        <div className="flex flex-col space-y-4 lg:space-y-0  lg:flex-row items-center justify-around m-0.5 p-0.5">
-          {switcher === "Monthly" ? (
-            monthlycards.map((card) => {
+      <div className="flex flex-col items-center justify-start w-full">
+        <div className="grid items-center grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full">
+          {switcher === "monthly" ? (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            data?.map((card: any) => {
               return (
                 <PriceCard
+                
                   key={nanoid().toString()}
                   props={{
-                    plan: card.plan,
-                    desc: card.desc,
-                    money: card.money,
-                    avaliability: card.avaliability,
-                    picurl: card.picurl,
+                    subscription_plan_id: card.subscription_plan_id,
+                    name: card.name,
+                    path: card.path,
+                    duration: card.duration,
+                    description: card.description,
+                    discount: card.discount,
+                    amount: card.amount,
                   }}
                 />
               );
@@ -144,17 +105,20 @@ const MonthlyYearlyBtn = () => {
           ) : (
             <></>
           )}
-          {switcher === "Yearly" ? (
-            yearlycards.map((card) => {
+          {switcher === "yearly" ? (
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            data?.map((card: any) => {
               return (
                 <PriceCard
                   key={nanoid().toString()}
                   props={{
-                    plan: card.plan,
-                    desc: card.desc,
-                    money: card.money,
-                    avaliability: card.avaliability,
-                    picurl: card.picurl,
+                    subscription_plan_id: card.subscription_plan_id,
+                    name: card.name,
+                    path: card.path,
+                    duration: card.duration,
+                    description: card.description,
+                    discount: card.discount,
+                    amount: card.amount,
                   }}
                 />
               );

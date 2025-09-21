@@ -16,8 +16,6 @@ const SearchNestedTags1 = async () => {
 }
   const { data, error } = await supabase.from("tags").select("*").range(startIndex, startIndex+2 );
   if (error) throw new Error(error.message);
-
-
   return (
     <>
       <div className="pb-2 hidden sm:flex lg:hidden">
@@ -25,7 +23,7 @@ const SearchNestedTags1 = async () => {
           {data.map((item) => {
             return (
               <Fragment key={nanoid().toString()}>
-                <Link href={"/"} className=" px-3 py-2 inline-flex flex-row items-center  justify-around rounded-[75.2px] bg-mycolor2 text-white border-white bg-[#3D72DF]  cursor-pointer  border-solid gap-x-2">
+                <Link href={"/"} className=" px-3 py-2 inline-flex flex-row items-center  justify-around rounded-[75.2px] bg-mycolor2 text-white border  bg-[#3D72DF]  cursor-pointer  border-solid gap-x-2">
                   <h3 className="text-[12px]  font-poppins text-nowrap ">
                     {item.name}
                   </h3>

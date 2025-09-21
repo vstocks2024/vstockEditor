@@ -4,7 +4,7 @@ import TemplatesMenu from "./TemplatesMenu";
 import useTemplateMenu from "@/context/useTemplateMenu";
 import VectorsCategoryList from "./VectorsCategoryList";
 import TemplateDivSeperator from "./TemplateDivSeperator";
-import IllustrationsCategoryList from "./IllustrationsCategoryList";
+// import IllustrationsCategoryList from "./IllustrationsCategoryList";
 import VideosCategoryList from "./VideosCategoryList";
 
 const TemplatesList = () => {
@@ -16,7 +16,7 @@ const TemplatesList = () => {
         <TemplateDivSeperator />
         {openTemplateMenu.vectors && <VectorsCategoryList />}
         {openTemplateMenu.videos && <VideosCategoryList />}
-        {openTemplateMenu.illustartions && <IllustrationsCategoryList />}
+        {/* {openTemplateMenu.illustartions && <IllustrationsCategoryList />} */}
       </div>
     </div>
   );

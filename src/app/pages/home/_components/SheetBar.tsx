@@ -60,7 +60,7 @@ const SheetBar = ({ children }: { children: ReactNode }) => {
             <TemplateAccordionListItem />
           </li>
           <li className="hover:bg-[#2E67DD]  font-normal px-4 py-2 text-[16px] hover:text-white cursor-pointer w-full">
-            <Link href={"/pages/user/projects"}>My Projects</Link>
+            <Link href={"/pages/user/downloads"}>My Downloads</Link>
           </li>
           <li className="hover:bg-[#2E67DD]  font-normal px-4 py-2 text-[16px] hover:text-white cursor-pointer w-full">
             <Link href={"/pages/premium"}>Premium</Link>

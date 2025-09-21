@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 import { nanoid } from "nanoid";
 import Link from "next/link";
 
-const SearchTags1 = async () => {
+const SearchTags0 = async () => {
   const supabase = await createClient();
   const { count, error: countError } = await supabase
     .from("tags")
@@ -29,7 +29,7 @@ const SearchTags1 = async () => {
             <Fragment key={nanoid().toString()}>
               <Link
                 href={"/"}
-                className=" px-3 py-1 inline-flex flex-row items-center  justify-around rounded-[75.2px] border text-white border-white bg-none  cursor-pointer  border-solid gap-x-2"
+                className=" px-3 py-1 inline-flex flex-row items-center  justify-around rounded-[75.2px] border text-white  bg-none  cursor-pointer  border-solid gap-x-2"
               >
                 <h3 className="text-[12px]  text-nowrap ">
                   {item.name}
@@ -67,4 +67,4 @@ const SearchTags1 = async () => {
   );
 };
 
-export default memo(SearchTags1);
+export default memo(SearchTags0);

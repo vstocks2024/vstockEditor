@@ -2,7 +2,7 @@
 "use client";
 import useVideoModal from "@/context/videos/useVideoModal";
 import { Modal, ModalBody } from "flowbite-react";
-import {   useRef, useEffect } from "react";
+import {   useRef, useEffect, useState, memo } from "react";
 import VideoModalCloseButton from "./VideoModalCloseButton";
 import VideoModalPreviousBtn from "./VideoModalPreviousBtn";
 import VideoModalNextBtn from "./VideoModalNextBtn";
@@ -30,10 +30,24 @@ const VideoModal = () => {
     const pathname=usePathname();
     const searchParams=useSearchParams();
     const sp=new URLSearchParams(searchParams);
+    const [videoHover,setVideoHover]=useState(false);
   
     const videoRef =useRef<HTMLVideoElement>(null);
     const playIconRef=useRef<HTMLButtonElement>(null);
     const pauseIconRef=useRef<HTMLButtonElement>(null);
+ 
+   
+    function handleMouseEnter(){
+      
+        setVideoHover(true);
+     }
+
+    function handleMouseLeave(){
+    setVideoHover(false);
+    }
+function handleOnEnded(){
+  setIsPlaying(false);
+}
     function handleVideoPlaying(){
     if(videoRef.current){
       if(isPlaying===true){
@@ -83,6 +97,29 @@ router.push(`${pathname}?${sp.toString()}`,{scroll:false});
       }
     };
   }, []);
+
+  
+    // useEffect(()=>{
+    //      const currentRef= videoRef.current;
+    //      if(!currentRef) return;
+    //      else {
+    //       currentRef.addEventListener("mouseenter",handleMouseEnter);
+    //       return ()=>{
+    //         currentRef.removeEventListener("mouseenter",handleMouseEnter);
+    //       }
+    //      }
+    // },[])
+
+    // useEffect(()=>{
+    //    const currentRef= videoRef.current;
+    //      if(!currentRef) return;
+    //      else {
+    //       currentRef.addEventListener("mouseleave",handleMouseLeave);
+    //       return ()=>{
+    //         currentRef.removeEventListener("mouseleave",handleMouseLeave);
+    //       }
+    //      }
+    // },[])
   return (
     <>
       <Modal
@@ -102,12 +139,18 @@ router.push(`${pathname}?${sp.toString()}`,{scroll:false});
                 <video
                 ref={videoRef}
                 onClick={handleVideoPlaying}
+                controls={videoHover}
+                onMouseOver={handleMouseEnter}
+                onMouseOut={handleMouseLeave}
+                onEnded={handleOnEnded}
                   muted
                   className={`rounded-[10px] cursor-pointer  aspect-video`}
                    src={selectedVideoUrl}
                   />
-                  {isPlaying ? <VideoPauseBtn onClick={handleVideoPlaying}  />  : <VideoPlayBtn onClick={handleVideoPlaying} />}
-                
+                  { (videoHover &&  isPlaying) ? <VideoPauseBtn onClick={handleVideoPlaying}  />  : <></> }
+                  {(videoHover &&  !isPlaying) ? <VideoPlayBtn onClick={handleVideoPlaying} />: <></>}
+                  {(!videoHover &&  !isPlaying) ? <VideoPlayBtn onClick={handleVideoPlaying} />: <></>}
+                {(!videoHover &&  isPlaying) ? <VideoPauseBtn onClick={handleVideoPlaying}  />:<></>}
               </div>
               <VideoModalBodyRightOne />
              <VideoModalBodyRight />
@@ -124,4 +167,4 @@ router.push(`${pathname}?${sp.toString()}`,{scroll:false});
   );
 };
 
-export default VideoModal;
+export default memo(VideoModal);

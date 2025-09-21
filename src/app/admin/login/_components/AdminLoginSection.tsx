@@ -1,10 +1,10 @@
-import React from "react";
-import { memo } from "react";
+import React, { memo } from "react";
 import PasswordInputWrapper from "./PasswordInputWrapper";
 import { handleAdminLoginFormSubmit } from "@/actions/admin/login/login";
 import { permanentRedirect } from "next/navigation";
 import { jwtDecode, JwtPayload } from "jwt-decode";
 import { createClient } from "@/utils/supabase/server";
+import AdminEmailInput from "./AdminEmailInput";
 
 interface ExtendedJwtPayload extends JwtPayload {
   user_role?: string;
@@ -13,7 +13,6 @@ interface ExtendedJwtPayload extends JwtPayload {
 const AdminLoginSection = async () => {
   const supabase = await createClient();
   const { data: { session } } = await supabase.auth.getSession();
-
   if (session?.access_token) {
     const decodedToken = jwtDecode<ExtendedJwtPayload>(session?.access_token);
     if (decodedToken.user_role === "admin") permanentRedirect("/admin/dashboard/users");
@@ -27,18 +26,7 @@ const AdminLoginSection = async () => {
         action={handleAdminLoginFormSubmit}
         className="flex flex-col items-center justify-center w-full p-4 border-0 rounded-md"
       >
-        <div className="flex flex-col items-start justify-center w-full mb-2">
-          <label className="after:ml-0.5 after:text-red-500 after:content-['*']">
-            Email
-          </label>
-          <input
-            name="adminEmail"
-            type="email"
-            placeholder="Enter Email"
-            required
-            className="border focus:outline-none border-gray-300 rounded p-2 mb-2 w-full"
-          />
-        </div>
+      <AdminEmailInput/>
         <div className="flex flex-col items-start justify-center w-full mb-4">
           <label className="after:ml-0.5 after:text-red-500 after:content-['*']">
             Password

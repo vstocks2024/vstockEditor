@@ -22,6 +22,7 @@ import { RiHashtag } from "react-icons/ri";
 import { FaPaintRoller } from "react-icons/fa6";
 import { MdOutlineSubscriptions } from "react-icons/md";
 
+
 interface SidebarProps {
   sidebarOpen: boolean;
   setSidebarOpen: (arg: boolean) => void;
@@ -109,10 +110,14 @@ const menuGroups = [
         label: "Subscribers",
         route: "/admin/dashboard/subscribers",
       },
-      {
+           {
         icon: <MdOutlineSubscriptions size={24}/>,
-        label: "Subscription Plans",
-        route: "/admin/dashboard/subscription-plans",
+        label: "Subscription",
+        route: "#",
+        children: [
+          { label: "Category", route: "/admin/dashboard/subscription/category" },
+          { label: "Plans", route: "/admin/dashboard/subscription/plans" },
+        ],
       },
       {
         icon: <BsCalendarEvent size={24}/>,

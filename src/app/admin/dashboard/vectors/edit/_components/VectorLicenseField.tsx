@@ -7,6 +7,8 @@ import React, { memo, useEffect, useState } from "react";
 const VectorLicenseField = () => {
   const params = useParams<{ id: string }>();
   const [selectedLicense, setSelectedLicense] = useState<string>("");
+  const [message,setMessage]=useState<string>("");
+  const [error,setError]=useState<string>("");
 
   const handleLicenseChange = async (
     e: React.ChangeEvent<HTMLInputElement>
@@ -17,8 +19,19 @@ const VectorLicenseField = () => {
       .update({ license: e.target.value.toString() })
       .eq("vector_id", params.id)
       .select();
-    if (error) throw new Error(error.message);
+    if (error){
+    setError(error.message);
+    setTimeout(()=>{
+      setError("");
+    },15000) ;
+    }
+    else{
     setSelectedLicense(e.target.value);
+    setMessage(`License Successfully Changed to ${e.target.value.split("")[0].toUpperCase()+e.target.value.substring(1,e.target.value.length)}`);
+    setTimeout(()=>{
+   setMessage("");
+    },5000)
+    }
   };
 
   async function getVectorLicense() {
@@ -66,6 +79,9 @@ const VectorLicenseField = () => {
           <Label htmlFor="premium">Premium</Label>
         </div>
       </div>
+      {message && <p className="text-green-500 text-sm my-1">{message}</p>}
+      {error && <p className="text-green-500 text-sm my-1">{error}</p>}
+
     </div>
   );
 };

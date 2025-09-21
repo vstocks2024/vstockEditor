@@ -7,6 +7,8 @@ import React, { memo, useEffect, useState } from "react";
 const VectorOrientationField = () => {
   const params = useParams<{ id: string }>();
   const [selectedOrientation, setSelectedOrientation] = useState<string>("");
+  const [error,setError]=useState<string>("");
+  const [message,setMessage]=useState<string>("");
 
   const handleOrientationChange = async (
     e: React.ChangeEvent<HTMLInputElement>
@@ -17,8 +19,19 @@ const VectorOrientationField = () => {
       .update({ orientation: e.target.value.toString() })
       .eq("vector_id", params.id)
       .select();
-    if (error) throw new Error(error.message);
+    if (error) {
+    setError(error.message);
+    setTimeout(()=>{
+      setError("");
+    },15000) ;
+    }
+    else{
     setSelectedOrientation(e.target.value);
+    setMessage(`Orientation Successfully Changed to ${e.target.value.split("")[0].toUpperCase()+e.target.value.substring(1,e.target.value.length)}`);
+    setTimeout(()=>{
+      setMessage("");
+    },5000);
+  }
   };
 
   async function getVectorOrientation() {
@@ -76,6 +89,8 @@ const VectorOrientationField = () => {
           <Label htmlFor="square">Square</Label>
         </div>
       </div>
+      {message && <p className="text-green-500 text-sm my-1">{message}</p>}
+      {error && <p className="text-green-500 text-sm my-1">{error}</p>}
     </div>
   );
 };

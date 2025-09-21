@@ -13,12 +13,7 @@ export default async function VideosCategoryNamePage({
   }){
     const {name}=await params;
     const { page ,limit } = await searchParams;
-    if(name===undefined || null || "")  return permanentRedirect(`/pages/home/videos?page=${page ?? 1}&limit=${limit ?? 20}`)
-    else if(name!== undefined || null || "") 
-      {  
-        if((page!== undefined || null || "") || (limit!== undefined || null || "") ) { 
-         return permanentRedirect(`/pages/home/videos/category/${decodeURIComponent(name)}?page=${page ?? 1}&limit=${limit ?? 20}`)
-      }  
+    if(name===undefined || null || "")  return permanentRedirect(`/pages/home/videos?page=${page ?? 1}&limit=${limit ?? 20}`);
       else{
     return (
     <>
@@ -28,4 +23,4 @@ export default async function VideosCategoryNamePage({
   );
       }  
   } 
-}
+

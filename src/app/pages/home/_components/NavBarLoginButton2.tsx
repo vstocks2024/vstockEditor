@@ -44,7 +44,7 @@ const NavBarLoginButton2 = async () => {
     return (
       <li className="flex flex-row items-center justify-between gap-x-4">
         <Link
-          className=" flex flex-row items-center justify-center space-x-3 border-white dark:border-white border rounded-full px-3 py-0.5 hover:cursor-pointer text-nowrap"
+          className=" flex flex-row items-center justify-center space-x-3 border-solid border rounded-full px-3 py-0.5 hover:cursor-pointer text-nowrap"
           href={"/pages/login"}
           prefetch
         >

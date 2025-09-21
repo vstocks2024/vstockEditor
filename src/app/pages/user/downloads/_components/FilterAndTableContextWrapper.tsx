@@ -1,18 +1,20 @@
 import React, { memo } from "react";
 import FilterAndTable from "./FilterAndTable";
 import { VectorsDownloadedDataProvider } from "../../../../../context/useVectorsDownloadedData";
-import VectorsPagination from "./VectorsPagination";
+
 import { LoggedInAdminContextProvider } from "@/context/useLoggedInAdmin";
 import { LoggedInUserContextProvider } from "@/context/useLoggedInUser";
+import { VideosDownloadedDataProvider } from "@/context/videos/useVideosDownloadedData";
 
 const FilterAndTableContextWrapper = () => {
   return (
     <LoggedInAdminContextProvider>
       <LoggedInUserContextProvider>
+        <VideosDownloadedDataProvider>
         <VectorsDownloadedDataProvider>
           <FilterAndTable />
-          <VectorsPagination />
         </VectorsDownloadedDataProvider>
+        </VideosDownloadedDataProvider>
       </LoggedInUserContextProvider>
     </LoggedInAdminContextProvider>
   );

@@ -4,6 +4,7 @@ import { nanoid } from "nanoid";
 import React, { memo } from "react";
 import { TableCell } from "./table";
 import supabase from "@/utils/supabase/supabaseBrowserClient";
+import Image from "next/image";
 
 const ImageTableCell = ({ vectorPath,name,description }: { vectorPath: string;name:string;description:string; }) => {
   const {
@@ -15,9 +16,25 @@ const ImageTableCell = ({ vectorPath,name,description }: { vectorPath: string;na
   return (
     <TableCell key={nanoid().toString()} >
       <div className="flex flex-row items-center justify-around  w-full h-full">
-      <img
+      <Image
+      height={81}
+      width={150}
         src={publicUrl}
-        className="h-[81px]  cursor-pointer aspect-auto object-cover rounded-md"
+        className="hidden lg:flex cursor-pointer aspect-auto object-cover rounded-md"
+        alt="Downloaded Image"
+      />
+                {/* <Image
+      height={242}
+      width={450}
+        src={publicUrl}
+        className="flex lg:hidden cursor-pointer aspect-auto object-cover rounded-md"
+        alt="Downloaded Image"
+      /> */}
+            <Image
+      height={215}
+      width={400}
+        src={publicUrl}
+        className="flex lg:hidden cursor-pointer aspect-auto object-cover rounded-md"
         alt="Downloaded Image"
       />
       <div className="w-[320px]  hidden xl:block">

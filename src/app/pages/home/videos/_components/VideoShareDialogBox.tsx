@@ -11,6 +11,35 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  EmailIcon,
+  EmailShareButton,
+  FacebookIcon,
+  FacebookShareButton,
+  GabShareButton,
+  HatenaShareButton,
+  InstapaperShareButton,
+  LineShareButton,
+  LinkedinIcon,
+  LinkedinShareButton,
+  LivejournalShareButton,
+  MailruShareButton,
+  OKShareButton,
+  PinterestIcon,
+  PinterestShareButton,
+  PocketShareButton,
+  RedditShareButton,
+  TelegramShareButton,
+  ThreadsShareButton,
+  TumblrShareButton,
+  TwitterIcon,
+  TwitterShareButton,
+  ViberShareButton,
+  VKShareButton,
+  WhatsappIcon,
+  WhatsappShareButton,
+  WorkplaceShareButton,
+} from "react-share";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { memo, useEffect, useState } from "react";
@@ -23,13 +52,19 @@ const VideoShareDialogBox = ({ children }: { children: React.ReactNode }) => {
   const { selectedVideo } = useVideoModal();
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
-  const [signedUrl, setSignedUrl] = useState<string | null>(null);
+  const [signedUrl, setSignedUrl] = useState<string>("");
   async function handleGetSignedUrl() {
+    try{
     const { data, error } = await supabase.storage
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
       .createSignedUrl(`${selectedVideo.path}`, 3600);
     if (error) throw new Error(error.message);
     setSignedUrl(data.signedUrl);
+    }
+    catch(error){
+      console.log(error);
+      throw error;
+    }
   }
   async function handleClickShare() {
     try {
@@ -93,6 +128,57 @@ const VideoShareDialogBox = ({ children }: { children: React.ReactNode }) => {
             <Copy />
           </Button>
         </div>
+           <div className="flex flex-col items-center justify-center">
+                <div className="grid grid-cols-8 gap-5">
+                       <FacebookShareButton
+                  url={signedUrl}
+                  hashtag="#react"
+                >
+                  <FacebookIcon size={40} round />
+                </FacebookShareButton>
+                      <TwitterShareButton
+                  url={signedUrl}
+                  title={selectedVideo.name}
+                  hashtags={[`${selectedVideo.name}`]}
+                >
+                  <TwitterIcon size={40} round />
+                </TwitterShareButton>
+                     <LinkedinShareButton
+                  url={signedUrl}
+                  title={selectedVideo.name}
+                  summary="This is an amazing article about React development"
+                >
+                  <LinkedinIcon size={40} round />
+                </LinkedinShareButton>
+                     <WhatsappShareButton
+                         url={signedUrl}
+                  title={selectedVideo.name}
+                  separator=" - "
+                >
+                  <WhatsappIcon size={40} round />
+                </WhatsappShareButton>
+                        <EmailShareButton
+                       url={signedUrl}
+                  title={selectedVideo.name}
+                  body="I thought you might find this interesting:"
+                >
+                  <EmailIcon size={40} round />
+                </EmailShareButton>
+                <PinterestShareButton
+                url={signedUrl}
+                media={signedUrl}
+                description={selectedVideo.description} 
+                >
+                  <PinterestIcon size={40} round/>
+                </PinterestShareButton>
+              </div>
+              
+              {/* <TelegramShareButton
+              url={signedUrl}
+              >
+
+              </TelegramShareButton> */}
+              </div>
         <DialogFooter className="sm:justify-start">
           <DialogClose asChild>
             <Button

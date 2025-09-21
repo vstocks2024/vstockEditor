@@ -9,7 +9,7 @@ export const SubscriptionPlanContextProvider = ({children})=>{
     const supabase = createClient();
 async function getSubscriptionPlans() {
         const { data, error } = await supabase
-            .from("subscription_plan")
+            .from("subscription_plan_category_view")
             .select("*");
         if (error) throw new Error(error.message);
         console.log(data);
