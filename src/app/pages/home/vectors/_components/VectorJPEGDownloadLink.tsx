@@ -9,6 +9,7 @@ import useLoggedInUser from "@/context/useLoggedInUser";
 import { useRouter } from "next/navigation";
 import VectorJPEGDownloadLinkLoginAlert from "./VectorJPEGDownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 
 const VectorJPEGDownloadLink = () => {
   const { selectedVector } = useVectorModal();
@@ -16,12 +17,23 @@ const VectorJPEGDownloadLink = () => {
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
   const router = useRouter();
+  const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
   async function handleJPEGDownload() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
       (!loggedInUser && loggedInAdmin) ||
       (loggedInUser && !loggedInAdmin)
     ) {
+      if (subLoading) {
+        toast.info("Checking subscription...", { position: "top-right" });
+        return;
+      }
+      // admins bypass subscription checks
+      if (!loggedInAdmin && !canDownload(selectedVector?.license)) {
+        toast.warn("This asset requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
+        router.push("/premium");
+        return;
+      }
       try {
         setLoading(true);
         const supabase = createClient();
@@ -113,9 +125,8 @@ const VectorJPEGDownloadLink = () => {
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
         <>
           <button
-            className={`bg-[#0BAC6F]  ${
-              loading ? "cursor-progress" : "cursor-pointer"
-            } font-primary flex-nowrap text-nowrap flex flex-row items-center justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white`}
+            className={`bg-[#0BAC6F]  ${loading ? "cursor-progress" : "cursor-pointer"
+              } font-primary flex-nowrap text-nowrap flex flex-row items-center justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white`}
             onClick={handleJPEGDownload}
             disabled={loading}
           >

@@ -8,6 +8,7 @@ import React, { memo, useState } from "react";
 import { FaArrowDownLong } from "react-icons/fa6";
 import VectorSVGDownloadLinkLoginAlert from "./VectorSVGDownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 
 const VectorSVGDownloadLink = () => {
   const router = useRouter();
@@ -16,12 +17,22 @@ const VectorSVGDownloadLink = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
+  const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
   async function handleSVGDownload() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
       (!loggedInUser && loggedInAdmin) ||
       (loggedInUser && !loggedInAdmin)
     ) {
+      if (subLoading) {
+        toast.info("Checking subscription...", { position: "top-right" });
+        return;
+      }
+      if (!loggedInAdmin && !canDownload(selectedVector?.license)) {
+        toast.warn("This asset requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
+        router.push("/premium");
+        return;
+      }
       try {
         setLoading(true);
         const supabase = createClient();
@@ -46,45 +57,45 @@ const VectorSVGDownloadLink = () => {
           theme: "light",
           transition: Bounce,
         });
-            if (loggedInUser && !loggedInAdmin) {
-            const { count, error } = await supabase
+        if (loggedInUser && !loggedInAdmin) {
+          const { count, error } = await supabase
+            .from("user_vector_download")
+            .select("*", { count: "exact" })
+            .eq("user_id", loggedInUser?.id)
+            .eq("vector_id", selectedVector?.vector_id);
+          if (error) throw new Error(error.message);
+          if (count === 0) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { data, error: dataError } = await supabase
               .from("user_vector_download")
-              .select("*", { count: "exact" })
-              .eq("user_id", loggedInUser?.id)
-              .eq("vector_id", selectedVector?.vector_id);
-            if (error) throw new Error(error.message);
-            if (count === 0) {
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              const { data, error: dataError } = await supabase
-                .from("user_vector_download")
-                .insert([
-                  {
-                    user_id: loggedInUser?.id,
-                    vector_id: selectedVector?.vector_id,
-                  },
-                ]);
-              if (dataError) throw new Error(dataError.message);
-            }
-          } else if (!loggedInUser && loggedInAdmin) {
-            const { count, error } = await supabase
-              .from("user_vector_download")
-              .select("*", { count: "exact" })
-              .eq("user_id", loggedInAdmin?.id)
-              .eq("vector_id", selectedVector?.vector_id);
-            if (error) throw new Error(error.message);
-            if (count === 0) {
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              const { data, error: dataError } = await supabase
-                .from("user_vector_download")
-                .insert([
-                  {
-                    user_id: loggedInAdmin?.id,
-                    vector_id: selectedVector?.vector_id,
-                  },
-                ]);
-              if (dataError) throw new Error(dataError.message);
-            }
+              .insert([
+                {
+                  user_id: loggedInUser?.id,
+                  vector_id: selectedVector?.vector_id,
+                },
+              ]);
+            if (dataError) throw new Error(dataError.message);
           }
+        } else if (!loggedInUser && loggedInAdmin) {
+          const { count, error } = await supabase
+            .from("user_vector_download")
+            .select("*", { count: "exact" })
+            .eq("user_id", loggedInAdmin?.id)
+            .eq("vector_id", selectedVector?.vector_id);
+          if (error) throw new Error(error.message);
+          if (count === 0) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { data, error: dataError } = await supabase
+              .from("user_vector_download")
+              .insert([
+                {
+                  user_id: loggedInAdmin?.id,
+                  vector_id: selectedVector?.vector_id,
+                },
+              ]);
+            if (dataError) throw new Error(dataError.message);
+          }
+        }
       } catch (error) {
         console.error("Error downloading file:", error);
         toast.error("Something went wrong", {
@@ -110,9 +121,8 @@ const VectorSVGDownloadLink = () => {
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
         <>
           <button
-            className={`bg-[#0BAC6F]  ${
-              loading ? "cursor-progress" : "cursor-pointer"
-            } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
+            className={`bg-[#0BAC6F]  ${loading ? "cursor-progress" : "cursor-pointer"
+              } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
             onClick={handleSVGDownload}
             disabled={loading}
           >

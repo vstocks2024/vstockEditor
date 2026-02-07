@@ -6,8 +6,9 @@ import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import React, { memo, useState } from "react";
 import { FaArrowDownLong } from "react-icons/fa6";
-import VideoMp4DownloadLinkLoginAlert   from "./VideoMp4DownloadLinkLoginAlert";
+import VideoMp4DownloadLinkLoginAlert from "./VideoMp4DownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 
 const VideoMp4DownloadLink = () => {
   const router = useRouter();
@@ -15,12 +16,22 @@ const VideoMp4DownloadLink = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
+  const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
   async function handleMP4Download() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
       (!loggedInUser && loggedInAdmin) ||
       (loggedInUser && !loggedInAdmin)
     ) {
+      if (subLoading) {
+        toast.info("Checking subscription...", { position: "top-right" });
+        return;
+      }
+      if (!loggedInAdmin && !canDownload(selectedVideo?.license)) {
+        toast.warn("This video requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
+        router.push("/premium");
+        return;
+      }
       try {
         setLoading(true);
         const supabase = createClient();
@@ -45,45 +56,45 @@ const VideoMp4DownloadLink = () => {
           theme: "light",
           transition: Bounce,
         });
-            if (loggedInUser && !loggedInAdmin) {
-            const { count, error } = await supabase
+        if (loggedInUser && !loggedInAdmin) {
+          const { count, error } = await supabase
+            .from("user_video_download")
+            .select("*", { count: "exact" })
+            .eq("user_id", loggedInUser?.id)
+            .eq("video_id", selectedVideo?.video_id);
+          if (error) throw new Error(error.message);
+          if (count === 0) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { data, error: dataError } = await supabase
               .from("user_video_download")
-              .select("*", { count: "exact" })
-              .eq("user_id", loggedInUser?.id)
-              .eq("video_id", selectedVideo?.video_id);
-            if (error) throw new Error(error.message);
-            if (count === 0) {
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              const { data, error: dataError } = await supabase
-                .from("user_video_download")
-                .insert([
-                  {
-                    user_id: loggedInUser?.id,
-                    video_id: selectedVideo?.video_id,
-                  },
-                ]);
-              if (dataError) throw new Error(dataError.message);
-            }
-          } else if (!loggedInUser && loggedInAdmin) {
-            const { count, error } = await supabase
-              .from("user_video_download")
-              .select("*", { count: "exact" })
-              .eq("user_id", loggedInAdmin?.id)
-              .eq("video_id", selectedVideo?.video_id);
-            if (error) throw new Error(error.message);
-            if (count === 0) {
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              const { data, error: dataError } = await supabase
-                .from("user_video_download")
-                .insert([
-                  {
-                    user_id: loggedInAdmin?.id,
-                    video_id: selectedVideo?.video_id,
-                  },
-                ]);
-              if (dataError) throw new Error(dataError.message);
-            }
+              .insert([
+                {
+                  user_id: loggedInUser?.id,
+                  video_id: selectedVideo?.video_id,
+                },
+              ]);
+            if (dataError) throw new Error(dataError.message);
           }
+        } else if (!loggedInUser && loggedInAdmin) {
+          const { count, error } = await supabase
+            .from("user_video_download")
+            .select("*", { count: "exact" })
+            .eq("user_id", loggedInAdmin?.id)
+            .eq("video_id", selectedVideo?.video_id);
+          if (error) throw new Error(error.message);
+          if (count === 0) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { data, error: dataError } = await supabase
+              .from("user_video_download")
+              .insert([
+                {
+                  user_id: loggedInAdmin?.id,
+                  video_id: selectedVideo?.video_id,
+                },
+              ]);
+            if (dataError) throw new Error(dataError.message);
+          }
+        }
       } catch (error) {
         console.error("Error downloading file:", error);
         toast.error("Something went wrong", {
@@ -109,13 +120,12 @@ const VideoMp4DownloadLink = () => {
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
         <>
           <button
-            className={`bg-[#0BAC6F]  ${
-              loading ? "cursor-progress" : "cursor-pointer"
-            } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-full p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
+            className={`bg-[#0BAC6F]  ${loading ? "cursor-progress" : "cursor-pointer"
+              } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-full p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
             onClick={handleMP4Download}
             disabled={loading}
           >
-             MP4&nbsp;
+            MP4&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
         </>
