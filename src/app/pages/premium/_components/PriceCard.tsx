@@ -3,6 +3,7 @@
 import { memo, useState } from "react";
 import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 import useLoggedInUser from "@/context/useLoggedInUser";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import PriceCardLoginAlertBtn from "./PriceCardLoginAlertBtn";
@@ -24,10 +25,13 @@ const PriceCard = ({ props }: { props: PriceCardType }) => {
   const { loggedInAdmin } = useLoggedInAdmin();
 
   const [openCheckout, setOpenCheckout] = useState(false);
+  const { categoryName } = useUserSubscriptionDetails();
 
   const finalAmount = Math.ceil(
     props.amount * (1 - props.discount / 100)
   );
+
+  const isActive = categoryName?.toLowerCase() === props.name.toLowerCase();
 
   function handlePriceCheckout() {
     if (!loggedInUser && !loggedInAdmin) {
@@ -78,14 +82,19 @@ const PriceCard = ({ props }: { props: PriceCardType }) => {
           </div>
 
           <div>
-            {(loggedInUser && !loggedInAdmin) ||
-              (!loggedInUser && loggedInAdmin) ? (
-              <button
-                onClick={handlePriceCheckout}
-                className="cursor-pointer bg-white border border-[#E7E9F1] rounded-[48px] px-[30px] py-[18px] font-roboto500 text-[19px] hover:bg-[#3580F0] hover:text-white transition"
-              >
-                {props.name}
-              </button>
+            {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
+              isActive ? (
+                <button className="cursor-default bg-green-600 text-white rounded-[48px] px-[30px] py-[18px] font-roboto500 text-[19px]" disabled>
+                  Current Plan
+                </button>
+              ) : (
+                <button
+                  onClick={handlePriceCheckout}
+                  className="cursor-pointer bg-white border border-[#E7E9F1] rounded-[48px] px-[30px] py-[18px] font-roboto500 text-[19px] hover:bg-[#3580F0] hover:text-white transition"
+                >
+                  {props.name}
+                </button>
+              )
             ) : (
               <PriceCardLoginAlertBtn title={props.name} />
             )}

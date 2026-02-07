@@ -4,6 +4,7 @@ import PriceCard from "./PriceCard";
 import { useState } from "react";
 import { nanoid } from "nanoid";
 import supabase from "@/utils/supabase/supabaseBrowserClient";
+import { toast, Bounce } from "react-toastify";
 
 const MonthlyYearlyBtn = () => {
   const [data, setData] = useState<unknown[]>([]);
@@ -31,7 +32,17 @@ const MonthlyYearlyBtn = () => {
         }
       } catch (error) {
         console.log(error);
-        throw error;
+        toast.error("Failed to fetch plans", {
+          position: "top-right",
+          autoClose: 4000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+          transition: Bounce,
+        });
       }
     };
     handleSwitcher();
@@ -44,11 +55,10 @@ const MonthlyYearlyBtn = () => {
           <div className="flex-shrink-0 rounded-[66.32px] bg-[#2E67DD] gap-1 p-1 inline-flex flex-row justify-between items-center">
             <button
               onClick={() => setSwitcher("monthly")}
-              className={`${
-                switcher === "monthly"
+              className={`${switcher === "monthly"
                   ? "bg-white text-black"
                   : "bg-[#2E67DD] text-white"
-              } w-[150px] h-[50px] text-center  cursor-pointer rounded-[66.32px] `}
+                } w-[150px] h-[50px] text-center  cursor-pointer rounded-[66.32px] `}
             >
               {switcher === "monthly" ? (
                 <h2 className=" font-normal text-[16px] capitalize font-roboto500">
@@ -62,11 +72,10 @@ const MonthlyYearlyBtn = () => {
             </button>
             <button
               onClick={() => setSwitcher("yearly")}
-              className={`${
-                switcher === "yearly"
+              className={`${switcher === "yearly"
                   ? "bg-white text-black"
                   : "bg-[#2E67DD] text-white"
-              } w-[150px] h-[50px] text-center rounded-[66.32px] cursor-pointer `}
+                } w-[150px] h-[50px] text-center rounded-[66.32px] cursor-pointer `}
             >
               {switcher === "yearly" ? (
                 <h2 className="font-normal text-[16px] capitalize font-roboto500">
@@ -88,7 +97,7 @@ const MonthlyYearlyBtn = () => {
             data?.map((card: any) => {
               return (
                 <PriceCard
-                
+
                   key={nanoid().toString()}
                   props={{
                     subscription_plan_id: card.subscription_plan_id,

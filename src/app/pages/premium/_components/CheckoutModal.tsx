@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { ShieldCheck, CreditCard } from "lucide-react";
 import { useCheckout } from "@/context/checkoutContext";
+import { toast } from "react-toastify";
 
 type CheckoutModalProps = {
   open: boolean;
@@ -33,32 +34,59 @@ export default function CheckoutModal({
   auth,
 }: CheckoutModalProps) {
   const [loading, setLoading] = useState(false);
-  const { startCheckout } = useCheckout();
+  const { startCheckout, updatePlan } = useCheckout();
 
   const handlePayment = async () => {
     if (!auth.userId || !auth.email) {
-      alert("Authentication missing. Please login again.");
+      toast.error("Authentication missing. Please login again.");
       return;
     }
 
     try {
       setLoading(true);
 
-      await startCheckout({
+      const resp = await startCheckout({
         price: plan.amount,
         userId: auth.userId,
         subscriptionId: plan.id,
       });
 
-      // Optional: close modal after Razorpay opens
-      onClose();
+      if (!resp.success) {
+        toast.error(resp.message || "Payment failed. Please try again.");
+      } else {
+        toast.success("Payment successful");
+        onClose();
+      }
     } catch (error) {
       console.error("Payment failed:", error);
-      alert("Payment failed. Please try again.");
+      toast.error("Payment failed. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
+  const handleSwitchPlan = async () => {
+    if (!auth.userId) {
+      toast.error("Authentication required");
+      return;
+    }
+    try {
+      setLoading(true);
+      const resp = await updatePlan(auth.userId, plan.id);
+      if (!resp.success) {
+        toast.error(resp.message || "Failed to change plan");
+      } else {
+        toast.success(resp.message || "Plan changed");
+        onClose();
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to change plan");
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -109,6 +137,15 @@ export default function CheckoutModal({
           >
             <CreditCard size={18} />
             {loading ? "Processing..." : "Pay Now"}
+          </button>
+
+          {/* SWITCH (server-side) BUTTON - useful for downgrades or admin updates */}
+          <button
+            onClick={handleSwitchPlan}
+            disabled={loading}
+            className="w-full mt-2 flex items-center justify-center gap-2 bg-gray-100 text-gray-800 py-2 rounded-xl font-medium transition hover:opacity-90 disabled:opacity-60"
+          >
+            {loading ? "Processing..." : "Switch Plan"}
           </button>
         </div>
       </DialogContent>

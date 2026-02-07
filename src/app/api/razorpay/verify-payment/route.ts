@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
-// Admin Supabase client
+// Admin Supabase client (no cookies, service role)
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -14,17 +14,17 @@ const supabaseAdmin = createClient(
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, userId, subscriptionId } = body;
 
+    // Validate input
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !userId || !subscriptionId) {
       return NextResponse.json({ error: "Missing payment details" }, { status: 400 });
     }
 
+    // Verify Razorpay signature
     const secret = process.env.RAZORPAY_KEY_SECRET;
     if (!secret) throw new Error("RAZORPAY_KEY_SECRET not set");
 
-    // Verify Razorpay signature
     const generatedSignature = crypto
       .createHmac("sha256", secret)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
@@ -46,31 +46,22 @@ export async function POST(req: Request) {
       throw new Error("Failed to save payment receipt");
     }
 
-    // STEP 2: Check if subscription plan exists for this user + plan
-    let { data: subscriptionPlan, error: planError } = await supabaseAdmin
+    // STEP 2: Upsert subscription plan for user
+    const { data: subscriptionPlan, error: planError } = await supabaseAdmin
       .from("users_subscription_plan")
+      .upsert(
+        {
+          subscriber_id: userId,           // PK
+          subscription_plan_id: subscriptionId,
+        },
+        { onConflict: "subscriber_id" }     // ensures update if PK exists
+      )
       .select("subscriber_id")
-      .eq("subscription_plan_id", subscriptionId)
-      .eq("subscriber_id", userId)
       .single();
 
-    // If it doesn't exist, create a new subscription plan row
     if (planError || !subscriptionPlan) {
-      const { data: newPlan, error: createError } = await supabaseAdmin
-        .from("users_subscription_plan")
-        .insert({
-          subscription_plan_id: subscriptionId,
-          subscriber_id: userId, // PK for this table
-        })
-        .select("subscriber_id")
-        .single();
-
-      if (createError || !newPlan) {
-        console.error("Subscription plan insert error:", createError);
-        throw new Error("Failed to create subscription plan");
-      }
-
-      subscriptionPlan = newPlan;
+      console.error("Subscription plan upsert error:", planError);
+      throw new Error("Failed to create/update subscription plan");
     }
 
     // STEP 3: Update user with Pay_Receipt + subscriber_id
@@ -78,7 +69,7 @@ export async function POST(req: Request) {
       .from("users")
       .update({
         Pay_Receipt: receipt.id,
-        subscriber_id: subscriptionPlan.subscriber_id, // FK reference
+        subscriber_id: subscriptionPlan.subscriber_id,
       })
       .eq("id", userId);
 
