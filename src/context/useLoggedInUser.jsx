@@ -10,11 +10,12 @@ export const LoggedInUserContextProvider = ({ children }) => {
   async function getLoggedInUser() {
     const { data: { user } } = await supabase.auth.getUser();
     const {data: {session}}=await supabase.auth.getSession();
+    console.log("data",user,session);
     if (user && session)  {
       const decodedToken = jwtDecode(session?.access_token);
       // console.log("Decoded Token",decodedToken);
+      console.log(user);
       if (decodedToken.user_role !== "admin") {
-        // console.log(user);
         setLoggedInUser(user);
       } else {
         setLoggedInUser(null);

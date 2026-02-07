@@ -23,6 +23,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning={true}>
         <head>
           <ThemeModeScript />
+          <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
         </head>
         <body className={`${open_sans.variable}  antialiased`}>
           <ThemeConfig dark={false} />

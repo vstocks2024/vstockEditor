@@ -8,7 +8,7 @@ import { memo, Suspense, useEffect, useRef } from "react";
 
 const VideoTableCell = ({videoPath}:{videoPath:string}) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  console.log(process.env.NEXT_PUBLIC_SUPABASE_OBJECT_PATH,videoPath);
+  // console.log(process.env.NEXT_PUBLIC_SUPABASE_OBJECT_PATH,videoPath);
   function handleVideoPlay() {
     if (!videoRef.current) return;
     videoRef.current.play();

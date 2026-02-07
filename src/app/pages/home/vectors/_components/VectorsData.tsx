@@ -8,6 +8,7 @@ import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import useVectorFilter from "@/context/useVectorFilter";
 const VectorsData = () => {
   const { vectors } = useVectorsData();
+  console.log("vectors", vectors);
   const { openVectorFilter } = useVectorFilter();
 
   return (

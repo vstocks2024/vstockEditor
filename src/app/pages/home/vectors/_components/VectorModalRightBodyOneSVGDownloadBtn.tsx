@@ -15,6 +15,7 @@ const VectorModalRightBodyOneSVGDownloadBtn=()=>{
     const [loading, setLoading] = useState<boolean>(false);
     const { loggedInUser } = useLoggedInUser();
     const { loggedInAdmin } = useLoggedInAdmin();
+    console.log("selectedVector", selectedVector);
     async function handleSVGDownload() {
       if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
       else if (

@@ -56,7 +56,6 @@ const ClientReview = () => {
             <div className="flex flex-col gap-[39px] lg:flex-row items justify-center m-1">
               {clients.map((client) => {
                 return (
-                  <>
                     <ClientCard
                       key={client.id}
                       name={client.name}
@@ -64,7 +63,6 @@ const ClientReview = () => {
                       review={client.review}
                       picture={client.picture}
                     />
-                  </>
                 );
               })}
             </div>

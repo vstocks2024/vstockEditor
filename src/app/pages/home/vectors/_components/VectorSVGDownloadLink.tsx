@@ -12,6 +12,7 @@ import { Bounce, toast } from "react-toastify";
 const VectorSVGDownloadLink = () => {
   const router = useRouter();
   const { selectedVector } = useVectorModal();
+  console.log("selectedVector", selectedVector);
   const [loading, setLoading] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();

@@ -18,6 +18,7 @@ const NewlyAddedImgFour = ({path}:{path:string}) => {
               className="rounded-[10px] bg-cover bg-no-repeat   bg-[#D9D9D9]"
               src={`${process.env.NEXT_PUBLIC_SUPABASE_IMAGE_URL}/${path}`}
               alt=""
+              unoptimized
             />
     </Link>
   );

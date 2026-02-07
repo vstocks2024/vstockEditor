@@ -57,8 +57,9 @@ if(selectedVector!={}){
       .getPublicUrl(selectedVector.jpeg_path);
     setSelectedVectorUrl(data.publicUrl);
   }
-  }, [selectedVector]);
-
+  // console.log("Data", data)
+}, [selectedVector]);
+// console.log("data", data);
   useEffect(()=>{
      if(openVectorModal===false){
       setSelectedVector({});

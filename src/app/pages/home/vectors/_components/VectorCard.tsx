@@ -1,45 +1,53 @@
 "use client";
-import { memo ,useEffect, useState  } from "react";
+import { memo, useEffect, useState } from "react";
 import Image from "next/image";
 import { createClient } from "../../../../../utils/supabase/client";
 import useVectorModal from "../../../../../context/useVectorModal";
 import LoadingVector from "./LoadingVector";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const VectorCard= ({ card }:{card:any}) => {
-    const [publicUrl, setPublicUrl] = useState<string>("");
-     const { setOpenVectorModal, setSelectedVector, setSelectedVectorUrl } = useVectorModal();
+const VectorCard = ({ card }: { card: any }) => {
+  const [publicUrl, setPublicUrl] = useState<string>("");
+  const { setOpenVectorModal, setSelectedVector, setSelectedVectorUrl } = useVectorModal();
   function handleVectorCardClick() {
     setSelectedVector(card);
     setSelectedVectorUrl(publicUrl);
     setOpenVectorModal(true);
   }
   useEffect(() => {
-const fetchPublicUrl =   () => {
-  try{
-    const supabase = createClient();
-  const { data :{publicUrl} } =  supabase.storage
-    .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-    .getPublicUrl(`${card.jpeg_path}`);
-    setPublicUrl(publicUrl ?? undefined);
-  }
-  catch(error){
-    console.error("Error fetching public URL:", error);
-    throw new Error("Error fetching public URL");
-  }
-}
-fetchPublicUrl();
-  },[card.jpeg_path]);
+    const fetchPublicUrl = () => {
+      try {
+        const supabase = createClient();
+        const { data: { publicUrl } } = supabase.storage
+          .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
+          .getPublicUrl(`${card.jpeg_path}`);
+        setPublicUrl(publicUrl ?? undefined);
+      }
+      catch (error) {
+        console.error("Error fetching public URL:", error);
+        throw new Error("Error fetching public URL");
+      }
+    }
+    fetchPublicUrl();
+  }, [card.jpeg_path]);
 
-  if(publicUrl===undefined) return (<LoadingVector/>);
-  return (<Image
-          onClick={handleVectorCardClick}
-            className="hover:border-gray-200  aspect-auto  hover:shadow-xl hover:shadow-gray-400 rounded-md cursor-pointer mx-auto"
-            alt={card.name}
-            src={publicUrl ? publicUrl : process.env.NEXT_PUBLIC_PLACEHOLDER_URL!}
-            width={400}
-            height={400}
-          />)
+  if (publicUrl === undefined) return (<LoadingVector />);
+  const license = (card?.license ?? "free").toString().toLowerCase();
+  const badgeClass = license === "premium" ? "bg-amber-600 text-white" : "bg-emerald-600 text-white";
+
+  return (
+    <div className="relative mx-auto">
+      <span className={`absolute top-2 left-2 text-xs px-2 py-0.5 rounded-full font-semibold ${badgeClass}`}>{license === "premium" ? "Premium" : "Free"}</span>
+      <Image
+        onClick={handleVectorCardClick}
+        className="hover:border-gray-200  aspect-auto  hover:shadow-xl hover:shadow-gray-400 rounded-md cursor-pointer"
+        alt={card.name}
+        src={publicUrl ? publicUrl : process.env.NEXT_PUBLIC_PLACEHOLDER_URL!}
+        width={400}
+        height={400}
+      />
+    </div>
+  );
 };
 
 export default memo(VectorCard);
