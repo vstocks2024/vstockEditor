@@ -7,15 +7,16 @@ const VectorsDataContext = createContext();
 
 export const VectorsDataContextProvider = ({ children }) => {
   const [vectors, setVectors] = useState([]);
+  const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
   const sp = new URLSearchParams(searchParams);
   const params = useParams();
   const [totalPages, setTotalPages] = useState(0);
   const pageLimit = 30;
 
-  
   async function getVectorsData() {
     try {
+      setLoading(true);
       const page = Number(searchParams.get("page") ?? 1);
       if (params.name === undefined || null || "") {
         const license = searchParams.get("license") ?? undefined;
@@ -834,7 +835,8 @@ export const VectorsDataContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.log(error);
-      throw error;
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -968,7 +970,9 @@ export const VectorsDataContextProvider = ({ children }) => {
   }, [searchParams, params]);
 
   return (
-    <VectorsDataContext.Provider value={{ vectors, setVectors, totalPages }}>
+    <VectorsDataContext.Provider
+      value={{ vectors, setVectors, totalPages, loading }}
+    >
       {children}
     </VectorsDataContext.Provider>
   );

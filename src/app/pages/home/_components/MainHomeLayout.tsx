@@ -3,7 +3,6 @@ import Footer from "../../../../components/Footer"
 import { memo } from "react";
 
 
-
 const MainHomeLayout=({
   children,
 }: {

@@ -5,14 +5,19 @@ import { useState } from "react";
 import { nanoid } from "nanoid";
 import supabase from "@/utils/supabase/supabaseBrowserClient";
 import { toast, Bounce } from "react-toastify";
+import { Skeleton } from "@/components/ui/skeleton";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 
 const MonthlyYearlyBtn = () => {
   const [data, setData] = useState<unknown[]>([]);
   const [switcher, setSwitcher] = useState<string>("monthly");
+  const [plansLoading, setPlansLoading] = useState<boolean>(false);
+  const { loading: subscriptionLoading } = useUserSubscriptionDetails();
 
   useEffect(() => {
     const handleSwitcher = async () => {
       try {
+        setPlansLoading(true);
         if (switcher === "monthly") {
           const { data, error } = await supabase
             .from("subscription_plan_category_view")
@@ -43,6 +48,8 @@ const MonthlyYearlyBtn = () => {
           theme: "light",
           transition: Bounce,
         });
+      } finally {
+        setPlansLoading(false);
       }
     };
     handleSwitcher();
@@ -80,48 +87,63 @@ const MonthlyYearlyBtn = () => {
       </div>
       <div className="flex flex-col items-center justify-start w-full mt-10">
         <div className="grid items-stretch grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full max-w-6xl mx-auto">
-          {switcher === "monthly" ? (
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            data?.map((card: any) => {
-              return (
-                <PriceCard
-
-                  key={nanoid().toString()}
-                  props={{
-                    subscription_plan_id: card.subscription_plan_id,
-                    name: card.name,
-                    path: card.path,
-                    duration: card.duration,
-                    description: card.description,
-                    discount: card.discount,
-                    amount: card.amount,
-                  }}
-                />
-              );
-            })
+          {subscriptionLoading || plansLoading ? (
+            Array.from({ length: 4 }).map((_, idx) => (
+              <div
+                key={`plan-skeleton-${idx}`}
+                className="flex flex-col items-center justify-center"
+              >
+                <div className="px-6 py-8 sm:px-8 sm:py-10 border border-[var(--color-border)] shadow-[var(--shadow-card)] rounded-2xl bg-[var(--color-bg-card)] w-[280px] sm:max-w-[320px] min-h-[260px] flex flex-col gap-4">
+                  <div className="inline-flex items-center gap-3">
+                    <Skeleton className="h-8 w-14 rounded-md" />
+                    <Skeleton className="h-6 w-24" />
+                  </div>
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-10/12" />
+                  <Skeleton className="h-10 w-24" />
+                  <Skeleton className="h-11 w-full rounded-full" />
+                </div>
+              </div>
+            ))
           ) : (
-            <></>
-          )}
-          {switcher === "yearly" ? (
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            data?.map((card: any) => {
-              return (
-                <PriceCard
-                  key={nanoid().toString()}
-                  props={{
-                    subscription_plan_id: card.subscription_plan_id,
-                    name: card.name,
-                    path: card.path,
-                    duration: card.duration,
-                    description: card.description,
-                    discount: card.discount,
-                    amount: card.amount,
-                  }}
-                />
-              );
-            })
-          ) : (
-            <></>
+            <>
+              {switcher === "monthly" &&
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                data?.map((card: any) => {
+                  return (
+                    <PriceCard
+                      key={nanoid().toString()}
+                      props={{
+                        subscription_plan_id: card.subscription_plan_id,
+                        name: card.name,
+                        path: card.path,
+                        duration: card.duration,
+                        description: card.description,
+                        discount: card.discount,
+                        amount: card.amount,
+                      }}
+                    />
+                  );
+                })}
+              {switcher === "yearly" &&
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                data?.map((card: any) => {
+                  return (
+                    <PriceCard
+                      key={nanoid().toString()}
+                      props={{
+                        subscription_plan_id: card.subscription_plan_id,
+                        name: card.name,
+                        path: card.path,
+                        duration: card.duration,
+                        description: card.description,
+                        discount: card.discount,
+                        amount: card.amount,
+                      }}
+                    />
+                  );
+                })}
+            </>
           )}
         </div>
       </div>

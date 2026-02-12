@@ -7,6 +7,7 @@ const VideosDataContext = createContext();
 
 export const VideosDataContextProvider = ({ children }) => {
   const [videos, setVideos] = useState([]);
+  const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
   const sp = new URLSearchParams(searchParams);
   const params = useParams();
@@ -15,6 +16,7 @@ export const VideosDataContextProvider = ({ children }) => {
 
   async function getVideosData() {
     try {
+      setLoading(true);
       const page = Number(searchParams.get("page") ?? 1);
       const pageLimit = Number(searchParams.get("limit") ?? 20);
       if (params.name === undefined || null || "") {
@@ -834,7 +836,8 @@ export const VideosDataContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.log(error);
-      throw error;
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -969,7 +972,9 @@ export const VideosDataContextProvider = ({ children }) => {
   }, [searchParams, params]);
 
   return (
-    <VideosDataContext.Provider value={{ videos, setVideos, totalPages }}>
+    <VideosDataContext.Provider
+      value={{ videos, setVideos, totalPages, loading }}
+    >
       {children}
     </VideosDataContext.Provider>
   );

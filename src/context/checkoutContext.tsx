@@ -1,5 +1,6 @@
 "use client";
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useState } from "react";
+import PaymentSuccess from "../components/PaymentSuccess";
 
 type CheckoutParams = {
   price: number; // INR
@@ -20,6 +21,8 @@ export const CheckoutProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined);
   const startCheckout = async ({ price, userId, subscriptionId, changePlan = false }: CheckoutParams) => {
     try {
       // If client requested a simple plan update (downgrade) without payment
@@ -76,6 +79,18 @@ export const CheckoutProvider = ({
                 return;
               }
 
+              // show success UI, then reload
+              try {
+                setSuccessMessage("Your payment was successful.");
+                setShowSuccess(true);
+                // reload after a short delay to let user see the message
+                setTimeout(() => {
+                  window.location.reload();
+                }, 3000);
+              } catch (e) {
+                console.error("UI show error:", e);
+              }
+
               resolve({ success: true });
             } catch (err) {
               console.error("Payment handler error:", err);
@@ -123,6 +138,7 @@ export const CheckoutProvider = ({
   return (
     <CheckoutContext.Provider value={{ startCheckout, updatePlan }}>
       {children}
+      {showSuccess && <PaymentSuccess message={successMessage} />}
     </CheckoutContext.Provider>
   );
 };
