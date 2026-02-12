@@ -3,13 +3,13 @@ import FooterBtnLink from "./FooterBtnLink";
 
 const FooterBtnLinkWrapper = () => {
   return (
-    <div className="font-normal py-2 sm:py-4 text-white flex flex-col md:flex-row items-center  space-y-4 md:space-y-0  sm:font-medium  md:space-x-6 lg:space-x-12 justify-between">
+    <nav className="flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-8 py-4 text-[var(--color-text-on-primary)] font-medium">
       <FooterBtnLink name={"Privacy Policy"} />
       <FooterBtnLink name={"Contact Us"} />
       <FooterBtnLink name={"Terms and conditions"} />
       <FooterBtnLink name={"About"} />
       <FooterBtnLink name={"FAQs"} />
-    </div>
+    </nav>
   );
 };
 

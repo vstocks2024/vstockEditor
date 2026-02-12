@@ -35,35 +35,36 @@ const SheetBar = ({ children }: { children: ReactNode }) => {
     <Sheet>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
-        className="bg-white w-[320px] sm:w-[540px]  
-      border-none font-primary"
+        className="bg-white w-[320px] sm:w-[400px] border-none font-[family-name:var(--font-open-sans)] shadow-xl"
         side={"left"}
       >
         <SheetHeader>
-          <SheetTitle>
-            <div className="bg-[#2E67DD] w-full p-6">
-              <Image
-                alt="logo"
-                src={"/logo/vstocks2.png"}
-                width={125}
-                height={75}
-              />
-            </div>
-          </SheetTitle>
-          <SheetDescription></SheetDescription>
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <div className="bg-[var(--color-primary)] w-full px-6 py-5">
+            <Link href={"/pages/home"}>
+              <Image alt="V-Stocks logo" src={"/logo/vstocks2.png"} width={120} height={72} className="h-12 w-auto" />
+            </Link>
+          </div>
+          <SheetDescription className="sr-only">Navigation links</SheetDescription>
         </SheetHeader>
-        <ul className="mt-5 flex flex-col items-center justify-start w-full">
-          <li className="hover:bg-[#2E67DD]  font-normal px-4 py-2 text-[16px] hover:text-white cursor-pointer w-full">
-            <Link href={"/pages/home"}>Home</Link>
+        <ul className="mt-6 flex flex-col w-full gap-0.5" role="list">
+          <li>
+            <Link href={"/pages/home"} className="block px-4 py-3 text-base text-[var(--color-text-primary)] hover:bg-[var(--color-primary)] hover:text-white rounded-md transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
+              Home
+            </Link>
           </li>
           <li className="w-full">
             <TemplateAccordionListItem />
           </li>
-          <li className="hover:bg-[#2E67DD]  font-normal px-4 py-2 text-[16px] hover:text-white cursor-pointer w-full">
-            <Link href={"/pages/user/downloads"}>My Downloads</Link>
+          <li>
+            <Link href={"/pages/user/downloads"} className="block px-4 py-3 text-base text-[var(--color-text-primary)] hover:bg-[var(--color-primary)] hover:text-white rounded-md transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
+              My Downloads
+            </Link>
           </li>
-          <li className="hover:bg-[#2E67DD]  font-normal px-4 py-2 text-[16px] hover:text-white cursor-pointer w-full">
-            <Link href={"/pages/premium"}>Premium</Link>
+          <li>
+            <Link href={"/pages/premium"} className="block px-4 py-3 text-base text-[var(--color-text-primary)] hover:bg-[var(--color-primary)] hover:text-white rounded-md transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
+              Premium
+            </Link>
           </li>
         </ul>
       </SheetContent>

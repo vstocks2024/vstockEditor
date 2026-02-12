@@ -22,21 +22,17 @@ const VideosMenuItemContent = () => {
     handleCategoryName();
   }, []);
   return (
-    <div className="grid grid-cols-2 grid-flow-row-dense gap-[1px]">
-      {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        category.map((item: any) => {
-          return (
-            <Link
-              className="text-black  px-1.5 py-0.5 font-normal text-[12.5px]  text-nowrap cursor-pointer hover:underline hover:font-bold hover:transition-all  duration-100"
-              key={item.id}
-              href={`/pages/home/videos/category/${item.name}?page=${page}`}
-            >
-              {item.name}
-            </Link>
-          );
-        })
-      }
+    <div className="grid grid-cols-2 grid-flow-row-dense gap-1.5">
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      {category.map((item: any) => (
+        <Link
+          className="px-2 py-1.5 rounded-md text-xs font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-primary)] transition-colors duration-150"
+          key={item.id}
+          href={`/pages/home/videos/category/${item.name}?page=${page}`}
+        >
+          {item.name}
+        </Link>
+      ))}
     </div>
   );
 };

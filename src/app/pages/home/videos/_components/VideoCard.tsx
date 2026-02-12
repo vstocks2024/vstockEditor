@@ -64,18 +64,19 @@ const VideoCard = ({ card }: { card: any }) => {
   const badgeClass = license === "premium" ? "bg-amber-600 text-white" : "bg-emerald-600 text-white";
 
   return (
-    <div className="rounded-[20px] bg-transparent  flex flex-col items-center justify-start relative">
-      <span className={`absolute top-2 left-2 text-xs px-2 py-0.5 rounded-full font-semibold ${badgeClass}`}>{license === "premium" ? "Premium" : "Free"}</span>
-      <div className="bg-transparent text-white py-1 absolute  text-sm bottom-2 left-2">
-        <strong> {formatedVideoLength}</strong>
-      </div>
-
+    <div className="relative flex flex-col items-center justify-start group">
+      <span className={`absolute top-2 left-2 z-10 text-xs px-2.5 py-1 rounded-full font-semibold shadow ${badgeClass}`}>
+        {license === "premium" ? "Premium" : "Free"}
+      </span>
+      <span className="absolute bottom-2 left-2 z-10 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
+        {formatedVideoLength}
+      </span>
       <video
         onLoadedData={() => {
           const videoLength = videoRef.current?.duration ?? 0;
           setFormatedVideoLength(formatTimeToMinSec(videoLength));
         }}
-        className="w-[400px]  aspect-auto rounded-[20px]  justify-self-center cursor-pointer"
+        className="w-full max-w-[400px] aspect-auto rounded-xl border border-[var(--color-border)] shadow-[var(--shadow-card)] cursor-pointer transition hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--color-accent)]/50"
         onClick={handleVideoCardClick}
         onMouseOut={handleMouseOutVideo}
         onMouseOver={handleMouseOverVideo}

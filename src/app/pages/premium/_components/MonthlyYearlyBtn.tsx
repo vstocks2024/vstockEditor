@@ -50,48 +50,36 @@ const MonthlyYearlyBtn = () => {
 
   return (
     <>
-      <div className=" w-full m-0.5 p-0.5 font-primary">
-        <div className=" m-0.5 p-0.5 flex flex-col items-center justify-center ">
-          <div className="flex-shrink-0 rounded-[66.32px] bg-[#2E67DD] gap-1 p-1 inline-flex flex-row justify-between items-center">
+      <div className="w-full font-[family-name:var(--font-open-sans)]">
+        <div className="flex flex-col items-center justify-center">
+          <div className="inline-flex flex-row justify-between items-center gap-1 p-1 rounded-full bg-[var(--color-primary)]">
             <button
+              type="button"
               onClick={() => setSwitcher("monthly")}
-              className={`${switcher === "monthly"
-                  ? "bg-white text-black"
-                  : "bg-[#2E67DD] text-white"
-                } w-[150px] h-[50px] text-center  cursor-pointer rounded-[66.32px] `}
+              className={`min-w-[140px] h-12 px-6 text-center cursor-pointer rounded-full font-medium text-sm transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2 ${
+                switcher === "monthly"
+                  ? "bg-white text-[var(--color-text-primary)] shadow"
+                  : "bg-transparent text-white hover:bg-white/10"
+              }`}
             >
-              {switcher === "monthly" ? (
-                <h2 className=" font-normal text-[16px] capitalize font-roboto500">
-                  Monthly
-                </h2>
-              ) : (
-                <h2 className=" font-normal text-[16px] capitalize font-roboto500">
-                  Monthly Plan
-                </h2>
-              )}
+              {switcher === "monthly" ? "Monthly" : "Monthly Plan"}
             </button>
             <button
+              type="button"
               onClick={() => setSwitcher("yearly")}
-              className={`${switcher === "yearly"
-                  ? "bg-white text-black"
-                  : "bg-[#2E67DD] text-white"
-                } w-[150px] h-[50px] text-center rounded-[66.32px] cursor-pointer `}
+              className={`min-w-[140px] h-12 px-6 text-center rounded-full cursor-pointer font-medium text-sm transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2 ${
+                switcher === "yearly"
+                  ? "bg-white text-[var(--color-text-primary)] shadow"
+                  : "bg-transparent text-white hover:bg-white/10"
+              }`}
             >
-              {switcher === "yearly" ? (
-                <h2 className="font-normal text-[16px] capitalize font-roboto500">
-                  Yearly
-                </h2>
-              ) : (
-                <h2 className=" font-normal text-[16px] capitalize font-roboto500">
-                  Yearly Plan
-                </h2>
-              )}
+              {switcher === "yearly" ? "Yearly" : "Yearly Plan"}
             </button>
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-center justify-start w-full">
-        <div className="grid items-center grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full">
+      <div className="flex flex-col items-center justify-start w-full mt-10">
+        <div className="grid items-stretch grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full max-w-6xl mx-auto">
           {switcher === "monthly" ? (
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             data?.map((card: any) => {

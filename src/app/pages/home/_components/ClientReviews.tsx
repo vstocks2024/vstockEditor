@@ -34,49 +34,41 @@ const clients = [
 
 const ClientReview = () => {
   return (
-    <>
-      <div className="mt-20 mb-[100.61px] bg-[#FEFAFF] font-primary">
-        <div className="flex flex-col items-center justify-center ">
-          <div className="text-center flex flex-col justify-center items-center">
-            <h1 className="text-[#2E67DD] text-[20px] tracking-widest font-roman font-bold leading-  text-center">
-              TESTIMONIALS
-            </h1>
-            <h2 className="text-dark font-bold sm:text-[39px] xl:text-[42px] mt-1 text-[#252468]">
-              What our clients say about us.
-            </h2>
+    <div className="mt-16 mb-20 md:mb-24 bg-[var(--color-bg-subtle)] font-[family-name:var(--font-open-sans)] py-12 md:py-16">
+      <div className="flex flex-col items-center justify-center px-4">
+        <div className="text-center flex flex-col justify-center items-center max-w-2xl">
+          <p className="text-[var(--color-primary)] text-sm uppercase tracking-widest font-semibold">
+            Testimonials
+          </p>
+          <h2 className="text-[var(--color-text-heading)] font-bold text-2xl sm:text-3xl md:text-4xl mt-2">
+            What our clients say about us
+          </h2>
+        </div>
+        <div className="flex flex-row items-center justify-center gap-4 mt-10 md:mt-12">
+          <div className="hidden xl:flex flex-col items-center justify-center">
+            <button type="button" className="p-1 rounded-full text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" aria-label="Previous testimonial">
+              <IoIosArrowDropleftCircle size={40} />
+            </button>
           </div>
-          <div className="flex flex-row items justify-center mt-[44px] ">
-            <div className="hidden xl:flex flex-col items-center justify-center">
-              <IoIosArrowDropleftCircle
-                className=" cursor-pointer"
-                color="#5E5CEE"
-                size={48}
+          <div className="flex flex-col gap-6 lg:flex-row items-center justify-center">
+            {clients.map((client) => (
+              <ClientCard
+                key={client.id}
+                name={client.name}
+                star={client.star}
+                review={client.review}
+                picture={client.picture}
               />
-            </div>
-            <div className="flex flex-col gap-[39px] lg:flex-row items justify-center m-1">
-              {clients.map((client) => {
-                return (
-                    <ClientCard
-                      key={client.id}
-                      name={client.name}
-                      star={client.star}
-                      review={client.review}
-                      picture={client.picture}
-                    />
-                );
-              })}
-            </div>
-            <div className=" hidden xl:flex flex-col items-center justify-center">
-              <IoIosArrowDroprightCircle
-                className=" cursor-pointer"
-                color="#5E5CEE"
-                size={48}
-              />
-            </div>
+            ))}
+          </div>
+          <div className="hidden xl:flex flex-col items-center justify-center">
+            <button type="button" className="p-1 rounded-full text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]" aria-label="Next testimonial">
+              <IoIosArrowDroprightCircle size={40} />
+            </button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

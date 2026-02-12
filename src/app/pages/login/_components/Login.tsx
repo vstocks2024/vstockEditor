@@ -16,77 +16,71 @@ const Login = () => {
   const router = useRouter();
   // const pathname=usePathname();
   return (
-    <div className="flex flex-col  items-center justify-between w-full xl:w-[60%] p-1 font-primary">
-      <div className="mb-[40px] gap-y-4 px-1 flex flex-col items-center justify-start w-full lg:w-3/5">
-        <div className="">
-          <h1 className=" font-poppins600 not-italic  text-[30px]  lg:text-[40px] text-center  font-bold text-[#2E67DD]">
-            Login/Sign Up
-          </h1>
-        </div>
-        <div className=" flex flex-col gap-y-4 justify-center items-center m-1 p-1">
-          <div className="gap-x-[15px] m-1 p-1 flex flex-row items-center justify-center">
-            <div className=" rounded-full border-[#767676] border-2 m-1 p-2">
-              <FaGoogle
-                onClick={() => {
-                  router.push("/pages/auth");
-                }}
-                size={32}
-                color="#767676"
-                className="rounded-full cursor-pointer"
-              />
-            </div>
-            <div className="rounded-full m-1 p-2  border-[#767676] border-2 ">
-              <FaFacebookF
-                size={32}
-                color="#767676"
-                className="rounded-full cursor-pointer"
-              />
-            </div>
-          </div>
-          <div className="my-[10px]">
-            <h4 className="text-[20px] font-poppins400 not-italic text-center font-normal">
-              or continue with OTP
-            </h4>
-          </div>
-        </div>
-        <div className=" items-center justify-center  flex flex-col gap-y-4  w-3/5">
-          <div className=" flex flex-col items-center justify-center  gap-y-2 w-full ">
-            <div className=" relative flex flex-row items-center justify-center w-full min-w-[340px] max-w-[400px]">
-              <input
-                onChange={(event) => {
-                  setMobileState(Exactly10Digits(event.target.value));
-                }}
-                className="focus:outline-1 focus:outline-[#858585] bg-[#F2F2F2] rounded-md  w-full  p-4  placeholder-[#9A9A9A]"
-                placeholder="Mobile Number"
-              />
-              <button
-                type="submit"
-                className={` ${
-                  mobileState
-                    ? "bg-[#2E67DD] text-white"
-                    : "bg-[#E7E6F2] text-black"
-                } text-sm text-center cursor-pointer font-semibold absolute rounded-lg  focus:outline-[#858585] m-1 px-4 py-3 right-0.5 shadow-2xl`}
-              >Get OTP</button>
-            </div>
-            <div className=" m-1 flex flex-row items-center justify-center w-full max-w-[400px] ">
-              <input
-                onChange={(event) => {
-                  setOtpState(Exactly6Digits(event.target.value));
-                }}
-                className=" focus:outline-[#858585] min-w-[340px] bg-[#F2F2F2] focus:outline-1 relative rounded-md  w-full p-4  placeholder-[#9A9A9A]"
-                placeholder="Enter 6 digits OTP here"
-              />
-            </div>
-          </div>
-          <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-col items-center justify-between w-full xl:w-[60%] p-6 font-[family-name:var(--font-open-sans)]">
+      <div className="mb-10 gap-6 px-4 flex flex-col items-center justify-start w-full max-w-md">
+        <h1 className="text-2xl lg:text-3xl text-center font-bold text-[var(--color-primary)]">
+          Login / Sign Up
+        </h1>
+        <div className="flex flex-col gap-4 justify-center items-center">
+          <div className="flex flex-row items-center justify-center gap-4">
             <button
-              className={` ${
-                otpState && mobileState ? " bg-[#2E67DD]" : "bg-[#ABC2F1]"
-              } text-lg font-normal text-nowrap text-white py-4 px-12 rounded-full`}
+              type="button"
+              onClick={() => router.push("/pages/auth")}
+              className="rounded-full border-2 border-[var(--color-text-muted)] p-3 text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+              aria-label="Sign in with Google"
             >
-              Verify and Continue
+              <FaGoogle size={28} />
+            </button>
+            <button
+              type="button"
+              className="rounded-full border-2 border-[var(--color-text-muted)] p-3 text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+              aria-label="Sign in with Facebook"
+            >
+              <FaFacebookF size={28} />
             </button>
           </div>
+          <p className="text-base text-center text-[var(--color-text-muted)]">
+            or continue with OTP
+          </p>
+        </div>
+        <div className="flex flex-col gap-4 w-full mt-4">
+          <div className="relative flex flex-row items-center w-full">
+            <input
+              onChange={(e) => setMobileState(Exactly10Digits(e.target.value))}
+              className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-muted)] px-4 py-3 pr-24 placeholder-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition"
+              placeholder="Mobile Number"
+              type="tel"
+            />
+            <button
+              type="button"
+              className={`absolute right-1 top-1/2 -translate-y-1/2 rounded-md px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] ${
+                mobileState
+                  ? "bg-[var(--color-primary)] text-white hover:opacity-90"
+                  : "bg-[var(--color-border-card)] text-[var(--color-text-muted)] cursor-not-allowed"
+              }`}
+            >
+              Get OTP
+            </button>
+          </div>
+          <input
+            onChange={(e) => setOtpState(Exactly6Digits(e.target.value))}
+            className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-muted)] px-4 py-3 placeholder-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition"
+            placeholder="Enter 6 digits OTP here"
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+          />
+          <button
+            type="button"
+            disabled={!otpState || !mobileState}
+            className={`w-full rounded-full py-4 px-8 text-base font-semibold text-white transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2 ${
+              otpState && mobileState
+                ? "bg-[var(--color-primary)] hover:opacity-90"
+                : "bg-[var(--color-border-card)] cursor-not-allowed opacity-70"
+            }`}
+          >
+            Verify and Continue
+          </button>
         </div>
       </div>
     </div>

@@ -8,40 +8,31 @@ import FooterBtnLinkWrapper from "./FooterBtnLinkWrapper";
 
 const Footer = () => {
   return (
-    <div className={`bg-[#2E67DD]  font-primary   h-auto`}>
-      <footer className=" container mx-auto">
-        <div className="flex flex-col justify-center items-center py-8">
-          <div className=" cursor-pointer">
-            <Link href={"/"}>
-              <Image
-                alt=""
-                className="hover:brightness-200"
-                src="/logo.svg"
-                width={40}
-                height={50}
-              />
-            </Link>
-          </div>
-          <p className=" text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] xl:text-[22px] 2xl:[text-24px] hover:brightness-200 text-nowrap font-poppins font-normal  text-white text-center py-8">
-            There are three responses to a piece <br />
-            of design - yes, no, and WOW!
+    <div className="bg-[var(--color-primary)] font-[family-name:var(--font-open-sans)] h-auto">
+      <footer className="container mx-auto">
+        <div className="flex flex-col justify-center items-center py-10 md:py-12">
+          <Link href={"/"} className="cursor-pointer transition opacity-90 hover:opacity-100">
+            <Image
+              alt="V-Stocks logo"
+              className="brightness-0 invert"
+              src="/logo.svg"
+              width={40}
+              height={50}
+            />
+          </Link>
+          <p className="text-[var(--color-text-on-primary)] text-sm sm:text-base md:text-lg lg:text-xl text-center py-6 md:py-8 max-w-md leading-relaxed">
+            There are three responses to a piece of design — yes, no, and WOW!
           </p>
-        <FooterBtnLinkWrapper/>
-          <div className="flex flex-row justify-center items-center py-2 sm:py-4">
-            <Link href={"/"} className=" cursor-pointer">
-              <div className="rounded-full p-2 m-1 ">
-                <MdFacebook color="#FFFFFF" size={35} />
-              </div>
+          <FooterBtnLinkWrapper />
+          <div className="flex flex-row justify-center items-center gap-2 pt-4 md:pt-6">
+            <Link href={"/"} className="rounded-full p-2.5 transition opacity-90 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-white/50">
+              <MdFacebook color="#FFFFFF" size={28} />
             </Link>
-            <Link href={"/"} className=" cursor-pointer">
-              <div className="rounded-full p-3 m-1 ">
-                <FaXTwitter color="#FFFFFF" size={22} />
-              </div>
+            <Link href={"/"} className="rounded-full p-2.5 transition opacity-90 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-white/50">
+              <FaXTwitter color="#FFFFFF" size={22} />
             </Link>
-            <Link href={"/"} className="cursor-pointer">
-              <div className="rounded-full p-3 m-1 ">
-                <FaInstagram color="#FFFFFF" size={25} />
-              </div>
+            <Link href={"/"} className="rounded-full p-2.5 transition opacity-90 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-white/50">
+              <FaInstagram color="#FFFFFF" size={24} />
             </Link>
           </div>
         </div>

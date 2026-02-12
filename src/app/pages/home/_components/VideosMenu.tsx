@@ -1,33 +1,36 @@
 "use client";
 import useTemplateMenu from "../../../../context/useTemplateMenu";
-import React, { memo, useEffect, useRef } from 'react'
+import React, { memo, useCallback, useEffect, useRef } from "react";
 
-const VideosMenu=()=>{
+const VideosMenu = () => {
+  const { openTemplateMenu, setOpenTemplateMenu } = useTemplateMenu();
+  const divRef = useRef<HTMLDivElement>(null);
+  const isActive = openTemplateMenu.videos;
 
-      const { setOpenTemplateMenu } = useTemplateMenu();
-      const  divRef= useRef<HTMLDivElement>(null)
-      // function handleClose() {
-        // setOpenTemplateMenu(false);
-      // }
-      function handleOpen() {
-        setOpenTemplateMenu({vectors:false, videos: true, illustartions: false});
-      }
-    
-      useEffect(()=>{
-         const currentRef=divRef.current;
-         if(!currentRef) return;
-         currentRef.addEventListener("mouseover",handleOpen,{capture:false});
-        //  currentRef.addEventListener("mouseout",handleClose,{capture:false});
-         return ()=>{
-          currentRef.removeEventListener("mouseover",handleOpen,{capture:false});
-          // currentRef.removeEventListener("mouseout",handleClose,{capture:false});
-         }
-      },[])
+  const handleOpen = useCallback(() => {
+    setOpenTemplateMenu({ vectors: false, videos: true, illustartions: false });
+  }, [setOpenTemplateMenu]);
+
+  useEffect(() => {
+    const el = divRef.current;
+    if (!el) return;
+    el.addEventListener("mouseenter", handleOpen);
+    return () => el.removeEventListener("mouseenter", handleOpen);
+  }, [handleOpen]);
+
   return (
-    <div ref={divRef} className="text-[13px] w-full relative inline-block after:content-['➔']  after:absolute after:right-0  after:text-black text-black after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-200 pt-[5px] px-[10px] mb-[10px] ">
-  Videos
-</div>
-  )
-}
+    <div
+      ref={divRef}
+      role="menuitem"
+      className={`w-full py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 cursor-pointer ${
+        isActive
+          ? "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border-l-2 border-[var(--color-primary)] -ml-0.5 pl-3.5"
+          : "text-[var(--color-text-primary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-primary)]"
+      }`}
+    >
+      Videos
+    </div>
+  );
+};
 
 export default memo(VideosMenu);

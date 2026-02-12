@@ -5,15 +5,13 @@ import NavBar0 from "../../home/_components/NavBar0";
 
 const Header = () => {
   return (
-    <>
-      <div className={`bg-[#2E67DD] relative font-primary`}>
-        <header className="mx-[10px] sm:mx-[50px] md:mx-[80px] pb-[20px]  lg:pb-[40px] pt-[30px] lg:mx-[120px] lg:pt-[60px]">
-          <NavBar0 />
-          <NavBar1 />
-          <NavBar2 />
-        </header>
-      </div>
-    </>
+    <div className="bg-[var(--color-primary)] relative font-[family-name:var(--font-open-sans)] shadow-sm">
+      <header className="mx-4 sm:mx-8 md:mx-12 lg:mx-16 pb-6 lg:pb-10 pt-8 lg:pt-12">
+        <NavBar0 />
+        <NavBar1 />
+        <NavBar2 />
+      </header>
+    </div>
   );
 };
 

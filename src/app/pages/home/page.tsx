@@ -10,15 +10,12 @@ export default async function HomePage() {
 // if(Math.random()>0.2) throw new Error("Random error for testing error boundary");
   return (
     <MainHomeLayout>
-        <Category />
-        <div className="mt-[40px] " />
-        <NewlyAdded />
-      {/* <EditOwn/> */}
-      <div className="mt-[45px]">
-        {/* <PromotionalViews/> */}
-      </div>
-      <RecommendedViews/>
-      <div className="container mx-auto bg-[#FEFAFF]">
+      <Category />
+      <div className="mt-12" />
+      <NewlyAdded />
+      <div className="mt-12" />
+      <RecommendedViews />
+      <div className="container mx-auto bg-[var(--color-bg-subtle)]">
         <ClientReview />
       </div>
     </MainHomeLayout>

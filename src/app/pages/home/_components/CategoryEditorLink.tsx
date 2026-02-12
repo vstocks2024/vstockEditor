@@ -18,21 +18,24 @@ const CategoryEditorLink=async()=> {
         .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
         .getPublicUrl(`${vectorName}`);
   return (
-        <Link href={`/pages/home/vectors?page=1`} prefetch={true}>
-      <div className="cursor-pointer flex flex-col items-center justify-between space-y-[10px] md:space-y-[30px] relative">
-        <img className="w-[250px] h-[142px] object-fill  bg-cover bg-[#D9D9D9]  bg-no-repeat rounded-[15px] border border-solid opacity-15 border-[#FFF]"
-          src={publicUrl || "../../images/ne1.svg"}
-          alt="Editor"
-        />
-          <div className="absolute text-[30px]  font-normal top-[30%]  left-1/2 -translate-x-1/2 -translate-y-[30%] text-nowrap text-[#1E1E1E]">
-          Coming Soon
+    <Link href={`/pages/home/vectors?page=1`} prefetch={true} className="group block">
+      <div className="cursor-pointer flex flex-col items-center justify-between gap-4 md:gap-6 relative">
+        <div className="w-[220px] h-[132px] sm:w-[250px] sm:h-[142px] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-muted)] shadow-[var(--shadow-card)] group-hover:shadow-[var(--shadow-card-hover)] transition-shadow">
+          <img
+            className="w-full h-full object-cover opacity-20"
+            src={publicUrl || "../../images/ne1.svg"}
+            alt="Editor"
+          />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-lg sm:text-xl font-medium text-[var(--color-text-primary)]">Coming Soon</span>
+          </div>
         </div>
-        <h3 className="text-center hover:font-bold hover:transition-all hover:ease-in-out font-normal font-poppins text-[#1E1E1E]   leading-normal text-[clamp(14px,14px_+_1.2vw,22px)]">
+        <h3 className="text-center font-medium text-[var(--color-text-primary)] text-base sm:text-lg group-hover:font-semibold transition-colors">
           Editor
         </h3>
       </div>
     </Link>
-  )
+  );
 }
 
 export default memo(CategoryEditorLink);

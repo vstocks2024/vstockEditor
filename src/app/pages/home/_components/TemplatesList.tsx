@@ -4,19 +4,31 @@ import TemplatesMenu from "./TemplatesMenu";
 import useTemplateMenu from "@/context/useTemplateMenu";
 import VectorsCategoryList from "./VectorsCategoryList";
 import TemplateDivSeperator from "./TemplateDivSeperator";
-// import IllustrationsCategoryList from "./IllustrationsCategoryList";
 import VideosCategoryList from "./VideosCategoryList";
 
 const TemplatesList = () => {
   const { openTemplateMenu } = useTemplateMenu();
   return (
-    <div className="absolute z-20 w-[600px] h-auto bg-white top-[100%] -left-[150%] border  border-gray-300 rounded-[10px]">
-      <div className="grid grid-cols-[130px_1px_1fr] p-5">
+    <div
+      className="absolute left-0 top-full mt-0 min-w-[520px] w-max max-w-[600px] bg-white rounded-xl border border-[var(--color-border)] shadow-[var(--shadow-card-hover)] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200"
+      role="menu"
+      aria-label="Templates menu"
+    >
+      <div className="grid grid-cols-[140px_1px_1fr] min-h-[280px]">
         <TemplatesMenu />
         <TemplateDivSeperator />
-        {openTemplateMenu.vectors && <VectorsCategoryList />}
-        {openTemplateMenu.videos && <VideosCategoryList />}
-        {/* {openTemplateMenu.illustartions && <IllustrationsCategoryList />} */}
+        <div className="p-5 overflow-auto">
+          {openTemplateMenu.vectors && (
+            <div className="animate-in fade-in-50 duration-150">
+              <VectorsCategoryList />
+            </div>
+          )}
+          {openTemplateMenu.videos && (
+            <div className="animate-in fade-in-50 duration-150">
+              <VideosCategoryList />
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

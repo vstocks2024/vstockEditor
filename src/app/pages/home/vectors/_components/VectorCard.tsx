@@ -36,11 +36,13 @@ const VectorCard = ({ card }: { card: any }) => {
   const badgeClass = license === "premium" ? "bg-amber-600 text-white" : "bg-emerald-600 text-white";
 
   return (
-    <div className="relative mx-auto">
-      <span className={`absolute top-2 left-2 text-xs px-2 py-0.5 rounded-full font-semibold ${badgeClass}`}>{license === "premium" ? "Premium" : "Free"}</span>
+    <div className="relative mx-auto group">
+      <span className={`absolute top-2 left-2 z-10 text-xs px-2.5 py-1 rounded-full font-semibold shadow ${badgeClass}`}>
+        {license === "premium" ? "Premium" : "Free"}
+      </span>
       <Image
         onClick={handleVectorCardClick}
-        className="hover:border-gray-200  aspect-auto  hover:shadow-xl hover:shadow-gray-400 rounded-md cursor-pointer"
+        className="aspect-auto rounded-xl border border-[var(--color-border)] shadow-[var(--shadow-card)] cursor-pointer transition hover:shadow-[var(--shadow-card-hover)] hover:border-[var(--color-accent)]/50"
         alt={card.name}
         src={publicUrl ? publicUrl : process.env.NEXT_PUBLIC_PLACEHOLDER_URL!}
         width={400}

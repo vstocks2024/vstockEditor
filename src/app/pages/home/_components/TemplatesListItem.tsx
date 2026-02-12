@@ -1,49 +1,47 @@
 "use client";
 import { memo, useEffect, useRef, useState } from "react";
 import { FaChevronDown } from "react-icons/fa6";
-import { FaChevronUp } from "react-icons/fa";
 import TemplatesListWrapper from "./TemplatesListWrapper";
 
-const TemplatesListItem =() => {
-  const [open, setOpen] = useState<boolean>(false);
-  const  liRef= useRef<HTMLLIElement>(null)
-  function handleClose() {
-    setOpen(false);
-  }
-  function handleOpen() {
-    setOpen(true);
-  }
+const TemplatesListItem = () => {
+  const [open, setOpen] = useState(false);
+  const liRef = useRef<HTMLLIElement>(null);
 
-  useEffect(()=>{
-     const currentRef=liRef.current;
-     if(!currentRef) return;
-     currentRef.addEventListener("mouseover",handleOpen,{capture:false});
-     currentRef.addEventListener("mouseout",handleClose,{capture:false});
-     return ()=>{
-      currentRef.removeEventListener("mouseover",handleOpen,{capture:false});
-      currentRef.removeEventListener("mouseout",handleClose,{capture:false});
-     }
-  },[])
+  useEffect(() => {
+    const el = liRef.current;
+    if (!el) return;
+    const handleEnter = () => setOpen(true);
+    const handleLeave = (e: MouseEvent) => {
+      const related = e.relatedTarget as Node | null;
+      if (related && el.contains(related)) return;
+      setOpen(false);
+    };
+    el.addEventListener("mouseenter", handleEnter);
+    el.addEventListener("mouseleave", handleLeave);
+    return () => {
+      el.removeEventListener("mouseenter", handleEnter);
+      el.removeEventListener("mouseleave", handleLeave);
+    };
+  }, []);
 
   return (
-    <li ref={liRef} className="relative flex flex-row justify-between items-center space-x-1.5">
-      <span>Templates</span>
-      {open ? (
-        <FaChevronUp
-          className="mt-0.5 cursor-pointer"
-          size={14}
-        />
-      ) : (
-        <FaChevronDown
-          className="mt-0.5 cursor-pointer"
-          size={14}
-        />
-      )}
-      {open ? (
-      <TemplatesListWrapper/>
-      ) : (
-        <></>
-      )}
+    <li
+      ref={liRef}
+      className="relative flex flex-row items-center gap-1.5 py-1.5 px-2 rounded-md group hover:bg-white/10 transition-colors duration-200"
+    >
+      <span className="text-white text-base font-medium cursor-default">Templates</span>
+      <FaChevronDown
+        className={`shrink-0 w-3.5 h-3.5 text-white/90 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        size={14}
+        aria-hidden
+      />
+      <div
+        className={`absolute left-0 top-full pt-1.5 z-50 transition-opacity duration-200 ease-out ${
+          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <TemplatesListWrapper />
+      </div>
     </li>
   );
 };

@@ -19,23 +19,19 @@ const VectorsCategoryList=()=> {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-        <div className="grid grid-cols-3 grid-flow-row-dense gap-0.5 w-full ml-2">
-        {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          category.map((item: any) => {
-            return (
-              <Link
-                className="text-black  px-1.5 py-0.5 font-normal text-[13px]  text-nowrap cursor-pointer hover:underline hover:font-bold hover:transition-all  duration-100"
-                key={item.id}
-                href={`/pages/home/vectors/category/${item.name}?page=1`}
-              >
-                {item.name}
-              </Link>
-            );
-          })
-        }
-      </div>
-  )
+    <div className="grid grid-cols-3 grid-flow-row-dense gap-2 w-full">
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      {category.map((item: any) => (
+        <Link
+          className="px-2.5 py-1.5 rounded-md text-[13px] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-primary)] transition-colors duration-150"
+          key={item.id}
+          href={`/pages/home/vectors/category/${item.name}?page=1`}
+        >
+          {item.name}
+        </Link>
+      ))}
+    </div>
+  );
 }
 
 export default memo(VectorsCategoryList);

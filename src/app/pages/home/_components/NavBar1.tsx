@@ -8,31 +8,26 @@ import SheetBar from "./SheetBar";
 
 const NavBar1 = () => {
   return (
-    <div className="sm:flex sm:flex-row items-center justify-center w-full hidden  xl:hidden">
-      <nav className="flex flex-row items-center justify-center w-full">
-        <ul className="list-none text-[20px] text-white flex flex-row justify-between items-center w-full ">
-          <li className="flex flex-row items-start justify-between pb-2 gap-x-3">
-       <SheetBar>
-               <IoReorderThree
-                 color="white"
-                 className="cursor-pointer"
-                 size={45}
-               />
-             </SheetBar>
+    <div className="sm:flex sm:flex-row items-center justify-center w-full hidden xl:hidden">
+      <nav className="flex flex-row items-center justify-between w-full" aria-label="Tablet navigation">
+        <ul className="list-none flex flex-row justify-between items-center w-full gap-4">
+          <li>
+            <SheetBar>
+              <button type="button" className="p-2 rounded-md text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50" aria-label="Open menu">
+                <IoReorderThree color="white" size={32} />
+              </button>
+            </SheetBar>
+          </li>
+          <li>
             <Link href={"/pages/home"}>
-              {" "}
-              <Image
-                alt="logo"
-                src={"/logo/vstocks2.png"}
-                width={125}
-                height={75}
-              />
+              <Image alt="V-Stocks logo" src={"/logo/vstocks2.png"} width={120} height={72} className="h-12 w-auto" />
             </Link>
           </li>
-          <NavBarLoginButton1 />
+          <li>
+            <NavBarLoginButton1 />
+          </li>
         </ul>
       </nav>
-
     </div>
   );
 };

@@ -10,15 +10,15 @@ import LoadingVector from "../vectors/_components/LoadingVector";
 
 const RecommendedViews = () => {
   return (
-    <div className="bg-[#F1F4FB] font-primary pt-10">
-      <div className="flex  flex-col items-center justify-between mx-[10px] sm:mx-[50px] md:mx-[80px] lg:mx-[120px]">
+    <div className="bg-[var(--color-bg-muted)] font-[family-name:var(--font-open-sans)] pt-12 pb-10">
+      <div className="flex flex-col items-center justify-between mx-4 sm:mx-8 md:mx-12 lg:mx-16">
         <div className="w-full flex flex-row justify-center items-center">
-          <h2 className="text-center font-semibold md:text-start text-[#001A5B] not-italic text-nowrap text-[20px] sm:text-[22px] md:text-[24px] lg:text-[26px] xl:text-[28px] w-full xl:max-w-[1111px] 2xl:max-w-[1440px]">
+          <h2 className="text-center md:text-start font-semibold text-[var(--color-text-heading)] text-xl sm:text-2xl md:text-3xl w-full xl:max-w-[1111px] 2xl:max-w-[1440px]">
             Recommended to You
           </h2>
         </div>
         <div className="w-full flex flex-row justify-center items-center mt-10">
-          <div className="flex flex-col xl:max-w-[1111px] 2xl:max-w-[1440px]  justify-center items-center pb-6  gap-y-4 md:gap-y-0   md:flex-row md:space-x-8">
+          <div className="flex flex-col xl:max-w-[1111px] 2xl:max-w-[1440px] justify-center items-center pb-8 gap-6 md:flex-row md:gap-8">
             {/*             
             <Link href={{pathname:"/"}}> 
             <img className="w-[264px] h-[188px] md:w-[557px] md:h-[395px] justify-self-center" src="/images/Navratri1.svg" alt=""/>
@@ -32,7 +32,7 @@ const RecommendedViews = () => {
               </Suspense>
             </Link>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
               <Link href={"/pages/home"}>
               <Suspense fallback={<LoadingVector/>}>
                 <Image

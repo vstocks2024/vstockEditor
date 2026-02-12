@@ -10,29 +10,29 @@ import NavBar2DownloadsLinkContextWrapper from "./NavBar2DownloadsLinkContextWra
 
 const NavBar2 = () => {
   return (
-    <div className=" hidden xl:flex xl:flex-row items-center justify-center w-full">
-      <nav className=" xl:flex xl:flex-row xl:items-center max-w-[1440px] xl:justify-center xl:w-full">
-        <ul className="list-none text-[20px] text-white flex flex-row justify-between items-center w-full ">
-          <li className="flex flex-col items-start justify-start mb-3">
-            <Link href={"/pages/home"} prefetch={true}>
-              <Image
-                alt="logo"
-                src={"/logo/vstocks2.png"}
-                width={125}
-                height={75}
-              />
+    <div className="hidden xl:flex xl:flex-row items-center justify-center w-full">
+      <nav className="xl:flex xl:flex-row xl:items-center max-w-[1440px] xl:justify-between xl:w-full" aria-label="Desktop navigation">
+        <ul className="list-none flex flex-row items-center gap-8 w-full">
+          <li>
+            <Link href={"/pages/home"} prefetch={true} className="shrink-0">
+              <Image alt="V-Stocks logo" src={"/logo/vstocks2.png"} width={120} height={72} className="h-12 w-auto" />
             </Link>
           </li>
           <li>
-            <Link href={"/pages/home"} prefetch={true}>Home</Link>
+            <Link href={"/pages/home"} prefetch={true} className="text-white text-base font-medium hover:underline underline-offset-2 transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1">
+              Home
+            </Link>
           </li>
           <TemplatesListItem />
-          {/* <NavBar2ProjectsLinkContextWrapper/>           */}
-          <NavBar2DownloadsLinkContextWrapper/>
+          <NavBar2DownloadsLinkContextWrapper />
           <li>
-            <Link href={"/pages/premium"} prefetch={true}>Premium</Link>
+            <Link href={"/pages/premium"} prefetch={true} className="text-white text-base font-medium hover:underline underline-offset-2 transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1">
+              Premium
+            </Link>
           </li>
-          <NavBarLoginButton2 />
+          <li className="ml-auto">
+            <NavBarLoginButton2 />
+          </li>
         </ul>
       </nav>
     </div>
