@@ -37,7 +37,7 @@ const VideosData = () => {
             ))
           : // eslint-disable-next-line @typescript-eslint/no-explicit-any
             videos &&
-            videos.map((item: any) => (
+            videos.map((item: unknown) => (
               <VideoCard key={item.video_id} card={item} />
             ))}
       </Masonry>

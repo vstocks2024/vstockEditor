@@ -79,14 +79,15 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({
-      success: true,
+      success: true,  
       receiptId: receipt.id,
       paymentId: razorpay_payment_id,
       subscriberId: subscriptionPlan.subscriber_id,
       subscriptionPlanId: subscriptionId,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Verify payment error:", error);
-    return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
+    const message = error instanceof Error ? error.message : typeof error === "string" ? error : JSON.stringify(error);
+    return NextResponse.json({ error: message || "Internal Server Error" }, { status: 500 });
   }
 }

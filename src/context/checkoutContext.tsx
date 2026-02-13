@@ -1,20 +1,73 @@
 "use client";
+
 import React, { createContext, useContext, useState } from "react";
 import PaymentSuccess from "../components/PaymentSuccess";
 
+/* =======================
+   Razorpay Type Definitions
+======================= */
+
+interface RazorpayResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  order_id: string;
+  handler: (response: RazorpayResponse) => void;
+  prefill?: { name?: string };
+  theme?: { color?: string };
+}
+
+interface RazorpayInstance {
+  open(): void;
+}
+
+interface RazorpayConstructor {
+  new (options: RazorpayOptions): RazorpayInstance;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: RazorpayConstructor;
+  }
+}
+
+/* =======================
+   Context Types
+======================= */
+
 type CheckoutParams = {
-  price: number; // INR
+  price: number;
   userId: string;
   subscriptionId: string;
   changePlan?: boolean;
 };
 
+type CheckoutResult = {
+  success: boolean;
+  message?: string;
+};
+
 type CheckoutContextType = {
-  startCheckout: (params: CheckoutParams) => Promise<{ success: boolean; message?: string }>;
-  updatePlan: (userId: string, subscriptionId: string) => Promise<{ success: boolean; message?: string }>;
+  startCheckout: (params: CheckoutParams) => Promise<CheckoutResult>;
+  updatePlan: (
+    userId: string,
+    subscriptionId: string
+  ) => Promise<CheckoutResult>;
 };
 
 const CheckoutContext = createContext<CheckoutContextType | null>(null);
+
+/* =======================
+   Provider
+======================= */
 
 export const CheckoutProvider = ({
   children,
@@ -22,16 +75,24 @@ export const CheckoutProvider = ({
   children: React.ReactNode;
 }) => {
   const [showSuccess, setShowSuccess] = useState(false);
-  const [successMessage, setSuccessMessage] = useState<string | undefined>(undefined);
-  const startCheckout = async ({ price, userId, subscriptionId, changePlan = false }: CheckoutParams) => {
+  const [successMessage, setSuccessMessage] = useState<string>();
+
+  /* =======================
+     Start Checkout
+  ======================= */
+
+  const startCheckout = async ({
+    price,
+    userId,
+    subscriptionId,
+    changePlan = false,
+  }: CheckoutParams): Promise<CheckoutResult> => {
     try {
-      // If client requested a simple plan update (downgrade) without payment
       if (changePlan) {
-        const resp = await updatePlan(userId, subscriptionId);
-        return resp;
+        return await updatePlan(userId, subscriptionId);
       }
 
-      // 1️⃣ CREATE ORDER
+      // 1️⃣ Create Order
       const res = await fetch("/api/razorpay/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -44,57 +105,72 @@ export const CheckoutProvider = ({
         return { success: false, message: "Failed to create order" };
       }
 
-      const order = await res.json();
-      if (!order?.id) return { success: false, message: "Invalid order response" };
+      const order: { id: string; amount: number } = await res.json();
 
-      if (!(window as any).Razorpay) return { success: false, message: "Payment SDK missing" };
+      if (!order?.id) {
+        return { success: false, message: "Invalid order response" };
+      }
 
-      // open checkout and return a promise that resolves/rejects based on verification
-      return await new Promise<{ success: boolean; message?: string }>((resolve) => {
-        const options = {
-          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY!,
+      if (!window.Razorpay) {
+        return { success: false, message: "Payment SDK missing" };
+      }
+
+      // 2️⃣ Open Razorpay
+      return await new Promise<CheckoutResult>((resolve) => {
+        const options: RazorpayOptions = {
+          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY as string,
           amount: order.amount,
           currency: "INR",
           name: "Your App Name",
           description: "Subscription Payment",
           order_id: order.id,
-          handler: async (response: any) => {
+          handler: async (response: RazorpayResponse) => {
             try {
-              const verifyRes = await fetch("/api/razorpay/verify-payment", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                  userId,
-                  subscriptionId,
-                }),
-              });
+              const verifyRes = await fetch(
+                "/api/razorpay/verify-payment",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                    userId,
+                    subscriptionId,
+                  }),
+                }
+              );
 
               if (!verifyRes.ok) {
                 const text = await verifyRes.text();
                 console.error("Verify payment failed:", text);
-                resolve({ success: false, message: "Payment verification failed" });
+                resolve({
+                  success: false,
+                  message: "Payment verification failed",
+                });
                 return;
               }
 
-              // show success UI, then reload
-              try {
-                setSuccessMessage("Your payment was successful.");
-                setShowSuccess(true);
-                // reload after a short delay to let user see the message
-                setTimeout(() => {
-                  window.location.reload();
-                }, 3000);
-              } catch (e) {
-                console.error("UI show error:", e);
-              }
+              // Show success UI
+              setSuccessMessage("Your payment was successful.");
+              setShowSuccess(true);
+
+              setTimeout(() => {
+                window.location.reload();
+              }, 3000);
 
               resolve({ success: true });
             } catch (err) {
               console.error("Payment handler error:", err);
-              resolve({ success: false, message: "Payment processing error" });
+
+              if (err instanceof Error) {
+                resolve({ success: false, message: err.message });
+              } else {
+                resolve({
+                  success: false,
+                  message: "Payment processing error",
+                });
+              }
             }
           },
           prefill: { name: "User" },
@@ -102,36 +178,64 @@ export const CheckoutProvider = ({
         };
 
         try {
-          const razorpay = new (window as any).Razorpay(options);
+          const razorpay = new window.Razorpay!(options);
           razorpay.open();
         } catch (err) {
           console.error("Failed to open Razorpay checkout:", err);
-          resolve({ success: false, message: "Failed to open checkout" });
+
+          if (err instanceof Error) {
+            resolve({ success: false, message: err.message });
+          } else {
+            resolve({
+              success: false,
+              message: "Failed to open checkout",
+            });
+          }
         }
       });
     } catch (err) {
       console.error("startCheckout error:", err);
-      return { success: false, message: (err as any)?.message ?? "Unknown error" };
+
+      if (err instanceof Error) {
+        return { success: false, message: err.message };
+      }
+
+      return { success: false, message: "Unknown error" };
     }
   };
 
-  const updatePlan = async (userId: string, subscriptionId: string) => {
+  /* =======================
+     Update Plan (No Payment)
+  ======================= */
+
+  const updatePlan = async (
+    userId: string,
+    subscriptionId: string
+  ): Promise<CheckoutResult> => {
     try {
       const res = await fetch("/api/subscription/change-plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId, subscriptionId }),
       });
+
       if (!res.ok) {
         const txt = await res.text();
         console.error("change-plan failed:", txt);
         return { success: false, message: "Failed to change plan" };
       }
-      const body = await res.json();
+
+      const body: { message?: string } = await res.json();
+
       return { success: true, message: body.message };
     } catch (err) {
       console.error("updatePlan error:", err);
-      return { success: false, message: (err as any)?.message ?? "Unknown error" };
+
+      if (err instanceof Error) {
+        return { success: false, message: err.message };
+      }
+
+      return { success: false, message: "Unknown error" };
     }
   };
 
@@ -143,10 +247,16 @@ export const CheckoutProvider = ({
   );
 };
 
+/* =======================
+   Hook
+======================= */
+
 export const useCheckout = () => {
   const context = useContext(CheckoutContext);
+
   if (!context) {
     throw new Error("useCheckout must be used within CheckoutProvider");
   }
+
   return context;
 };

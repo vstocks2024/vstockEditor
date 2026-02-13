@@ -46,8 +46,9 @@ export async function POST(req: Request) {
     if (error) throw error;
 
     return NextResponse.json({ success: true, message: "Plan updated" });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("change-plan error:", err);
-    return NextResponse.json({ error: err.message || "Internal" }, { status: 500 });
+    const message = err instanceof Error ? err.message : typeof err === "string" ? err : JSON.stringify(err);
+    return NextResponse.json({ error: message || "Internal" }, { status: 500 });
   }
 }

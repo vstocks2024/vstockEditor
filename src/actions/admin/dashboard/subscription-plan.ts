@@ -1,31 +1,41 @@
 "use server";
+
 import { createClient } from "@/utils/supabase/server";
 import { revalidatePath } from "next/cache";
 
-
-type prevStateType = {
-  category: string | undefined;
-  duration: string | undefined;
-  amount: string | undefined;
-  discount: string | undefined;
-  description: string | undefined;
-  status: string | undefined;
-  statusCode: number | undefined;
-  message: string | undefined;
+type PrevStateType = {
+  category?: string;
+  duration?: string;
+  amount?: string;
+  discount?: string;
+  description?: string;
+  status?: string;
+  statusCode?: number;
+  message?: string;
 } | null;
 
 export async function handleNewSubscriptionPlanSubmitForm(
-  prevState: prevStateType,
+  prevState: PrevStateType,
   formData: FormData
-): Promise<prevStateType> {
+): Promise<PrevStateType> {
   try {
     const supabase = await createClient();
-    const category = (formData.get("category") as string) || undefined;
-    const duration = (formData.get("duration") as string) || undefined;
-    const amount = (formData.get("amount") as string) || undefined;
-    const discount = (formData.get("discount") as string) || undefined;
-    const description = (formData.get("description") as string) || undefined;
-    const { data, error } = await supabase
+
+    const category = formData.get("category") as string | null;
+    const duration = formData.get("duration") as string | null;
+    const amount = formData.get("amount") as string | null;
+    const discount = formData.get("discount") as string | null;
+    const description = formData.get("description") as string | null;
+
+    if (!category || !duration || !amount) {
+      return {
+        status: "Error",
+        statusCode: 400,
+        message: "Required fields are missing",
+      };
+    }
+
+    const { error } = await supabase
       .from("subscription_plan")
       .insert([
         {
@@ -35,56 +45,44 @@ export async function handleNewSubscriptionPlanSubmitForm(
           discount,
           description,
         },
-      ])
-      .select();
+      ]);
+
     if (error) {
       return {
-        category: undefined,
-        duration: undefined,
-        amount: undefined,
-        discount: undefined,
-        description: undefined,
         status: "Error",
         statusCode: 400,
         message: error.message,
       };
-    } else {
-      revalidatePath("/dashboard/subscription/plans/new");
-      return null;
     }
+
+    revalidatePath("/dashboard/subscription/plans/new");
+    return null; // success
   } catch (error) {
     console.error("Error in handleNewSubscriptionPlanSubmitForm:", error);
+
     return {
-      category: undefined,
-      duration: undefined,
-      amount: undefined,
-      discount: undefined,
-      description: undefined,
       status: "Error",
       statusCode: 400,
-      message: `${error}`,
+      message: "Something went wrong",
     };
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function handleSubscriptionPlanDelete(
-  planId: string,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  formData: FormData
-) {
+export async function handleSubscriptionPlanDelete(planId: string) {
   try {
     const supabase = await createClient();
-    console.log("planId", planId);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     const { error } = await supabase
       .from("subscription_plan")
       .delete()
       .eq("subscription_plan_id", planId);
-    if (error)
-      throw new Error(`Error deleting subscription plan: ${error.message}`);
-  revalidatePath("/admin/dashboard/subscription/plans");
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    revalidatePath("/admin/dashboard/subscription/plans");
   } catch (error) {
-    console.error("Error deleting video:", error);
+    console.error("Error deleting subscription plan:", error);
   }
 }

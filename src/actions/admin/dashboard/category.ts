@@ -8,7 +8,6 @@ import { createClient } from "@/utils/supabase/server";
 // };
 
 export async function handleCategoryFormSubmit(
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   formData: FormData
 )
 //: Promise<prevStateType> 
