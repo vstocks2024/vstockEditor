@@ -33,6 +33,11 @@ export default function RootLayout({
         <ThemeConfig dark={false} />
         <RouteProgressBar />
 
+        {/* Maintenance banner - visible across the app */}
+        <div style={{ background: '#fffbeb', color: '#92400e', padding: '10px 12px', textAlign: 'center', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+          Maintenance mode ON — kindly do not make any payments right now
+        </div>
+
         {/* ✅ Razorpay Script */}
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
