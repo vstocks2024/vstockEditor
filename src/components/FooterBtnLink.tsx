@@ -3,11 +3,11 @@ import React from "react";
 
 const FooterBtnLink = ({ name }: { name: string }) => {
   const routes: Record<string, string> = {
-    "Privacy Policy": "/pages/privacy-policy",
-    "Contact Us": "/pages/contact-us",
-    "Terms and conditions": "/pages/terms-and-conditions",
-    About: "/pages/about",
-    FAQs: "/pages/faqs",
+    "Privacy Policy": "/pages/home/privacy",
+    "Contact Us": "/pages/home/contact",
+    "Terms and conditions": "/pages/home/terms",
+    About: "/pages/home/about",
+    FAQs: "/pages/home/faqs",
   };
 
   const href = routes[name] || "/pages/home";
