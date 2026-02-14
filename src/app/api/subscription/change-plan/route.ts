@@ -9,6 +9,26 @@ const supabaseAdmin = createClient(
   }
 );
 
+// Helper to get plan tier ranking
+const getPlanTier = async (subscriptionCategoryId: string): Promise<number> => {
+  try {
+    const { data } = await supabaseAdmin
+      .from("subscription_category")
+      .select("name")
+      .eq("subscription_category_id", subscriptionCategoryId)
+      .single();
+    
+    if (!data) return 1;
+    const name = (data.name || "").toLowerCase();
+    if (name === "premium") return 3;
+    if (name === "basic") return 2;
+    return 1;
+  } catch (err) {
+    console.error("Error getting plan tier:", err);
+    return 1;
+  }
+};
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -24,15 +44,62 @@ export async function POST(req: Request) {
     if (userErr) throw userErr;
 
     const subscriberId = userRow?.subscriber_id;
+
+    // Get the new plan's subscription category
+    const { data: newPlanRow, error: newPlanErr } = await supabaseAdmin
+      .from("subscription_plan")
+      .select("subscription_category_id")
+      .eq("subscription_plan_id", subscriptionId)
+      .single();
+    if (newPlanErr) throw newPlanErr;
+
+    const newSubscriptionCategoryId = newPlanRow?.subscription_category_id;
+    if (!newSubscriptionCategoryId) {
+      return NextResponse.json({ error: "Invalid subscription plan" }, { status: 400 });
+    }
+
+    const newTier = await getPlanTier(newSubscriptionCategoryId);
+
+    // If user has an existing plan, check if they're trying to downgrade from premium
+    if (subscriberId) {
+      const { data: currentPlanRow, error: currentPlanErr } = await supabaseAdmin
+        .from("users_subscription_plan")
+        .select("subscription_plan_id")
+        .eq("subscriber_id", subscriberId)
+        .single();
+
+      if (!currentPlanErr && currentPlanRow?.subscription_plan_id) {
+        const { data: currentPlanDetails, error: currentDetailsErr } = await supabaseAdmin
+          .from("subscription_plan")
+          .select("subscription_category_id")
+          .eq("subscription_plan_id", currentPlanRow.subscription_plan_id)
+          .single();
+
+        if (!currentDetailsErr && currentPlanDetails?.subscription_category_id) {
+          const currentTier = await getPlanTier(currentPlanDetails.subscription_category_id);
+
+          // Prevent downgrade from premium (tier 3) to lower tiers
+          if (currentTier === 3 && newTier < 3) {
+            return NextResponse.json(
+              {
+                error: "Cannot downgrade from premium plan",
+                message: "Your premium plan cannot be downgraded. Please contact support if you wish to cancel.",
+              },
+              { status: 403 }
+            );
+          }
+        }
+      }
+    }
+
+    // Original logic: insert or upsert
     if (!subscriberId) {
-      // insert or upsert users_subscription_plan (use userId as subscriber if schema allows)
       const { data: insertRow, error: insertErr } = await supabaseAdmin
         .from("users_subscription_plan")
         .insert({ subscription_plan_id: subscriptionId, subscriber_id: userId })
         .select("subscriber_id")
         .single();
       if (insertErr) throw insertErr;
-      // update users.subscriber_id to match
       await supabaseAdmin.from("users").update({ subscriber_id: insertRow.subscriber_id }).eq("id", userId);
       return NextResponse.json({ success: true, message: "Plan changed" });
     }
