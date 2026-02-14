@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     // STEP 1: Insert Pay_Receipt
     const { data: receipt, error: receiptError } = await supabaseAdmin
       .from("Pay_Receipt")
-      .insert({ razorpay_order_id, razorpay_payment_id, razorpay_signature })
+      .insert({ razorpay_order_id, razorpay_payment_id, razorpay_signature, User_id: userId, })
       .select("id")
       .single();
 
