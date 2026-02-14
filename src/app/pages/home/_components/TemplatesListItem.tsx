@@ -54,9 +54,8 @@ const TemplatesListItem = () => {
         aria-hidden
       />
       <div
-        className={`absolute left-0 top-full pt-1.5 z-50 transition-opacity duration-200 ease-out ${
-          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        className={`absolute left-0 top-full pt-1.5 z-50 transition-opacity duration-200 ease-out ${open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
       >
         <TemplatesListWrapper />
       </div>
