@@ -4,6 +4,7 @@ import { Open_Sans } from "next/font/google";
 import { ThemeConfig, ThemeModeScript } from "flowbite-react";
 import RouteProgressBar from "@/components/RouteProgressBar";
 import Script from "next/script";
+import { LoggedInUserContextProvider } from "@/context/useLoggedInUser";
 
 const open_sans = Open_Sans({
   variable: "--font-open-sans",
@@ -30,21 +31,24 @@ export default function RootLayout({
       <body
         className={`${open_sans.variable} font-[family-name:var(--font-open-sans)] antialiased min-h-screen`}
       >
-        <ThemeConfig dark={false} />
-        <RouteProgressBar />
+        <LoggedInUserContextProvider>
+          <ThemeConfig dark={false} />
+          <RouteProgressBar />
 
-        {/* Maintenance banner - visible across the app */}
-        <div style={{ background: '#fffbeb', color: '#92400e', padding: '10px 12px', textAlign: 'center', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-          Maintenance mode ON — kindly do not make any payments right now
-        </div>
+          {/* Maintenance banner - visible across the app */}
+          <div style={{ background: '#fffbeb', color: '#92400e', padding: '10px 12px', textAlign: 'center', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+            Maintenance mode ON — kindly do not make any payments right now
+          </div>
 
-        {/* ✅ Razorpay Script */}
-        <Script
-          src="https://checkout.razorpay.com/v1/checkout.js"
-          strategy="afterInteractive"
-        />
+          {/* ✅ Razorpay Script */}
+          <Script
+            src="https://checkout.razorpay.com/v1/checkout.js"
+            strategy="afterInteractive"
+          />
 
-        {children}
+          {children}
+        </LoggedInUserContextProvider>
+
       </body>
     </html>
   );

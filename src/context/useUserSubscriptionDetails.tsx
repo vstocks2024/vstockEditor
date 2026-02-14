@@ -4,103 +4,142 @@ import { createClient } from "@/utils/supabase/client";
 import useLoggedInUser from "./useLoggedInUser";
 
 type Result = {
-    categoryName: string | null;
-    loading: boolean;
-    refresh: () => Promise<void>;
-    canDownload: (assetLicense?: string | null) => boolean;
+  categoryName: string | null;
+  expiryDate: string | null;
+  loading: boolean;
+  refresh: () => Promise<void>;
+  canDownload: (assetLicense?: string | null) => boolean;
 };
 
 export default function useUserSubscriptionDetails(): Result {
-    const { loggedInUser } = useLoggedInUser();
-    const [categoryName, setCategoryName] = useState<string | null>(null);
-    const [loading, setLoading] = useState<boolean>(false);
+  const { loggedInUser } = useLoggedInUser();
+  const [categoryName, setCategoryName] = useState<string | null>(null);
+  const [expiryDate, setExpiryDate] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
 
-    const supabase = createClient();
+  const supabase = createClient();
 
-    async function fetchDetails() {
-        setLoading(true);
-        try {
-            if (!loggedInUser) {
-                setCategoryName(null);
-                return;
-            }
+  async function fetchDetails() {
+    setLoading(true);
 
-            // 1) read users table to get subscriber ref (subscriber_id)
-            const { data: userRow, error: userError } = await supabase
-                .from("users")
-                .select("subscriber_id")
-                .eq("id", loggedInUser.id)
-                .single();
+    try {
+      if (!loggedInUser) {
+        setCategoryName("free");
+        setExpiryDate(null);
+        return;
+      }
 
-            if (userError) throw userError;
+      // 1️⃣ get subscriber_id
+      const { data: userRow, error: userError } = await supabase
+        .from("users")
+        .select("subscriber_id")
+        .eq("id", loggedInUser.id)
+        .single();
 
-            const subscriberId = userRow?.subscriber_id;
-            if (!subscriberId) {
-                setCategoryName("free");
-                return;
-            }
+      if (userError) throw userError;
 
-            // 2) get users_subscription_plan row to obtain subscription_plan_id
-            const { data: uspRow, error: uspError } = await supabase
-                .from("users_subscription_plan")
-                .select("subscription_plan_id")
-                .eq("subscriber_id", subscriberId)
-                .single();
+      const subscriberId = userRow?.subscriber_id;
 
-            if (uspError) throw uspError;
-            const subscriptionPlanId = uspRow?.subscription_plan_id;
-            if (!subscriptionPlanId) {
-                setCategoryName("free");
-                return;
-            }
+      if (!subscriberId) {
+        setCategoryName("free");
+        setExpiryDate(null);
+        return;
+      }
 
-            // 3) get subscription_plan row to obtain subscription_category_id
-            const { data: planRow, error: planError } = await supabase
-                .from("subscription_plan")
-                .select("subscription_category_id")
-                .eq("subscription_plan_id", subscriptionPlanId)
-                .single();
+      // 2️⃣ get subscription + created_at
+      const { data: uspRow, error: uspError } = await supabase
+        .from("users_subscription_plan")
+        .select("subscription_plan_id, created_at")
+        .eq("subscriber_id", subscriberId)
+        .single();
 
-            if (planError) throw planError;
-            const subscriptionCategoryId = planRow?.subscription_category_id;
-            if (!subscriptionCategoryId) {
-                setCategoryName("free");
-                return;
-            }
+      if (uspError) throw uspError;
 
-            // 4) get category name
-            const { data: catRow, error: catError } = await supabase
-                .from("subscription_category")
-                .select("name")
-                .eq("subscription_category_id", subscriptionCategoryId)
-                .single();
+      const subscriptionPlanId = uspRow?.subscription_plan_id;
+      const createdAt = uspRow?.created_at;
 
-            if (catError) throw catError;
-            const name = (catRow?.name ?? "free").toString().toLowerCase();
-            setCategoryName(name);
-        } catch (err) {
-            console.error("Error fetching user subscription details:", err);
-            setCategoryName("free");
-        } finally {
-            setLoading(false);
+      if (!subscriptionPlanId) {
+        setCategoryName("free");
+        setExpiryDate(null);
+        return;
+      }
+
+      // 3️⃣ get plan info (category + duration)
+      // ⚠️ ASSUMPTION: your subscription_plan table has
+      // duration = 'monthly' | 'yearly'
+      const { data: planRow, error: planError } = await supabase
+        .from("subscription_plan")
+        .select("subscription_category_id, duration")
+        .eq("subscription_plan_id", subscriptionPlanId)
+        .single();
+
+      if (planError) throw planError;
+
+      const subscriptionCategoryId = planRow?.subscription_category_id;
+      const duration = (planRow?.duration ?? "monthly").toLowerCase();
+
+      // 4️⃣ category name
+      const { data: catRow, error: catError } = await supabase
+        .from("subscription_category")
+        .select("name")
+        .eq("subscription_category_id", subscriptionCategoryId)
+        .single();
+
+      if (catError) throw catError;
+
+      const name = (catRow?.name ?? "free").toLowerCase();
+      setCategoryName(name);
+
+      // 5️⃣ calculate expiry
+      if (createdAt) {
+        const start = new Date(createdAt);
+        const expiry = new Date(start);
+
+        if (duration === "yearly") {
+          expiry.setDate(expiry.getDate() + 365);
+        } else {
+          expiry.setDate(expiry.getDate() + 30);
         }
+
+        setExpiryDate(
+          expiry.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          })
+        );
+      } else {
+        setExpiryDate(null);
+      }
+    } catch (err) {
+      console.error("Error fetching subscription:", err);
+      setCategoryName("free");
+      setExpiryDate(null);
+    } finally {
+      setLoading(false);
     }
+  }
 
-    useEffect(() => {
-        fetchDetails();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [loggedInUser]);
+  useEffect(() => {
+    fetchDetails();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loggedInUser]);
 
-    function canDownload(assetLicense?: string | null) {
-        const license = (assetLicense ?? "free").toString().toLowerCase();
-        const cat = (categoryName ?? "free").toString().toLowerCase();
+  function canDownload(assetLicense?: string | null) {
+    const license = (assetLicense ?? "free").toLowerCase();
+    const cat = (categoryName ?? "free").toLowerCase();
 
-        if (license === "free") return true;
-        if (license === "basic") return cat === "basic" || cat === "premium";
-        if (license === "premium") return cat === "premium";
-        // default: be conservative
-        return false;
-    }
+    if (license === "free") return true;
+    if (license === "basic") return cat === "basic" || cat === "premium";
+    if (license === "premium") return cat === "premium";
+    return false;
+  }
 
-    return { categoryName, loading, refresh: fetchDetails, canDownload };
+  return {
+    categoryName,
+    expiryDate,
+    loading,
+    refresh: fetchDetails,
+    canDownload,
+  };
 }

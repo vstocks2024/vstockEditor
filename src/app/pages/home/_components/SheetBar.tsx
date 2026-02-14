@@ -63,7 +63,7 @@ const SheetBar = ({ children }: { children: ReactNode }) => {
           </li>
           <li>
             <Link href={"/pages/premium"} className="block px-4 py-3 text-base text-[var(--color-text-primary)] hover:bg-[var(--color-primary)] hover:text-white rounded-md transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
-              Premium
+              Plans
             </Link>
           </li>
         </ul>

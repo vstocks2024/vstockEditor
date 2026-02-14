@@ -13,10 +13,9 @@ import DivSeparator from "./DivSeparator";
 import PrivacyPolicyBtn from "./PrivacyPolicyBtn";
 import LogoutBtn from "./LogoutBtn";
 import DownloadsBtn from "./DownloadsBtn";
-import ChangePlanBtn from "./ChangePlanBtn";
 import HelpCenterBtn from "./HelpCenterBtn";
 import ProjectsBtn from "./ProjectsBtn";
-
+import ChangePlanBtn from "./ChangePlanBtn";
 const LoggedInUser = ({
   emailId,
   name,
@@ -64,8 +63,8 @@ const LoggedInUser = ({
                <p className="w-full text-[12px]">{emailId}</p>
             </div>
              </div>
-              <ChangePlanBtn/>
-             <DivSeparator/>
+               <ChangePlanBtn/>
+               <DivSeparator/>
               <AccountBtn/>
               <ProjectsBtn />
               <DownloadsBtn/>

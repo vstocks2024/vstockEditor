@@ -8,9 +8,9 @@ const HomeSearchBar = () => {
   return (
     <div className="flex flex-col items-center justify-center p-2 font-[family-name:var(--font-open-sans)]">
       <HomeSearchInput />
-      <SearchTags0 />
+      {/* <SearchTags0 />
       <SearchTags1 />
-      <SearchTags2 />
+      <SearchTags2 /> */}
     </div>
   );
 };

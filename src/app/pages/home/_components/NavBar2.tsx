@@ -27,7 +27,7 @@ const NavBar2 = () => {
           <NavBar2DownloadsLinkContextWrapper />
           <li>
             <Link href={"/pages/premium"} prefetch={true} className="text-white text-base font-medium hover:underline underline-offset-2 transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1">
-              Premium
+              Plans
             </Link>
           </li>
           <li className="ml-auto">
