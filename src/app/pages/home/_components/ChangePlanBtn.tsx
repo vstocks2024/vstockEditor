@@ -12,7 +12,7 @@ const ChangePlanBtn = () => {
   const isPremium = planLabel.toLowerCase() === "premium";
 
   return (
-    <div className="w-full">
+    <div className="w-full mb-5">
       {/* Main Card */}
       <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl shadow-lg border border-gray-700 overflow-hidden">
         

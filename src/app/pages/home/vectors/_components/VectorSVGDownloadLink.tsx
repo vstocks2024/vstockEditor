@@ -9,6 +9,7 @@ import { FaArrowDownLong } from "react-icons/fa6";
 import VectorSVGDownloadLinkLoginAlert from "./VectorSVGDownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
 import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
+import PremiumAccessDialog from '@/components/PremiumAccessDialog';
 
 const VectorSVGDownloadLink = () => {
   const router = useRouter();
@@ -18,6 +19,7 @@ const VectorSVGDownloadLink = () => {
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
   const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
+  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
   async function handleSVGDownload() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
@@ -29,8 +31,7 @@ const VectorSVGDownloadLink = () => {
         return;
       }
       if (!loggedInAdmin && !canDownload(selectedVector?.license)) {
-        toast.warn("This asset requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
-        router.push("/premium");
+        setPremiumDialogOpen(true);
         return;
       }
       try {
@@ -129,6 +130,15 @@ const VectorSVGDownloadLink = () => {
             SVG&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
+          <PremiumAccessDialog
+            open={premiumDialogOpen}
+            onOpenChange={setPremiumDialogOpen}
+            onUpgrade={() => {
+              setPremiumDialogOpen(false);
+              router.push("/premium");
+            }}
+            assetType="SVG Download"
+          />
         </>
       ) : (
         <VectorSVGDownloadLinkLoginAlert />

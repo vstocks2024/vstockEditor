@@ -2,6 +2,8 @@
 import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 import useLoggedInUser from "@/context/useLoggedInUser";
 import useVideoModal from "@/context/videos/useVideoModal";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
+import PremiumAccessDialog from '@/components/PremiumAccessDialog';
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import React, { memo, useState } from "react";
@@ -15,14 +17,24 @@ const RightOneMp4Download = () => {
   const router = useRouter();
   const { selectedVideo } = useVideoModal();
   const [loading, setLoading] = useState<boolean>(false);
+  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
+  const { loading: subLoading, canDownload } = useUserSubscriptionDetails();
   async function handleMP4Download() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
       (!loggedInUser && loggedInAdmin) ||
       (loggedInUser && !loggedInAdmin)
     ) {
+      if (subLoading) {
+        toast.info("Checking subscription...", { position: "top-right" });
+        return;
+      }
+      if (!loggedInAdmin && !canDownload(selectedVideo?.license)) {
+        setPremiumDialogOpen(true);
+        return;
+      }
       try {
         setLoading(true);
         const supabase = createClient();
@@ -47,45 +59,45 @@ const RightOneMp4Download = () => {
           theme: "light",
           transition: Bounce,
         });
-            if (loggedInUser && !loggedInAdmin) {
-            const { count, error } = await supabase
+        if (loggedInUser && !loggedInAdmin) {
+          const { count, error } = await supabase
+            .from("user_video_download")
+            .select("*", { count: "exact" })
+            .eq("user_id", loggedInUser?.id)
+            .eq("video_id", selectedVideo?.video_id);
+          if (error) throw new Error(error.message);
+          if (count === 0) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { data, error: dataError } = await supabase
               .from("user_video_download")
-              .select("*", { count: "exact" })
-              .eq("user_id", loggedInUser?.id)
-              .eq("video_id", selectedVideo?.video_id);
-            if (error) throw new Error(error.message);
-            if (count === 0) {
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              const { data, error: dataError } = await supabase
-                .from("user_video_download")
-                .insert([
-                  {
-                    user_id: loggedInUser?.id,
-                    video_id: selectedVideo?.video_id,
-                  },
-                ]);
-              if (dataError) throw new Error(dataError.message);
-            }
-          } else if (!loggedInUser && loggedInAdmin) {
-            const { count, error } = await supabase
-              .from("user_video_download")
-              .select("*", { count: "exact" })
-              .eq("user_id", loggedInAdmin?.id)
-              .eq("video_id", selectedVideo?.video_id);
-            if (error) throw new Error(error.message);
-            if (count === 0) {
-              // eslint-disable-next-line @typescript-eslint/no-unused-vars
-              const { data, error: dataError } = await supabase
-                .from("user_video_download")
-                .insert([
-                  {
-                    user_id: loggedInAdmin?.id,
-                    video_id: selectedVideo?.video_id,
-                  },
-                ]);
-              if (dataError) throw new Error(dataError.message);
-            }
+              .insert([
+                {
+                  user_id: loggedInUser?.id,
+                  video_id: selectedVideo?.video_id,
+                },
+              ]);
+            if (dataError) throw new Error(dataError.message);
           }
+        } else if (!loggedInUser && loggedInAdmin) {
+          const { count, error } = await supabase
+            .from("user_video_download")
+            .select("*", { count: "exact" })
+            .eq("user_id", loggedInAdmin?.id)
+            .eq("video_id", selectedVideo?.video_id);
+          if (error) throw new Error(error.message);
+          if (count === 0) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { data, error: dataError } = await supabase
+              .from("user_video_download")
+              .insert([
+                {
+                  user_id: loggedInAdmin?.id,
+                  video_id: selectedVideo?.video_id,
+                },
+              ]);
+            if (dataError) throw new Error(dataError.message);
+          }
+        }
       } catch (error) {
         console.error("Error downloading file:", error);
         toast.error("Something went wrong", {
@@ -110,10 +122,19 @@ const RightOneMp4Download = () => {
     <>
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
         <>
-        <TfiDownload  fill="black" onClick={handleMP4Download} className="cursor-pointer" size={14}/>
+          <TfiDownload fill="black" onClick={handleMP4Download} className="cursor-pointer" size={14} />
+          <PremiumAccessDialog
+            open={premiumDialogOpen}
+            onOpenChange={setPremiumDialogOpen}
+            onUpgrade={() => {
+              setPremiumDialogOpen(false);
+              router.push("/premium");
+            }}
+            assetType="Video Download"
+          />
         </>
       ) : (
-        <RightOneMp4DownloadLoginAlert/>
+        <RightOneMp4DownloadLoginAlert />
       )}
     </>
   );

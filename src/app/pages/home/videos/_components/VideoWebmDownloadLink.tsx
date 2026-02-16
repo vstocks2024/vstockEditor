@@ -9,6 +9,7 @@ import { FaArrowDownLong } from "react-icons/fa6";
 import VideoMp4DownloadLinkLoginAlert from "./VideoMp4DownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
 import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
+import PremiumAccessDialog from '@/components/PremiumAccessDialog';
 
 const VideoWebmDownloadLink = () => {
   const router = useRouter();
@@ -17,7 +18,8 @@ const VideoWebmDownloadLink = () => {
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
   const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
-  async function handleSVGDownload() {
+  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
+  async function handleWebmDownload() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
       (!loggedInUser && loggedInAdmin) ||
@@ -28,8 +30,7 @@ const VideoWebmDownloadLink = () => {
         return;
       }
       if (!loggedInAdmin && !canDownload(selectedVideo?.license)) {
-        toast.warn("This video requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
-        router.push("/premium");
+        setPremiumDialogOpen(true);
         return;
       }
       try {
@@ -37,7 +38,7 @@ const VideoWebmDownloadLink = () => {
         const supabase = createClient();
         const { data, error } = await supabase.storage
           .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-          .download(selectedVideo?.svg_path);
+          .download(selectedVideo?.path);
         if (error) throw new Error(error.message);
         const link = document.createElement("a");
         link.href = URL.createObjectURL(data);
@@ -58,38 +59,38 @@ const VideoWebmDownloadLink = () => {
         });
         if (loggedInUser && !loggedInAdmin) {
           const { count, error } = await supabase
-            .from("user_vector_download")
+            .from("user_video_download")
             .select("*", { count: "exact" })
             .eq("user_id", loggedInUser?.id)
-            .eq("vector_id", selectedVideo?.vector_id);
+            .eq("video_id", selectedVideo?.video_id);
           if (error) throw new Error(error.message);
           if (count === 0) {
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const { data, error: dataError } = await supabase
-              .from("user_vector_download")
+              .from("user_video_download")
               .insert([
                 {
                   user_id: loggedInUser?.id,
-                  vector_id: selectedVideo?.vector_id,
+                  video_id: selectedVideo?.video_id,
                 },
               ]);
             if (dataError) throw new Error(dataError.message);
           }
         } else if (!loggedInUser && loggedInAdmin) {
           const { count, error } = await supabase
-            .from("user_vector_download")
+            .from("user_video_download")
             .select("*", { count: "exact" })
             .eq("user_id", loggedInAdmin?.id)
-            .eq("vector_id", selectedVideo?.vector_id);
+            .eq("video_id", selectedVideo?.video_id);
           if (error) throw new Error(error.message);
           if (count === 0) {
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const { data, error: dataError } = await supabase
-              .from("user_vector_download")
+              .from("user_video_download")
               .insert([
                 {
                   user_id: loggedInAdmin?.id,
-                  vector_id: selectedVideo?.vector_id,
+                  video_id: selectedVideo?.video_id,
                 },
               ]);
             if (dataError) throw new Error(dataError.message);
@@ -122,12 +123,21 @@ const VideoWebmDownloadLink = () => {
           <button
             className={`bg-[#0BAC6F]  ${loading ? "cursor-progress" : "cursor-pointer"
               } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-[30%] p-1 rounded-full text-lg font-normal text-white disabled:text-white/30`}
-            onClick={handleSVGDownload}
+            onClick={handleWebmDownload}
             disabled={loading}
           >
-            SVG&nbsp;
+            WEBM&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
+          <PremiumAccessDialog
+            open={premiumDialogOpen}
+            onOpenChange={setPremiumDialogOpen}
+            onUpgrade={() => {
+              setPremiumDialogOpen(false);
+              router.push("/premium");
+            }}
+            assetType="Video Download"
+          />
         </>
       ) : (
         <VideoMp4DownloadLinkLoginAlert />

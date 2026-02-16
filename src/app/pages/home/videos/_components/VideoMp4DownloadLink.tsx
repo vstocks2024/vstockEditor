@@ -9,6 +9,7 @@ import { FaArrowDownLong } from "react-icons/fa6";
 import VideoMp4DownloadLinkLoginAlert from "./VideoMp4DownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
 import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
+import PremiumAccessDialog from '@/components/PremiumAccessDialog';
 
 const VideoMp4DownloadLink = () => {
   const router = useRouter();
@@ -17,6 +18,7 @@ const VideoMp4DownloadLink = () => {
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
   const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
+  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
   async function handleMP4Download() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
@@ -28,8 +30,7 @@ const VideoMp4DownloadLink = () => {
         return;
       }
       if (!loggedInAdmin && !canDownload(selectedVideo?.license)) {
-        toast.warn("This video requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
-        router.push("/premium");
+        setPremiumDialogOpen(true);
         return;
       }
       try {
@@ -128,6 +129,15 @@ const VideoMp4DownloadLink = () => {
             MP4&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
+          <PremiumAccessDialog
+            open={premiumDialogOpen}
+            onOpenChange={setPremiumDialogOpen}
+            onUpgrade={() => {
+              setPremiumDialogOpen(false);
+              router.push("/premium");
+            }}
+            assetType="MP4 Download"
+          />
         </>
       ) : (
         <VideoMp4DownloadLinkLoginAlert />

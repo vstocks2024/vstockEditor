@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import VectorJPEGDownloadLinkLoginAlert from "./VectorJPEGDownloadLinkLoginAlert";
 import { Bounce, toast } from "react-toastify";
 import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
+import PremiumAccessDialog from '@/components/PremiumAccessDialog';
 
 const VectorJPEGDownloadLink = () => {
   const { selectedVector } = useVectorModal();
@@ -18,6 +19,7 @@ const VectorJPEGDownloadLink = () => {
   const { loggedInAdmin } = useLoggedInAdmin();
   const router = useRouter();
   const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
+  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
   async function handleJPEGDownload() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
@@ -30,8 +32,7 @@ const VectorJPEGDownloadLink = () => {
       }
       // admins bypass subscription checks
       if (!loggedInAdmin && !canDownload(selectedVector?.license)) {
-        toast.warn("This asset requires a higher subscription. Redirecting to Premium.", { position: "top-right" });
-        router.push("/premium");
+        setPremiumDialogOpen(true);
         return;
       }
       try {
@@ -133,6 +134,15 @@ const VectorJPEGDownloadLink = () => {
             JPEG&nbsp;
             <FaArrowDownLong size={13} color="#FFFFFF" />
           </button>
+          <PremiumAccessDialog
+            open={premiumDialogOpen}
+            onOpenChange={setPremiumDialogOpen}
+            onUpgrade={() => {
+              setPremiumDialogOpen(false);
+              router.push("/premium");
+            }}
+            assetType="JPEG Download"
+          />
         </>
       ) : (
         <VectorJPEGDownloadLinkLoginAlert />
