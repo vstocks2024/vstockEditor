@@ -1,23 +1,25 @@
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
-import useLoggedInAdmin from '@/context/useLoggedInAdmin';
-import useLoggedInUser from '@/context/useLoggedInUser';
-import useVectorModal from '@/context/useVectorModal';
-import useUserSubscriptionDetails from '@/context/useUserSubscriptionDetails';
+"use client";
+
+import useVectorModal from "@/context/useVectorModal";
+import { createClient } from "@/utils/supabase/client";
+import React, { memo, useState } from "react";
+import { FaArrowDownLong } from "react-icons/fa6";
+import useLoggedInAdmin from "@/context/useLoggedInAdmin";
+import useLoggedInUser from "@/context/useLoggedInUser";
+import { useRouter } from "next/navigation";
+import VectorJPEGDownloadLinkLoginAlert from "./VectorJPEGDownloadLinkLoginAlert";
+import { Bounce, toast } from "react-toastify";
+import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 import PremiumAccessDialog from '@/components/PremiumAccessDialog';
-import { createClient } from '@/utils/supabase/client';
-import { useRouter } from 'next/navigation';
-import React, { memo, useState } from 'react'
-import { FaArrowDownLong } from 'react-icons/fa6';
-import { Bounce, toast } from 'react-toastify';
 
 const VectorModalRightBodyOneJPEGDownloadBtn = () => {
   const { selectedVector } = useVectorModal();
   const [loading, setLoading] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
-  const { loading: subLoading, canDownload } = useUserSubscriptionDetails();
-  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
   const router = useRouter();
+  const { categoryName, loading: subLoading, canDownload } = useUserSubscriptionDetails();
+  const [premiumDialogOpen, setPremiumDialogOpen] = useState<boolean>(false);
   async function handleJPEGDownload() {
     if (!loggedInUser && !loggedInAdmin) router.push("/pages/login");
     else if (
@@ -28,6 +30,7 @@ const VectorModalRightBodyOneJPEGDownloadBtn = () => {
         toast.info("Checking subscription...", { position: "top-right" });
         return;
       }
+      // admins bypass subscription checks
       if (!loggedInAdmin && !canDownload(selectedVector?.license)) {
         setPremiumDialogOpen(true);
         return;
@@ -120,27 +123,32 @@ const VectorModalRightBodyOneJPEGDownloadBtn = () => {
 
   return (
     <>
-      <DropdownMenuItem className='my-2'>
-        <button
-          className={`bg-[rgb(11,172,111)]  ${loading ? "cursor-progress" : "cursor-pointer"
-            } flex-nowrap text-sm  font-primary text-nowrap flex flex-row items-center justify-center w-full p-1 rounded-full  font-normal text-white disabled:text-white/30`}
-          onClick={handleJPEGDownload}
-          disabled={loading}
-        >
-          JPEG
-        </button>
-      </DropdownMenuItem>
-      <PremiumAccessDialog
-        open={premiumDialogOpen}
-        onOpenChange={setPremiumDialogOpen}
-        onUpgrade={() => {
-          setPremiumDialogOpen(false);
-          router.push("/premium");
-        }}
-        assetType="JPEG Download"
-      />
+      {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
+        <>
+          <button
+            className={`bg-[rgb(11,172,111)]  ${loading ? "cursor-progress" : "cursor-pointer"
+            } flex-nowrap font-primary text-nowrap flex flex-row items-center justify-center w-full p-1 rounded-full text-sm font-normal text-white disabled:text-white/30 mb-2`}
+            onClick={handleJPEGDownload}
+            disabled={loading}
+          >
+            JPEG&nbsp;
+            <FaArrowDownLong size={13} color="#FFFFFF" />
+          </button>
+          <PremiumAccessDialog
+            open={premiumDialogOpen}
+            onOpenChange={setPremiumDialogOpen}
+            onUpgrade={() => {
+              setPremiumDialogOpen(false);
+              router.push("/premium");
+            }}
+            assetType="JPEG Download"
+          />
+        </>
+      ) : (
+        <VectorJPEGDownloadLinkLoginAlert />
+      )}
     </>
-  )
-}
+  );
+};
 
 export default memo(VectorModalRightBodyOneJPEGDownloadBtn);
