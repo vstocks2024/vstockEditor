@@ -124,6 +124,12 @@ export default function CheckoutModal({
     try {
       setLoading(true);
 
+      // ✅ CLOSE MODAL FIRST
+      onClose();
+
+      // small delay so DOM unlocks scroll & focus
+      await new Promise((r) => setTimeout(r, 150));
+
       const resp = await startCheckout({
         price: plan.amount,
         userId: auth.userId,
@@ -145,6 +151,7 @@ export default function CheckoutModal({
       setShowWarning(false);
     }
   };
+
 
   /* ---------- SWITCH PLAN ---------- */
 
@@ -280,10 +287,10 @@ export default function CheckoutModal({
                   {loading
                     ? "Processing..."
                     : currentTier === newTier
-                    ? "Current Plan"
-                    : newTier > currentTier
-                    ? "Upgrade & Pay"
-                    : "Pay Now"}
+                      ? "Current Plan"
+                      : newTier > currentTier
+                        ? "Upgrade & Pay"
+                        : "Pay Now"}
                 </button>
 
               </div>
