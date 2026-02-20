@@ -1,4 +1,5 @@
 "use client";
+
 import {
   createContext,
   useContext,
@@ -16,56 +17,70 @@ export const VideoModalContextProvider = ({ children }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const sp = new URLSearchParams(searchParams.toString());
+
   const [openVideoModal, setOpenVideoModal] = useState(false);
   const [sizeVideoModal, setSizeVideoModal] = useState("6xl");
-  const [selectedVideo, setSelectedVideo] = useState({});
-  const [selectedVideoUrl, setSelectedVideoUrl] = useState();
+
+  // ✅ IMPORTANT: use null instead of {}
+  const [selectedVideo, setSelectedVideo] = useState(null);
+
+  const [selectedVideoUrl, setSelectedVideoUrl] = useState(null);
   const [like, setLike] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  /* ------------ SIZE HANDLER ------------ */
+
   function handleVideoModalSize() {
-    if (typeof window !== "undefined") {
-      if (window.innerWidth <= 640) setSizeVideoModal("md");
-      else if (window.innerWidth > 640 && window.innerWidth <= 768)
-        setSizeVideoModal("lg");
-      else if (window.innerWidth > 768 && window.innerWidth <= 896)
-        setSizeVideoModal("2xl");
-      else if (window.innerWidth > 896 && window.innerWidth <= 1024)
-        setSizeVideoModal("3xl");
-      else if (window.innerWidth > 1024 && window.innerWidth <= 1152)
-        setSizeVideoModal("4xl");
-      else if (window.innerWidth > 1152 && window.innerWidth <= 1280)
-        setSizeVideoModal("5xl");
-      else if (window.innerWidth > 1280 && window.innerWidth <= 1440)
-        setSizeVideoModal("6xl");
-      else if (window.innerWidth > 1440) setSizeVideoModal("7xl");
-    }
+    if (typeof window === "undefined") return;
+
+    const w = window.innerWidth;
+
+    if (w <= 640) setSizeVideoModal("md");
+    else if (w <= 768) setSizeVideoModal("lg");
+    else if (w <= 896) setSizeVideoModal("2xl");
+    else if (w <= 1024) setSizeVideoModal("3xl");
+    else if (w <= 1152) setSizeVideoModal("4xl");
+    else if (w <= 1280) setSizeVideoModal("5xl");
+    else if (w <= 1440) setSizeVideoModal("6xl");
+    else setSizeVideoModal("7xl");
   }
 
   useLayoutEffect(() => {
-    if (typeof window !== "undefined") {
-      window.addEventListener("resize", handleVideoModalSize, false);
-      return () => {
-        window.removeEventListener("resize", handleVideoModalSize, false);
-      };
-    }
+    handleVideoModalSize();
+    window.addEventListener("resize", handleVideoModalSize);
+    return () => window.removeEventListener("resize", handleVideoModalSize);
   }, []);
 
-  useEffect(() => {
-    if (selectedVideo != {}) {
-      const { data :{publicUrl} } = supabase.storage
-        .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-        .getPublicUrl(selectedVideo.path);
-      setSelectedVideoUrl(publicUrl);
-    }
-  }, [selectedVideo]);
+  /* ------------ LOAD VIDEO URL SAFELY ------------ */
 
   useEffect(() => {
-    if (openVideoModal === false) {
-      setSelectedVideo({});
+    const path = selectedVideo?.path;
+
+    // ✅ prevents Supabase crash
+    if (!path || typeof path !== "string") {
+      setSelectedVideoUrl(null);
+      return;
+    }
+
+    const { data } = supabase.storage
+      .from(process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME)
+      .getPublicUrl(path);
+
+    setSelectedVideoUrl(data.publicUrl);
+  }, [selectedVideo?.path]);
+
+  /* ------------ RESET WHEN CLOSED ------------ */
+
+  useEffect(() => {
+    if (!openVideoModal) {
+      setSelectedVideo(null);
+      setSelectedVideoUrl(null);
       setLike(false);
+      setIsPlaying(false);
     }
   }, [openVideoModal]);
+
+  /* ------------ CONTEXT ------------ */
 
   const exposed = {
     selectedVideoUrl,

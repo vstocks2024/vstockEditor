@@ -1,4 +1,5 @@
 "use client";
+
 import {
   createContext,
   useContext,
@@ -12,60 +13,73 @@ import supabase from "@/utils/supabase/supabaseBrowserClient";
 const VectorModalContext = createContext();
 
 export const VectorModalContextProvider = ({ children }) => {
-  const router= useRouter();
-  const pathname=usePathname();
-    const searchParams = useSearchParams();
-    const sp = new URLSearchParams(searchParams.toString());
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const sp = new URLSearchParams(searchParams.toString());
+
   const [openVectorModal, setOpenVectorModal] = useState(false);
   const [sizeVectorModal, setSizeVectorModal] = useState("6xl");
-  const [selectedVector, setSelectedVector] = useState({});
-  const [selectedVectorUrl, setSelectedVectorUrl] = useState();
+
+  // ✅ use NULL instead of {}
+  const [selectedVector, setSelectedVector] = useState(null);
+
+  const [selectedVectorUrl, setSelectedVectorUrl] = useState(null);
   const [like, setLike] = useState(false);
 
+  /* ---------------- MODAL SIZE ---------------- */
+
   function handleVectorModalSize() {
-    if (typeof window !== "undefined") {
-      if (window.innerWidth <= 640) setSizeVectorModal("md");
-      else if (window.innerWidth > 640 && window.innerWidth <= 768)
-        setSizeVectorModal("lg");
-      else if (window.innerWidth > 768 && window.innerWidth <= 896)
-        setSizeVectorModal("2xl");
-      else if (window.innerWidth > 896 && window.innerWidth <= 1024)
-        setSizeVectorModal("3xl");
-      else if (window.innerWidth > 1024 && window.innerWidth <= 1152)
-        setSizeVectorModal("4xl");
-      else if (window.innerWidth > 1152 && window.innerWidth <= 1280)
-        setSizeVectorModal("5xl");
-      else if (window.innerWidth > 1280 && window.innerWidth <= 1440)
-        setSizeVectorModal("6xl");
-      else if (window.innerWidth > 1440) setSizeVectorModal("7xl");
-    }
+    if (typeof window === "undefined") return;
+
+    const w = window.innerWidth;
+
+    if (w <= 640) setSizeVectorModal("md");
+    else if (w <= 768) setSizeVectorModal("lg");
+    else if (w <= 896) setSizeVectorModal("2xl");
+    else if (w <= 1024) setSizeVectorModal("3xl");
+    else if (w <= 1152) setSizeVectorModal("4xl");
+    else if (w <= 1280) setSizeVectorModal("5xl");
+    else if (w <= 1440) setSizeVectorModal("6xl");
+    else setSizeVectorModal("7xl");
   }
 
+  // run once + listen resize
   useLayoutEffect(() => {
-    if (typeof window !== "undefined") {
-      window.addEventListener("resize", handleVectorModalSize, false);
-      return () => {
-        window.removeEventListener("resize", handleVectorModalSize, false);
-      };
-    }
+    handleVectorModalSize();
+    window.addEventListener("resize", handleVectorModalSize);
+    return () => window.removeEventListener("resize", handleVectorModalSize);
   }, []);
 
-useEffect(() => {
-if(selectedVector!={}){
+  /* ---------------- LOAD IMAGE URL ---------------- */
+
+  useEffect(() => {
+    const path = selectedVector?.jpeg_path;
+
+    // ✅ prevents crash
+    if (!path || typeof path !== "string") {
+      setSelectedVectorUrl(null);
+      return;
+    }
+
     const { data } = supabase.storage
-      .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
-      .getPublicUrl(selectedVector.jpeg_path);
+      .from(process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME)
+      .getPublicUrl(path);
+
     setSelectedVectorUrl(data.publicUrl);
-  }
-  // console.log("Data", data)
-}, [selectedVector]);
-// console.log("data", data);
-  useEffect(()=>{
-     if(openVectorModal===false){
-      setSelectedVector({});
+  }, [selectedVector?.jpeg_path]);
+
+  /* ---------------- RESET WHEN MODAL CLOSES ---------------- */
+
+  useEffect(() => {
+    if (!openVectorModal) {
+      setSelectedVector(null);
+      setSelectedVectorUrl(null);
       setLike(false);
     }
-  },[openVectorModal])
+  }, [openVectorModal]);
+
+  /* ---------------- CONTEXT ---------------- */
 
   const exposed = {
     selectedVectorUrl,
@@ -76,7 +90,7 @@ if(selectedVector!={}){
     selectedVector,
     setSelectedVector,
     like,
-    setLike
+    setLike,
   };
 
   return (
