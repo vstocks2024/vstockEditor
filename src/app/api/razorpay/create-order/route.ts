@@ -4,6 +4,7 @@ import crypto from "crypto";
 
 type CreateOrderBody = {
   amount: number;
+  currency?: string; // defaults to INR
   userId: string;
   subscriptionId: string;
 };
@@ -29,7 +30,7 @@ const razorpay = new Razorpay({
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as CreateOrderBody;
-    const { amount, userId, subscriptionId } = body;
+    const { amount, currency = "INR", userId, subscriptionId } = body;
 
     if (!amount || !userId || !subscriptionId) {
       return NextResponse.json(
@@ -46,7 +47,7 @@ export async function POST(req: Request) {
     // 👇 Explicitly type the response
     const order = (await razorpay.orders.create({
       amount,
-      currency: "INR",
+      currency,
       receipt,
       payment_capture: true, // ✅ boolean, not 1
     })) as RazorpayOrder;

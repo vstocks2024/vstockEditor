@@ -57,7 +57,7 @@ const SheetBar = ({ children }: { children: ReactNode }) => {
             <TemplateAccordionListItem />
           </li>
           <li>
-            <Link href={"/pages/user/downloads"} className="block px-4 py-3 text-base text-[var(--color-text-primary)] hover:bg-[var(--color-primary)] hover:text-white rounded-md transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
+            <Link href={"/pages/user/downloads"} className="block px-4 py-3 text-base text-gray-700 dark:text-gray-200 hover:bg-[var(--color-primary)] hover:text-white rounded-md transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
               My Downloads
             </Link>
           </li>

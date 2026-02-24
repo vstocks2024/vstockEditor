@@ -34,6 +34,7 @@ type CheckoutModalProps = {
     name: string;
     duration: string;
     amount: number;
+    currency?: string; // ISO code, e.g. 'USD' or 'INR'
   };
   auth: {
     userId?: string;
@@ -74,6 +75,14 @@ export default function CheckoutModal({
     useState<"payment" | "plan" | null>(null);
 
   const { startCheckout, updatePlan } = useCheckout();
+
+  // helper for display
+  const currencySymbol = (plan.currency || "USD").toUpperCase() === "INR" ? "₹" : "$";
+
+  // UI should show the plan's original price; conversion occurs only when
+  // we create the Razorpay order (see checkoutContext).
+  const displaySymbol = currencySymbol;
+
   const { refresh, categoryName } = useUserSubscriptionDetails();
 
   const currentPlanName = formatPlanName(categoryName);
@@ -132,6 +141,7 @@ export default function CheckoutModal({
 
       const resp = await startCheckout({
         price: plan.amount,
+        currency: plan.currency || "USD",
         userId: auth.userId,
         subscriptionId: plan.id,
       });
@@ -240,7 +250,7 @@ export default function CheckoutModal({
                   <h3 className="text-xl font-semibold">{plan.name}</h3>
 
                   <p className="text-3xl font-bold mt-2 text-[#2E67DD]">
-                    ₹{plan.amount}
+                    {displaySymbol}{plan.amount}
                   </p>
 
                   <p className="text-sm text-gray-500 mt-1">

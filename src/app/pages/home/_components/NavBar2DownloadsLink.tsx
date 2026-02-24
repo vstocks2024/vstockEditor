@@ -12,9 +12,14 @@ const NavBar2DownloadsLink = () => {
   return (
     <li>
       {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
-        <Link href={"/pages/user/downloads"}>My Downloads</Link>
+        <Link
+          href="/pages/user/downloads"
+          className="text-white text-base font-medium hover:underline underline-offset-2 transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1"
+        >
+          My Downloads
+        </Link>
       ) : (
-        < DownloadNavBarLinkLoginAlertBtn/>
+        <DownloadNavBarLinkLoginAlertBtn />
       )}
     </li>
   );

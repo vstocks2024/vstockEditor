@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import PaymentSuccess from "../components/PaymentSuccess";
 
 /* =======================
@@ -44,7 +45,8 @@ declare global {
 ======================= */
 
 type CheckoutParams = {
-  price: number;
+  price: number;            // amount in chosen currency (e.g. dollars or rupees)
+  currency?: string;        // ISO currency code, default will be "INR"
   userId: string;
   subscriptionId: string;
   changePlan?: boolean;
@@ -83,6 +85,7 @@ export const CheckoutProvider = ({
 
   const startCheckout = async ({
     price,
+    currency = "INR",
     userId,
     subscriptionId,
     changePlan = false,
@@ -92,11 +95,26 @@ export const CheckoutProvider = ({
         return await updatePlan(userId, subscriptionId);
       }
 
+      // if the plan was defined in USD we may still want to charge INR
+      // so that UPI payments are possible. use a simple exchange rate from an
+      // env variable (default ₹83 per $1) to convert before sending to Razorpay.
+      let orderCurrency = currency;
+      let orderAmount = price;
+
+      if (currency.toUpperCase() === "USD") {
+        const rate = Number(process.env.NEXT_PUBLIC_USD_INR_RATE || "91");
+        orderAmount = price * rate;
+        orderCurrency = "INR"; // Razorpay orders must be INR for UPI
+      }
+
+      // amount must be sent in the smallest currency unit (paise for INR, cents for USD, etc.)
+      const amountInSmallest = Math.round(orderAmount * 100);
+
       // 1️⃣ Create Order
       const res = await fetch("/api/razorpay/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: price * 100, userId, subscriptionId }),
+        body: JSON.stringify({ amount: amountInSmallest, currency: orderCurrency, userId, subscriptionId }),
       });
 
       if (!res.ok) {
@@ -105,7 +123,7 @@ export const CheckoutProvider = ({
         return { success: false, message: "Failed to create order" };
       }
 
-      const order: { id: string; amount: number } = await res.json();
+      const order: { id: string; amount: number; currency?: string } = await res.json();
 
       if (!order?.id) {
         return { success: false, message: "Invalid order response" };
@@ -120,7 +138,7 @@ export const CheckoutProvider = ({
         const options: RazorpayOptions = {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY as string,
           amount: order.amount,
-          currency: "INR",
+          currency: order.currency || currency,
           name: "Your App Name",
           description: "Subscription Payment",
           order_id: order.id,
@@ -238,6 +256,16 @@ export const CheckoutProvider = ({
       return { success: false, message: "Unknown error" };
     }
   };
+
+
+  // hide any success overlay when the user navigates to a different route
+  const pathname = usePathname();
+  useEffect(() => {
+    if (showSuccess) {
+      setShowSuccess(false);
+      setSuccessMessage(undefined);
+    }
+  }, [pathname]);
 
   return (
     <CheckoutContext.Provider value={{ startCheckout, updatePlan }}>

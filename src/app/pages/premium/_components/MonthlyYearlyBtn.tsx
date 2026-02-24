@@ -101,6 +101,7 @@ const MonthlyYearlyBtn = () => {
               description: plan.description,
               discount: plan.discount,
               amount: plan.amount,
+              currency: plan.currency || "USD",
             }}
             highlight={switcher === "yearly"} // yearly shows premium badge
           />

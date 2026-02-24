@@ -1,11 +1,11 @@
 "use client";
 
-import { memo, useState } from "react";
+import { memo, useState, useEffect } from "react";
 import useLoggedInAdmin from "@/context/useLoggedInAdmin";
 import useLoggedInUser from "@/context/useLoggedInUser";
 import useUserSubscriptionDetails from "@/context/useUserSubscriptionDetails";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import PriceCardLoginAlertBtn from "./PriceCardLoginAlertBtn";
 import CheckoutModal from "./CheckoutModal";
 import ReactMarkdown from "react-markdown";
@@ -18,6 +18,7 @@ export type PriceCardType = {
   description: string;
   discount: number;
   amount: number;
+  currency?: string; // ISO code, plans may specify USD/INR (default will be USD)
 };
 
 const PriceCard = ({
@@ -33,10 +34,19 @@ const PriceCard = ({
   const { categoryName, duration: userDuration } = useUserSubscriptionDetails();
 
   const [openCheckout, setOpenCheckout] = useState(false);
+  const pathname = usePathname();
+
+  // ensure modal closes if user navigates away mid‑interaction
+  useEffect(() => {
+    if (openCheckout) setOpenCheckout(false);
+  }, [pathname]);
 
   const finalAmount = Number(
     (props.amount * (1 - props.discount / 100)).toFixed(2)
   );
+
+  // currency symbol for display (UI always shows the original currency)
+  const currencySymbol = props.currency?.toUpperCase() === "INR" ? "₹" : "$";
 
   const planName = props.name?.toLowerCase();
   const planDuration = props.duration?.toLowerCase();
@@ -150,7 +160,7 @@ const PriceCard = ({
 
             {/* PRICE */}
             <div className="flex items-end gap-2 mt-2">
-              <span className="text-2xl text-[var(--color-text-muted)]">$</span>
+<span className="text-2xl text-[var(--color-text-muted)]">{currencySymbol}</span>
 
               <span className={`
                 font-black tracking-tight
@@ -229,6 +239,7 @@ const PriceCard = ({
           name: props.name,
           duration: props.duration,
           amount: finalAmount,
+          currency: props.currency || "USD",
         }}
         auth={{
           userId: loggedInUser?.id || loggedInAdmin?.id,

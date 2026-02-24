@@ -17,7 +17,7 @@ const DownloadNavBarLinkLoginAlertBtn=()=>{
 const router=useRouter();
    return (<AlertDialog>
     <AlertDialogTrigger asChild>
-      <button className="bg-none border-none focus:outline-none cursor-pointer">
+      <button className="bg-none text-white border-none focus:outline-none cursor-pointer text-base font-medium hover:underline underline-offset-2 transition px-2 py-1">
         My Downloads
       </button>
     </AlertDialogTrigger>

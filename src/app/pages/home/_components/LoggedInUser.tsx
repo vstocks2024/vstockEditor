@@ -45,7 +45,7 @@ const LoggedInUser = ({
           <PopoverTrigger>
             <RiArrowDropDownLine className="cursor-pointer" size={30}/>
           </PopoverTrigger>
-          <PopoverContent className="bg-white font-primary border-none ">
+          <PopoverContent forceMount className="bg-white font-primary border-none ">
             <div
               
               className="flex flex-col items-start justify-start"
