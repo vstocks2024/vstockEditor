@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { memo } from "react";
 import { Crown } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface PremiumAccessDialogProps {
     open: boolean;
@@ -22,6 +23,14 @@ interface PremiumAccessDialogProps {
 
 const PremiumAccessDialog = memo(
     ({ open, onOpenChange, onUpgrade, assetType = "This asset" }: PremiumAccessDialogProps) => {
+        const router = useRouter();
+        function handleUpgrade() {
+            // call parent handler if provided
+            onUpgrade?.();
+
+            // redirect to premium page
+            router.push("/pages/premium");
+        }
         return (
             <AlertDialog open={open} onOpenChange={onOpenChange}>
                 <AlertDialogContent className="w-[90%] sm:w-full rounded-lg">
@@ -53,7 +62,7 @@ const PremiumAccessDialog = memo(
                             Cancel
                         </AlertDialogCancel>
                         <AlertDialogAction
-                            onClick={onUpgrade}
+                            onClick={handleUpgrade}
                             className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg font-semibold"
                         >
                             Upgrade Now
