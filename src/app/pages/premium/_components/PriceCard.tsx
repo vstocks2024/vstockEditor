@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import PriceCardLoginAlertBtn from "./PriceCardLoginAlertBtn";
 import CheckoutModal from "./CheckoutModal";
+import ReactMarkdown from "react-markdown";
 
 export type PriceCardType = {
   subscription_plan_id: string;
@@ -19,90 +20,207 @@ export type PriceCardType = {
   amount: number;
 };
 
-const PriceCard = ({ props }: { props: PriceCardType }) => {
+const PriceCard = ({
+  props,
+  highlight,
+}: {
+  props: PriceCardType;
+  highlight?: boolean;
+}) => {
   const router = useRouter();
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();
+  const { categoryName, duration: userDuration } = useUserSubscriptionDetails();
 
   const [openCheckout, setOpenCheckout] = useState(false);
-  const { categoryName } = useUserSubscriptionDetails();
 
-  const finalAmount = Math.ceil(
-    props.amount * (1 - props.discount / 100)
+  const finalAmount = Number(
+    (props.amount * (1 - props.discount / 100)).toFixed(2)
   );
 
-  const isActive = categoryName?.toLowerCase() === props.name.toLowerCase();
+  const planName = props.name?.toLowerCase();
+  const planDuration = props.duration?.toLowerCase();
+  const userPlan = categoryName?.toLowerCase();
+  const userDur = userDuration?.toLowerCase();
+
+  const isActive =
+    userPlan === planName &&
+    userDur &&
+    planDuration &&
+    userDur.includes(planDuration.includes("year") ? "year" : "month");
 
   function handlePriceCheckout() {
     if (!loggedInUser && !loggedInAdmin) {
       router.push("/pages/login", { scroll: true });
       return;
     }
-
-    // ✅ OPEN POPUP INSTEAD OF ROUTE CHANGE
     setOpenCheckout(true);
   }
 
+  const durationLabel =
+    props.duration?.toLowerCase().includes("year") ? "yr" : "mo";
+
   return (
     <>
-      <div className="flex flex-col items-center justify-center font-[family-name:var(--font-open-sans)]">
-        <div className="relative px-6 py-8 sm:px-8 sm:py-10 border border-[var(--color-border)] shadow-[var(--shadow-card)] rounded-2xl bg-[var(--color-bg-card)] w-[280px] sm:max-w-[320px] min-h-[480px] hover:border-[var(--color-accent)] hover:shadow-[var(--shadow-card-hover)] transition-all flex flex-col items-center justify-between gap-6">
+      <div className="flex justify-center w-full px-4">
+        <div
+          className={`
+          relative
+          w-[80%] sm:w-[75%] lg:w-[70%]
+          max-w-[900px]
+          min-h-[420px]
+          rounded-3xl
+          border
+          bg-[var(--color-bg-card)]
+          backdrop-blur-xl
+          px-7 py-7
+          flex flex-col sm:flex-row
+          gap-7
+          transition-all duration-500
+          group
 
-          {props.name === "Basic" && (
-            <div className="absolute top-0 right-0 inline-flex justify-end">
-              <span className="bg-[var(--color-primary)] text-white px-3 py-1 text-xs font-semibold rounded-bl-xl rounded-tr-2xl">
-                Recommended
-              </span>
+          ${highlight
+              ? "border-blue-500/70 shadow-[0_0_45px_rgba(59,130,246,0.35)] scale-[1.02]"
+              : "border-[var(--color-border)] hover:shadow-2xl hover:scale-[1.01]"
+            }
+          `}
+        >
+
+          {/* BEST VALUE BADGE */}
+          {highlight && (
+            <div className="absolute -top-3 left-7">
+              <div className="px-4 py-1.5 rounded-lg text-xs font-bold tracking-wide
+              bg-gradient-to-r from-amber-400 to-orange-500
+              text-white shadow-xl animate-pulse">
+                ★ BEST VALUE
+              </div>
             </div>
           )}
 
-          <div className="flex flex-col gap-4 flex-1">
-            <div className="inline-flex items-center gap-2">
+          {/* LEFT */}
+          <div className="flex flex-row sm:flex-col items-center gap-4 sm:min-w-[140px]">
+
+            <div className={`
+              p-4 rounded-2xl border
+              bg-gradient-to-br from-[var(--color-primary)]/20 to-transparent
+              ${highlight ? "shadow-lg shadow-amber-400/20" : ""}
+              group-hover:scale-110 transition-transform duration-300
+            `}>
               <Image
                 src={`${process.env.NEXT_PUBLIC_SUPABASE_IMAGE_URL}/${props.path}`}
                 alt={props.name}
-                width={56}
-                height={22}
+                width={60}
+                height={60}
+                className="object-contain"
               />
-              <h2 className="font-semibold text-xl sm:text-2xl text-[var(--color-text-heading)]">
-                {props.name}
-              </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-[var(--color-text-muted)] text-justify leading-relaxed">
-              {props.description}
-            </p>
+            <div className="flex flex-col items-start sm:items-center">
+              <h2 className="font-extrabold text-2xl text-[var(--color-text-heading)]">
+                {props.name}
+              </h2>
 
-            <div className="inline-flex items-baseline gap-0.5">
-              <sup className="text-lg font-medium text-[var(--color-text-muted)]">RS</sup>
-              <span className="text-4xl sm:text-5xl font-bold text-[var(--color-text-heading)] ml-0.5">
-                {finalAmount}
-              </span>
+              <div className="px-3 py-1 mt-1 rounded-full
+              bg-[var(--color-primary)]/10
+              text-[var(--color-primary)]
+              text-xs font-semibold tracking-wide">
+                {props.duration}
+              </div>
             </div>
           </div>
 
-          <div className="w-full flex justify-center">
-            {(loggedInUser && !loggedInAdmin) || (!loggedInUser && loggedInAdmin) ? (
-              isActive ? (
-                <button className="w-full max-w-[200px] cursor-default bg-emerald-600 text-white rounded-full px-6 py-3.5 font-semibold text-base" disabled>
-                  Current Plan
-                </button>
-              ) : (
-                <button
-                  onClick={handlePriceCheckout}
-                  className="w-full max-w-[200px] cursor-pointer bg-white border-2 border-[var(--color-border)] rounded-full px-6 py-3.5 font-semibold text-base text-[var(--color-text-primary)] hover:bg-[var(--color-primary)] hover:border-[var(--color-primary)] hover:text-white transition"
-                >
-                  {props.name}
-                </button>
-              )
-            ) : (
-              <PriceCardLoginAlertBtn title={props.name} />
+          <div className="hidden sm:block w-px self-stretch bg-gradient-to-b from-transparent via-[var(--color-border)] to-transparent"></div>
+
+          {/* RIGHT */}
+          <div className="flex-1 flex flex-col gap-4 w-full">
+
+            {/* MARKDOWN DESCRIPTION */}
+            <div className="
+              text-[var(--color-text-muted)]
+              text-sm leading-relaxed
+              prose prose-sm max-w-none
+              prose-headings:text-[var(--color-text-heading)]
+              prose-strong:text-[var(--color-text-heading)]
+              prose-p:my-1
+              prose-ul:my-2
+              dark:prose-invert
+            ">
+              <ReactMarkdown>{props.description}</ReactMarkdown>
+            </div>
+
+            {/* PRICE */}
+            <div className="flex items-end gap-2 mt-2">
+              <span className="text-2xl text-[var(--color-text-muted)]">$</span>
+
+              <span className={`
+                font-black tracking-tight
+                text-[44px] leading-none
+                ${highlight
+                  ? "text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"
+                  : "text-[var(--color-text-heading)]"
+                }
+              `}>
+                {finalAmount.toFixed(2)}
+              </span>
+
+              <span className="text-sm text-[var(--color-text-muted)] mb-1">
+                /{durationLabel}
+              </span>
+            </div>
+
+            {/* YEARLY INFO */}
+            {props.duration?.toLowerCase().includes("year") && (
+              <div className="text-xs font-semibold
+              text-green-600
+              bg-green-100 dark:bg-green-900/30
+              dark:text-green-400
+              px-3 py-1 rounded-full w-fit">
+                Save more with yearly billing
+              </div>
             )}
+
+            {/* BUTTON */}
+            <div className="mt-3">
+              {(loggedInUser && !loggedInAdmin) ||
+                (!loggedInUser && loggedInAdmin) ? (
+                isActive ? (
+                  <button
+                    disabled
+                    className="w-full cursor-default bg-emerald-600 text-white rounded-xl py-3.5 font-semibold shadow-md"
+                  >
+                    ✓ Current Plan
+                  </button>
+                ) : (
+                  <button
+                    onClick={handlePriceCheckout}
+                    className={`
+                      w-full rounded-xl py-3.5 font-bold tracking-wide
+                      text-white relative overflow-hidden
+                      transition-all duration-300
+
+                      ${highlight
+                        ? "bg-gradient-to-r from-amber-400 to-orange-500 shadow-lg hover:shadow-amber-400/40"
+                        : "bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] hover:shadow-xl"
+                      }
+                    `}
+                  >
+                    <span className="relative z-10">Choose Plan</span>
+
+                    {/* shine effect */}
+                    <span className="absolute inset-0 opacity-0 group-hover:opacity-20
+                    bg-gradient-to-r from-transparent via-white to-transparent
+                    translate-x-[-100%] group-hover:translate-x-[100%]
+                    transition-all duration-1000"></span>
+                  </button>
+                )
+              ) : (
+                <PriceCardLoginAlertBtn title={props.name} />
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ✅ CHECKOUT POPUP */}
       <CheckoutModal
         open={openCheckout}
         onClose={() => setOpenCheckout(false)}
@@ -118,7 +236,6 @@ const PriceCard = ({ props }: { props: PriceCardType }) => {
           role: loggedInUser ? "user" : "admin",
         }}
       />
-
     </>
   );
 };

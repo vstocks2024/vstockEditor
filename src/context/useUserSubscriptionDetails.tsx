@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import useLoggedInUser from "./useLoggedInUser";
@@ -6,6 +7,7 @@ import useLoggedInUser from "./useLoggedInUser";
 type Result = {
   categoryName: string | null;
   expiryDate: string | null;
+  duration: string | null;   // ✅ NEW
   loading: boolean;
   refresh: () => Promise<void>;
   canDownload: (assetLicense?: string | null) => boolean;
@@ -13,8 +15,10 @@ type Result = {
 
 export default function useUserSubscriptionDetails(): Result {
   const { loggedInUser } = useLoggedInUser();
+
   const [categoryName, setCategoryName] = useState<string | null>(null);
   const [expiryDate, setExpiryDate] = useState<string | null>(null);
+  const [duration, setDuration] = useState<string | null>(null); // ✅ NEW
   const [loading, setLoading] = useState<boolean>(false);
 
   const supabase = createClient();
@@ -26,6 +30,7 @@ export default function useUserSubscriptionDetails(): Result {
       if (!loggedInUser) {
         setCategoryName("free");
         setExpiryDate(null);
+        setDuration(null);
         return;
       }
 
@@ -43,6 +48,7 @@ export default function useUserSubscriptionDetails(): Result {
       if (!subscriberId) {
         setCategoryName("free");
         setExpiryDate(null);
+        setDuration(null);
         return;
       }
 
@@ -61,12 +67,11 @@ export default function useUserSubscriptionDetails(): Result {
       if (!subscriptionPlanId) {
         setCategoryName("free");
         setExpiryDate(null);
+        setDuration(null);
         return;
       }
 
       // 3️⃣ get plan info (category + duration)
-      // ⚠️ ASSUMPTION: your subscription_plan table has
-      // duration = 'monthly' | 'yearly'
       const { data: planRow, error: planError } = await supabase
         .from("subscription_plan")
         .select("subscription_category_id, duration")
@@ -76,7 +81,9 @@ export default function useUserSubscriptionDetails(): Result {
       if (planError) throw planError;
 
       const subscriptionCategoryId = planRow?.subscription_category_id;
-      const duration = (planRow?.duration ?? "monthly").toLowerCase();
+      const planDuration = (planRow?.duration ?? "monthly").toLowerCase();
+
+      setDuration(planDuration); // ✅ STORE DURATION
 
       // 4️⃣ category name
       const { data: catRow, error: catError } = await supabase
@@ -95,7 +102,7 @@ export default function useUserSubscriptionDetails(): Result {
         const start = new Date(createdAt);
         const expiry = new Date(start);
 
-        if (duration === "yearly") {
+        if (planDuration === "yearly") {
           expiry.setDate(expiry.getDate() + 365);
         } else {
           expiry.setDate(expiry.getDate() + 30);
@@ -111,10 +118,12 @@ export default function useUserSubscriptionDetails(): Result {
       } else {
         setExpiryDate(null);
       }
+
     } catch (err) {
       console.error("Error fetching subscription:", err);
       setCategoryName("free");
       setExpiryDate(null);
+      setDuration(null);
     } finally {
       setLoading(false);
     }
@@ -138,6 +147,7 @@ export default function useUserSubscriptionDetails(): Result {
   return {
     categoryName,
     expiryDate,
+    duration,   // ✅ RETURNED
     loading,
     refresh: fetchDetails,
     canDownload,
