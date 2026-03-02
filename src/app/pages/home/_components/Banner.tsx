@@ -11,7 +11,7 @@ const Banner = () => {
         playsInline
         aria-label="Hero banner"
       >
-        <source src="/banners/1.mp4" type="video/mp4" />
+        <source src="https://uqmdwdzmfmvegzpietkc.supabase.co/storage/v1/object/public/vstock.bucket.1/home_banner/Banner-1.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-black/20 pointer-events-none" aria-hidden />
     </div>
