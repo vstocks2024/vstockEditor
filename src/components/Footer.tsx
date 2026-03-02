@@ -21,7 +21,7 @@ const Footer = () => {
             />
           </Link>
           <p className="text-[var(--color-text-on-primary)] text-sm sm:text-base md:text-lg lg:text-xl text-center py-6 md:py-8 max-w-md leading-relaxed">
-            There are three responses to a piece of design — yes, no, and WOW!
+            There are three responses to a piece of design — a yes, a no, and a WOW!
           </p>
           <FooterBtnLinkWrapper />
           <div className="flex flex-row justify-center items-center gap-2 pt-4 md:pt-6">

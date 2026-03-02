@@ -18,36 +18,38 @@ export type PriceCardType = {
   description: string;
   discount: number;
   amount: number;
-  currency?: string; // ISO code, plans may specify INR (default will be INR)
+  currency?: string;
 };
 
-const PriceCard = ({
-  props,
-  highlight,
-}: {
+type PriceCardProps = {
   props: PriceCardType;
-  highlight?: boolean;
-}) => {
-  const router = useRouter();
-  const { loggedInUser } = useLoggedInUser();
-  const { loggedInAdmin } = useLoggedInAdmin();
-  const { categoryName, duration: userDuration } = useUserSubscriptionDetails();
+};
 
-  const [openCheckout, setOpenCheckout] = useState(false);
+const PriceCard = ({ props }: PriceCardProps) => {
+  const router = useRouter();
   const pathname = usePathname();
 
-  // ensure modal closes if user navigates away mid‑interaction
+  const { loggedInUser } = useLoggedInUser();
+  const { loggedInAdmin } = useLoggedInAdmin();
+  const { categoryName, duration: userDuration } =
+    useUserSubscriptionDetails();
+
+  const [openCheckout, setOpenCheckout] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
   useEffect(() => {
     if (openCheckout) setOpenCheckout(false);
   }, [pathname]);
+
+  const isYearly = props.duration?.toLowerCase().includes("year");
 
   const finalAmount = Number(
     (props.amount * (1 - props.discount / 100)).toFixed(2)
   );
 
-  // currency symbol for display (UI always shows the original currency)
-  // currency symbol for display (UI always shows original currency)
-  const currencySymbol = props.currency?.toUpperCase() === "INR" ? "₹" : "₹"; // everything now shows rupees
+  const originalAmount = props.discount > 0 ? props.amount : null;
+
+  const durationLabel = isYearly ? "year" : "month";
 
   const planName = props.name?.toLowerCase();
   const planDuration = props.duration?.toLowerCase();
@@ -58,175 +60,207 @@ const PriceCard = ({
     userPlan === planName &&
     userDur &&
     planDuration &&
-    userDur.includes(planDuration.includes("year") ? "year" : "month");
+    userDur.includes(isYearly ? "year" : "month");
 
   function handlePriceCheckout() {
     if (!loggedInUser && !loggedInAdmin) {
-      router.push("/pages/login", { scroll: true });
+      router.push("/pages/login");
       return;
     }
     setOpenCheckout(true);
   }
 
-  const durationLabel =
-    props.duration?.toLowerCase().includes("year") ? "yr" : "mo";
-
   return (
     <>
-      <div className="flex justify-center w-full px-4">
+      <div className="flex justify-center w-full">
         <div
-          className={`
-          relative
-          w-[80%] sm:w-[75%] lg:w-[70%]
-          max-w-[900px]
-          min-h-[420px]
-          rounded-3xl
-          border
-          bg-[var(--color-bg-card)]
-          backdrop-blur-xl
-          px-7 py-7
-          flex flex-col sm:flex-row
-          gap-7
-          transition-all duration-500
-          group
-
-          ${highlight
-              ? "border-blue-500/70 shadow-[0_0_45px_rgba(59,130,246,0.35)] scale-[1.02]"
-              : "border-[var(--color-border)] hover:shadow-2xl hover:scale-[1.01]"
-            }
-          `}
+          className={`relative w-full max-w-sm sm:max-w-md lg:max-w-[420px] transition-all duration-300 ${
+            isHovered ? "-translate-y-1" : ""
+          }`}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
         >
-
-          {/* BEST VALUE BADGE */}
-          {highlight && (
-            <div className="absolute -top-3 left-7">
-              <div className="px-4 py-1.5 rounded-lg text-xs font-bold tracking-wide
-              bg-gradient-to-r from-amber-400 to-orange-500
-              text-white shadow-xl animate-pulse">
-                ★ BEST VALUE
-              </div>
-            </div>
-          )}
-
-          {/* LEFT */}
-          <div className="flex flex-row sm:flex-col items-center gap-4 sm:min-w-[140px]">
-
-            <div className={`
-              p-4 rounded-2xl border
-              bg-gradient-to-br from-[var(--color-primary)]/20 to-transparent
-              ${highlight ? "shadow-lg shadow-amber-400/20" : ""}
-              group-hover:scale-110 transition-transform duration-300
-            `}>
-              <Image
-                src={`${process.env.NEXT_PUBLIC_SUPABASE_IMAGE_URL}/${props.path}`}
-                alt={props.name}
-                width={60}
-                height={60}
-                className="object-contain"
-              />
-            </div>
-
-            <div className="flex flex-col items-start sm:items-center">
-              <h2 className="font-extrabold text-2xl text-[var(--color-text-heading)]">
-                {props.name}
-              </h2>
-
-              <div className="px-3 py-1 mt-1 rounded-full
-              bg-[var(--color-primary)]/10
-              text-[var(--color-primary)]
-              text-xs font-semibold tracking-wide">
-                {props.duration}
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden sm:block w-px self-stretch bg-gradient-to-b from-transparent via-[var(--color-border)] to-transparent"></div>
-
-          {/* RIGHT */}
-          <div className="flex-1 flex flex-col gap-4 w-full">
-
-            {/* MARKDOWN DESCRIPTION */}
-            <div className="
-              text-[var(--color-text-muted)]
-              text-sm leading-relaxed
-              prose prose-sm max-w-none
-              prose-headings:text-[var(--color-text-heading)]
-              prose-strong:text-[var(--color-text-heading)]
-              prose-p:my-1
-              prose-ul:my-2
-              dark:prose-invert
-            ">
-              <ReactMarkdown>{props.description}</ReactMarkdown>
-            </div>
-
-            {/* PRICE */}
-            <div className="flex items-end gap-2 mt-2">
-<span className="text-2xl text-[var(--color-text-muted)]">{currencySymbol}</span>
-
-              <span className={`
-                font-black tracking-tight
-                text-[44px] leading-none
-                ${highlight
-                  ? "text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"
-                  : "text-[var(--color-text-heading)]"
-                }
-              `}>
-                {finalAmount.toFixed(2)}
-              </span>
-
-              <span className="text-sm text-[var(--color-text-muted)] mb-1">
-                /{durationLabel}
-              </span>
-            </div>
-
-            {/* YEARLY INFO */}
-            {props.duration?.toLowerCase().includes("year") && (
-              <div className="text-xs font-semibold
-              text-green-600
-              bg-green-100 dark:bg-green-900/30
-              dark:text-green-400
-              px-3 py-1 rounded-full w-fit">
-                Save more with yearly billing
+          {/* CARD */}
+          <div
+            className={`relative rounded-2xl overflow-hidden border transition-all duration-300 ${
+              isYearly
+                ? "bg-[#0f0f0f] border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
+                : "bg-white border-gray-200 shadow-sm"
+            }`}
+          >
+            {/* YEARLY BADGE */}
+            {isYearly && (
+              <div className="absolute top-4 right-4">
+                <div className="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-semibold tracking-wide">
+                  MOST VALUE
+                </div>
               </div>
             )}
 
-            {/* BUTTON */}
-            <div className="mt-3">
-              {(loggedInUser && !loggedInAdmin) ||
+            <div className="p-6 sm:p-8">
+              {/* ICON */}
+              <div className="mb-6 flex justify-start">
+                <div
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl p-4 flex items-center justify-center border ${
+                    isYearly
+                      ? "bg-white/5 border-white/10"
+                      : "bg-gray-100 border-gray-200"
+                  }`}
+                >
+                  <Image
+                    src={`${process.env.NEXT_PUBLIC_SUPABASE_IMAGE_URL}/${props.path}`}
+                    alt={props.name}
+                    width={40}
+                    height={40}
+                    className={`object-contain ${
+                      isYearly ? "opacity-90 invert" : ""
+                    }`}
+                    priority
+                  />
+                </div>
+              </div>
+
+              {/* TITLE */}
+              <div className="mb-6">
+                <h3
+                  className={`text-xl sm:text-2xl font-semibold tracking-tight mb-3 ${
+                    isYearly ? "text-white" : "text-gray-900"
+                  }`}
+                >
+                  {props.name}
+                </h3>
+
+                <div className="flex items-center flex-wrap gap-2">
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs border ${
+                      isYearly
+                        ? "bg-white/5 text-white/70 border-white/10"
+                        : "bg-gray-100 text-gray-600 border-gray-200"
+                    }`}
+                  >
+                    {props.duration}
+                  </span>
+
+                  {props.discount > 0 && (
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs border ${
+                        isYearly
+                          ? "bg-white/5 text-white/70 border-white/10"
+                          : "bg-gray-100 text-gray-600 border-gray-200"
+                      }`}
+                    >
+                      Save {props.discount}%
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* PRICE */}
+              <div className="mb-8">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span
+                    className={`text-4xl sm:text-5xl font-semibold tracking-tight ${
+                      isYearly ? "text-white" : "text-gray-900"
+                    }`}
+                  >
+                    ₹{finalAmount.toFixed(0)}
+                  </span>
+                  <span
+                    className={`text-base sm:text-lg ${
+                      isYearly ? "text-white/50" : "text-gray-500"
+                    }`}
+                  >
+                    /{durationLabel}
+                  </span>
+                </div>
+
+                {originalAmount && (
+                  <div
+                    className={`mt-3 line-through text-sm ${
+                      isYearly ? "text-white/40" : "text-gray-400"
+                    }`}
+                  >
+                    ₹{originalAmount}
+                  </div>
+                )}
+              </div>
+
+              {/* DESCRIPTION */}
+              <div className="mb-8">
+                <div
+                  className={`text-sm leading-relaxed max-h-56 overflow-y-auto pr-1 ${
+                    isYearly ? "text-white/70" : "text-gray-600"
+                  }`}
+                >
+                  <ReactMarkdown
+                    components={{
+                      ul: ({ node, ...props }) => (
+                        <ul className="space-y-2.5" {...props} />
+                      ),
+                      li: ({ node, ...props }) => (
+                        <li
+                          className={`flex items-start gap-2 text-sm ${
+                            isYearly ? "text-white/70" : "text-gray-600"
+                          }`}
+                          {...props}
+                        >
+                          <span
+                            className={
+                              isYearly ? "text-white/40" : "text-gray-400"
+                            }
+                          >
+                            •
+                          </span>
+                          <span>{props.children}</span>
+                        </li>
+                      ),
+                    }}
+                  >
+                    {props.description}
+                  </ReactMarkdown>
+                </div>
+              </div>
+
+              {/* BUTTON */}
+              <div>
+                {(loggedInUser && !loggedInAdmin) ||
                 (!loggedInUser && loggedInAdmin) ? (
-                isActive ? (
-                  <button
-                    disabled
-                    className="w-full cursor-default bg-emerald-600 text-white rounded-xl py-3.5 font-semibold shadow-md"
-                  >
-                    ✓ Current Plan
-                  </button>
+                  isActive ? (
+                    <button
+                      disabled
+                      className={`w-full rounded-xl py-3 sm:py-4 px-6 font-semibold text-base sm:text-lg cursor-not-allowed ${
+                        isYearly
+                          ? "bg-white/10 text-white border border-white/10"
+                          : "bg-gray-100 text-gray-400"
+                      }`}
+                    >
+                      Current Plan
+                    </button>
+                  ) : (
+                    <button
+                      onClick={handlePriceCheckout}
+                      className={`w-full rounded-xl py-3 sm:py-4 px-6 font-semibold text-base sm:text-lg transition-all duration-200 active:scale-95 ${
+                        isYearly
+                          ? "bg-blue-600 text-white hover:bg-blue-500"
+                          : "bg-gray-900 text-white hover:bg-gray-800"
+                      }`}
+                    >
+                      Get Started
+                    </button>
+                  )
                 ) : (
-                  <button
-                    onClick={handlePriceCheckout}
-                    className={`
-                      w-full rounded-xl py-3.5 font-bold tracking-wide
-                      text-white relative overflow-hidden
-                      transition-all duration-300
+                  <PriceCardLoginAlertBtn title={props.name} />
+                )}
+              </div>
 
-                      ${highlight
-                        ? "bg-gradient-to-r from-amber-400 to-orange-500 shadow-lg hover:shadow-amber-400/40"
-                        : "bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] hover:shadow-xl"
-                      }
-                    `}
-                  >
-                    <span className="relative z-10">Choose Plan</span>
-
-                    {/* shine effect */}
-                    <span className="absolute inset-0 opacity-0 group-hover:opacity-20
-                    bg-gradient-to-r from-transparent via-white to-transparent
-                    translate-x-[-100%] group-hover:translate-x-[100%]
-                    transition-all duration-1000"></span>
-                  </button>
-                )
-              ) : (
-                <PriceCardLoginAlertBtn title={props.name} />
-              )}
+              {/* FOOTER */}
+              <div
+                className={`mt-6 text-center text-xs ${
+                  isYearly ? "text-white/40" : "text-gray-400"
+                }`}
+              >
+                Secure payment • Cancel anytime
+              </div>
             </div>
           </div>
         </div>

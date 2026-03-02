@@ -24,7 +24,7 @@ const Footer = () => {
           </div>
           <p className=" text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] xl:text-[22px] 2xl:[text-24px] hover:brightness-200 text-nowrap font-poppins font-normal  text-white text-center py-8">
             There are three responses to a piece <br />
-            of design - yes, no, and WOW!
+            of design - a yes, a no, and a WOW!
           </p>
         <FooterBtnLinkWrapper/>
           <div className="flex flex-row justify-center items-center py-2 sm:py-4">
