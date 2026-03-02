@@ -18,7 +18,7 @@ export type PriceCardType = {
   description: string;
   discount: number;
   amount: number;
-  currency?: string; // ISO code, plans may specify USD/INR (default will be USD)
+  currency?: string; // ISO code, plans may specify INR (default will be INR)
 };
 
 const PriceCard = ({
@@ -46,7 +46,8 @@ const PriceCard = ({
   );
 
   // currency symbol for display (UI always shows the original currency)
-  const currencySymbol = props.currency?.toUpperCase() === "INR" ? "₹" : "$";
+  // currency symbol for display (UI always shows original currency)
+  const currencySymbol = props.currency?.toUpperCase() === "INR" ? "₹" : "₹"; // everything now shows rupees
 
   const planName = props.name?.toLowerCase();
   const planDuration = props.duration?.toLowerCase();
@@ -239,7 +240,7 @@ const PriceCard = ({
           name: props.name,
           duration: props.duration,
           amount: finalAmount,
-          currency: props.currency || "USD",
+          currency: props.currency || "INR",
         }}
         auth={{
           userId: loggedInUser?.id || loggedInAdmin?.id,

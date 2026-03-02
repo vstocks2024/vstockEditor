@@ -45,7 +45,7 @@ declare global {
 ======================= */
 
 type CheckoutParams = {
-  price: number;            // amount in chosen currency (e.g. dollars or rupees)
+  price: number;            // amount in chosen currency (e.g. rupees)
   currency?: string;        // ISO currency code, default will be "INR"
   userId: string;
   subscriptionId: string;
@@ -95,9 +95,10 @@ export const CheckoutProvider = ({
         return await updatePlan(userId, subscriptionId);
       }
 
-      // if the plan was defined in USD we may still want to charge INR
-      // so that UPI payments are possible. use a simple exchange rate from an
-      // env variable (default ₹83 per $1) to convert before sending to Razorpay.
+      // all subscription amounts are expected to be in INR. if for
+      // some reason a plan still uses USD (legacy data) we convert using an
+      // exchange rate stored in an env variable (default ₹91 per $1). in
+      // practice this block will rarely execute now that prices are rupees.
       let orderCurrency = currency;
       let orderAmount = price;
 

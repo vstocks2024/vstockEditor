@@ -33,7 +33,7 @@ const CategoryIllustrationsLink = async () => {
           </div>
         </div>
         <h3 className="text-center font-medium text-[var(--color-text-primary)] text-base sm:text-lg group-hover:font-semibold transition-colors">
-          Templates
+          Generate an AI Image
         </h3>
       </div>
     </Link>
