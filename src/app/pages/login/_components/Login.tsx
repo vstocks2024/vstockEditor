@@ -31,13 +31,13 @@ const Login = () => {
             >
               <FaGoogle size={28} />
             </button>
-            <button
+            {/* <button
               type="button"
               className="rounded-full border-2 border-[var(--color-text-muted)] p-3 text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
               aria-label="Sign in with Facebook"
             >
               <FaFacebookF size={28} />
-            </button>
+            </button> */}
           </div>
           <p className="text-base text-center text-[var(--color-text-muted)]">
             or continue with OTP

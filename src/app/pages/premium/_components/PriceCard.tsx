@@ -23,9 +23,10 @@ export type PriceCardType = {
 
 type PriceCardProps = {
   props: PriceCardType;
+  highlight?: boolean;
 };
 
-const PriceCard = ({ props }: PriceCardProps) => {
+const PriceCard = ({ props, highlight }: PriceCardProps) => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -41,7 +42,8 @@ const PriceCard = ({ props }: PriceCardProps) => {
     if (openCheckout) setOpenCheckout(false);
   }, [pathname]);
 
-  const isYearly = props.duration?.toLowerCase().includes("year");
+  const isYearly =
+    highlight || props.duration?.toLowerCase().includes("year");
 
   const finalAmount = Number(
     (props.amount * (1 - props.discount / 100)).toFixed(2)
@@ -62,6 +64,15 @@ const PriceCard = ({ props }: PriceCardProps) => {
     planDuration &&
     userDur.includes(isYearly ? "year" : "month");
 
+  const userHasSubscription = userPlan && userPlan !== "free";
+  const userIsYearly = userDur && userDur.includes("year");
+
+  const isDowngrade =
+    userHasSubscription &&
+    userIsYearly &&
+    !isYearly &&
+    userPlan === planName;
+
   function handlePriceCheckout() {
     if (!loggedInUser && !loggedInAdmin) {
       router.push("/pages/login");
@@ -80,19 +91,29 @@ const PriceCard = ({ props }: PriceCardProps) => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* CARD */}
           <div
             className={`relative rounded-2xl overflow-hidden border transition-all duration-300 ${
               isYearly
-                ? "bg-[#0f0f0f] border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
+                ? isActive
+                  ? "bg-[#0f0f0f] border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.5)]"
+                  : "bg-[#0f0f0f] border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
+                : isActive
+                ? "bg-green-50 border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.5)]"
                 : "bg-white border-gray-200 shadow-sm"
             }`}
           >
-            {/* YEARLY BADGE */}
             {isYearly && (
               <div className="absolute top-4 right-4">
                 <div className="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-semibold tracking-wide">
                   MOST VALUE
+                </div>
+              </div>
+            )}
+
+            {isActive && (
+              <div className="absolute top-4 left-4">
+                <div className="px-3 py-1 rounded-full bg-green-500 text-white text-xs font-semibold tracking-wide">
+                  ✓ ACTIVE
                 </div>
               </div>
             )}
@@ -165,6 +186,7 @@ const PriceCard = ({ props }: PriceCardProps) => {
                   >
                     ₹{finalAmount.toFixed(0)}
                   </span>
+
                   <span
                     className={`text-base sm:text-lg ${
                       isYearly ? "text-white/50" : "text-gray-500"
@@ -194,10 +216,10 @@ const PriceCard = ({ props }: PriceCardProps) => {
                 >
                   <ReactMarkdown
                     components={{
-                      ul: ({ node, ...props }) => (
+                      ul: ({ ...props }) => (
                         <ul className="space-y-2.5" {...props} />
                       ),
-                      li: ({ node, ...props }) => (
+                      li: ({ ...props }) => (
                         <li
                           className={`flex items-start gap-2 text-sm ${
                             isYearly ? "text-white/70" : "text-gray-600"
@@ -228,13 +250,20 @@ const PriceCard = ({ props }: PriceCardProps) => {
                   isActive ? (
                     <button
                       disabled
-                      className={`w-full rounded-xl py-3 sm:py-4 px-6 font-semibold text-base sm:text-lg cursor-not-allowed ${
+                      className={`w-full rounded-xl py-3 sm:py-4 px-6 font-semibold text-base sm:text-lg cursor-not-allowed border-2 ${
                         isYearly
-                          ? "bg-white/10 text-white border border-white/10"
-                          : "bg-gray-100 text-gray-400"
+                          ? "bg-green-500/20 text-green-600 border-green-500"
+                          : "bg-green-50 text-green-700 border-green-500"
                       }`}
                     >
-                      Current Plan
+                      ✓ Current Plan
+                    </button>
+                  ) : isDowngrade ? (
+                    <button
+                      disabled
+                      className="w-full rounded-xl py-3 sm:py-4 px-6 font-semibold text-base sm:text-lg cursor-not-allowed bg-gray-200 text-gray-500 border border-gray-300"
+                    >
+                      Cannot Downgrade
                     </button>
                   ) : (
                     <button
@@ -245,7 +274,7 @@ const PriceCard = ({ props }: PriceCardProps) => {
                           : "bg-gray-900 text-white hover:bg-gray-800"
                       }`}
                     >
-                      Get Started
+                      {userHasSubscription ? "Switch Plan" : "Get Started"}
                     </button>
                   )
                 ) : (
@@ -253,7 +282,6 @@ const PriceCard = ({ props }: PriceCardProps) => {
                 )}
               </div>
 
-              {/* FOOTER */}
               <div
                 className={`mt-6 text-center text-xs ${
                   isYearly ? "text-white/40" : "text-gray-400"

@@ -8,15 +8,21 @@ const NewlyAdded = () => {
         <h2 className="font-[family-name:var(--font-open-sans)] text-xl sm:text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)]">
           Newly Added
         </h2>
-        <Link className="text-sm md:text-base font-medium text-[var(--color-primary)] hover:underline underline-offset-2 transition" href={"/"}>
+        <Link
+          className="text-sm md:text-base font-medium text-[var(--color-primary)] hover:underline underline-offset-2 transition"
+          href="/pages/home/vectors?page=1"
+        >
           View All
         </Link>
       </div>
       <NewlyAddedGroup />
       <div className="flex justify-center py-2 items-center lg:hidden">
-        <Link href={"/"} className="text-sm font-medium text-[var(--color-primary)] hover:underline underline-offset-2 transition">
-          View All
-        </Link>
+      <Link
+        href="/pages/home/vectors?page=1"
+        className="text-sm font-medium text-[var(--color-primary)] hover:underline underline-offset-2 transition"
+      >
+        View All
+      </Link>
       </div>
     </div>
   );

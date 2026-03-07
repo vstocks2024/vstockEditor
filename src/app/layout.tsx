@@ -36,9 +36,9 @@ export default function RootLayout({
           <RouteProgressBar />
 
           {/* Maintenance banner - visible across the app */}
-          <div style={{ background: '#fffbeb', color: '#92400e', padding: '10px 12px', textAlign: 'center', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+          {/* <div style={{ background: '#fffbeb', color: '#92400e', padding: '10px 12px', textAlign: 'center', fontWeight: 600, borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
             Maintenance mode ON — kindly do not make any payments right now
-          </div>
+          </div> */}
 
           {/* ✅ Razorpay Script */}
           <Script

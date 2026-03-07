@@ -41,6 +41,32 @@ declare global {
 }
 
 /* =======================
+   Helper Functions
+======================= */
+
+const getUserCurrency = async (): Promise<string> => {
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    return data.currency || 'INR';
+  } catch (error) {
+    console.error('Failed to fetch user currency:', error);
+    return 'INR'; // fallback
+  }
+};
+
+const getExchangeRate = async (from: string, to: string): Promise<number> => {
+  try {
+    const res = await fetch(`https://api.exchangerate-api.com/v4/latest/${from}`);
+    const data = await res.json();
+    return data.rates[to] || 1;
+  } catch (error) {
+    console.error('Failed to fetch exchange rate:', error);
+    return 1;
+  }
+};
+
+/* =======================
    Context Types
 ======================= */
 
@@ -95,17 +121,16 @@ export const CheckoutProvider = ({
         return await updatePlan(userId, subscriptionId);
       }
 
-      // all subscription amounts are expected to be in INR. if for
-      // some reason a plan still uses USD (legacy data) we convert using an
-      // exchange rate stored in an env variable (default ₹91 per $1). in
-      // practice this block will rarely execute now that prices are rupees.
-      let orderCurrency = currency;
+      // Detect user's currency based on location
+      const userCurrency = await getUserCurrency();
+
+      // Convert price from INR to user's currency if different
+      let orderCurrency = userCurrency;
       let orderAmount = price;
 
-      if (currency.toUpperCase() === "USD") {
-        const rate = Number(process.env.NEXT_PUBLIC_USD_INR_RATE || "91");
+      if (userCurrency !== 'INR') {
+        const rate = await getExchangeRate('INR', userCurrency);
         orderAmount = price * rate;
-        orderCurrency = "INR"; // Razorpay orders must be INR for UPI
       }
 
       // amount must be sent in the smallest currency unit (paise for INR, cents for USD, etc.)
@@ -139,9 +164,9 @@ export const CheckoutProvider = ({
         const options: RazorpayOptions = {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY as string,
           amount: order.amount,
-          currency: order.currency || currency,
-          name: "Your App Name",
-          description: "Subscription Payment",
+          currency: orderCurrency,
+          name: "Vstock",
+          description: `Payment for ${orderAmount.toFixed(2)} ${orderCurrency}`,
           order_id: order.id,
           handler: async (response: RazorpayResponse) => {
             try {
