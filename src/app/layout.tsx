@@ -5,6 +5,7 @@ import { ThemeConfig, ThemeModeScript } from "flowbite-react";
 import RouteProgressBar from "@/components/RouteProgressBar";
 import AuthStoreInitializer from "@/components/AuthStoreInitializer";
 import Script from "next/script";
+import { CheckoutProvider } from "@/context/checkoutContext"; // ✅ ADD THIS
 
 const open_sans = Open_Sans({
   variable: "--font-open-sans",
@@ -20,25 +21,31 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeModeScript />
       </head>
+
       <body
         className={`${open_sans.variable} font-[family-name:var(--font-open-sans)] antialiased min-h-screen`}
       >
         <AuthStoreInitializer />
         <ThemeConfig dark={false} />
         <RouteProgressBar />
+
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="afterInteractive"
         />
-        {children}
+
+        {/* ✅ WRAP APP WITH PROVIDER */}
+        <CheckoutProvider>
+          {children}
+        </CheckoutProvider>
       </body>
     </html>
   );
