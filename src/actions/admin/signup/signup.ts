@@ -28,7 +28,6 @@ export async function handleAdminSignupFormSubmit(
     const { error } = await supabase.auth.signUp(data);
     if (error) throw new Error(error.message);
   } catch (error) {
-    console.log(error);
     throw error;
   }
   revalidatePath("/", "layout");

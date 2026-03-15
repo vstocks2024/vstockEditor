@@ -20,7 +20,6 @@ import CategoryImageURL from "./CategoryImageURL";
 const SubscriptionCategoryTable = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { subscriptionCategory } = useSubscriptionCategoryContext();
-  console.log("subscriptionCategory", subscriptionCategory);
   return (
     <div className="overflow-x-overflow">
       <div className="flex flex-row items-center  justify-end mb-2">

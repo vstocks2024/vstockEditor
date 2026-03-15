@@ -65,7 +65,6 @@ const videotags = (formData.getAll("videotags") as string[]) || undefined;
         );
         if (videoDataError) throw new Error(videoDataError.message);
         else {
-          console.log("Video data inserted successfully:", videoData);
         }
       }
     }
@@ -116,7 +115,6 @@ export async function handleVideoDetailsSubmit(
 export async function handleVideoDelete(videoId: string, formData: FormData) {
   try {
     const supabase = await createClient();
-    console.log("videoId", videoId);
     const { data:videoData,error:videoDataError } = await supabase
   .from('video_details')
   .delete()
@@ -127,7 +125,6 @@ export async function handleVideoDelete(videoId: string, formData: FormData) {
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
       .remove([videoData[0].path]);
       if(error) throw new Error(error.message);
-      console.log("Video deleted successfully:", data);
        revalidateTag(videoId);
        permanentRedirect("/admin/dashboard/uploads/videos"); 
   } catch (error) {

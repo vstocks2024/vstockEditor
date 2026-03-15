@@ -14,7 +14,6 @@ const VectorSVGFileField=()=>{
     
       function handleFileInput(e:React.ChangeEvent<HTMLInputElement>){
        const file=e.target.files?.[0];
-       console.log(file?.name);
        if(file?.type==="image/svg+xml" && file?.name.endsWith(".svg")){
        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
        if(file?.size ===undefined)  {

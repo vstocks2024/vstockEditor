@@ -15,7 +15,6 @@ export default function AuthPage() {
       },
     });
     if (error) throw new Error("Error occured while signin", error);
-    console.log("Google sign in data", data);
   };
   return (
     <>

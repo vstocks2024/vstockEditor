@@ -6,6 +6,7 @@ import VectorModalRightBodyOneLikesSharesDownloads from './VectorModalRightBodyO
 const VectorModalRightBodyOne=()=>{
 
     const {selectedVector} = useVectorModal();
+    if (!selectedVector) return null;
    
   return (  <div className="flex xl:hidden flex-col items-start justify-between ">
              <VectorModalRightBodyOneLikesSharesDownloads/>

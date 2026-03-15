@@ -38,7 +38,6 @@ export async function handleCategoryFormSubmit(
  message:error.message
   };
   }
-  console.log(data);
   return {
           status:"OK",
       statusCode:200,
@@ -46,7 +45,6 @@ export async function handleCategoryFormSubmit(
   };
 }
 catch(error){
-  console.log(error);
   return {
           status:"Error",
       statusCode:400,

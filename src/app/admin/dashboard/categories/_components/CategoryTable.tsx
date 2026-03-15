@@ -31,7 +31,6 @@ const CategoryTable = () => {
       .eq("id", `${id}`);
     if (error) throw new Error(error.message);
     router.refresh();
-    console.log("Category Delete Successfully");
   }
 
   return (

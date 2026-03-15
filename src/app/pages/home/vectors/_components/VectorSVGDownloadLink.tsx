@@ -14,7 +14,6 @@ import PremiumAccessDialog from '@/components/PremiumAccessDialog';
 const VectorSVGDownloadLink = () => {
   const router = useRouter();
   const { selectedVector } = useVectorModal();
-  console.log("selectedVector", selectedVector);
   const [loading, setLoading] = useState<boolean>(false);
   const { loggedInUser } = useLoggedInUser();
   const { loggedInAdmin } = useLoggedInAdmin();

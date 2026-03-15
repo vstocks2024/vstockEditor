@@ -26,7 +26,6 @@ export async function handleTagsFormSubmit(
     .insert([{ name: `${tagname}`, description: `${tagdescription}` }])
     .select();
   if (error) {
-    console.log(error);
     return {
          tagname,
   tagdescription,
@@ -39,7 +38,6 @@ revalidatePath("/dashboard/tags/new");
 return null;
 }
 catch(error){
-  console.log(error);
 return {
     tagname,
     tagdescription,

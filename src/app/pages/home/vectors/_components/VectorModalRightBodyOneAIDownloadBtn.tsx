@@ -39,11 +39,11 @@ const VectorModalRightBodyOneAIDownloadBtn = () => {
         const supabase = createClient();
         const { data, error } = await supabase.storage
           .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-          .download(selectedVector?.ai_path);
+          .download(selectedVector?.ai_path ?? "");
         if (error) throw new Error(error.message);
         const link = document.createElement("a");
         link.href = URL.createObjectURL(data);
-        link.download = `${selectedVector?.ai_path.split("/")[2]}`;
+        link.download = `${selectedVector?.ai_path?.split("/")[2]}`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);

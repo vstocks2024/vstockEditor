@@ -15,6 +15,7 @@ const VectorModalRightBodyOneLikeBtn = () => {
   const { loggedInAdmin } = useLoggedInAdmin();
   const router = useRouter();
   async function handleCheckLikeStatus() {
+    if (!selectedVector) return;
     if (!loggedInUser && !loggedInAdmin) {
       setLike(false);
       return;
@@ -46,6 +47,7 @@ const VectorModalRightBodyOneLikeBtn = () => {
   }
 
   async function handleClickLikeStatus() {
+    if (!selectedVector) return;
     if (!loggedInUser && !loggedInAdmin) {
       router.push("/pages/login");
     } else if (loggedInUser && !loggedInAdmin) {

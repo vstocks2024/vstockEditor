@@ -27,7 +27,6 @@ const MonthlyYearlyBtn = () => {
 
         setData(data || []);
       } catch (error) {
-        console.log(error);
         toast.error("Failed to fetch plans", {
           position: "top-right",
           autoClose: 4000,

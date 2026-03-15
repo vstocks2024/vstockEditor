@@ -9,7 +9,6 @@ export default async function VideoEditByIdPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  console.log(id);
   return (
     <DefaultLayout>
       <main className="mx-auto w-full ">

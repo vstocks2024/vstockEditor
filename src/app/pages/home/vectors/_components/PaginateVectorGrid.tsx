@@ -18,7 +18,7 @@ const PaginateVectorGrid = () => {
 
   async function handlePageChange(page: number) {
     sp.set("page", page.toString());
-    setSelectedVector({});
+    setSelectedVector(null);
     router.push(`${pathname}?${sp.toString()}`, { scroll: false });
   }
 

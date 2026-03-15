@@ -40,12 +40,12 @@ const VectorModalRightBodyOneJPEGDownloadBtn = () => {
         const supabase = createClient();
         const { data, error } = await supabase.storage
           .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME!}`)
-          .download(selectedVector?.jpeg_path);
+          .download(selectedVector?.jpeg_path ?? "");
         if (error) throw new Error(error.message);
         else {
           const link = document.createElement("a");
           link.href = URL.createObjectURL(data);
-          link.download = `${selectedVector?.jpeg_path.split("/")[2]}`;
+          link.download = `${selectedVector?.jpeg_path?.split("/")[2]}`;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);

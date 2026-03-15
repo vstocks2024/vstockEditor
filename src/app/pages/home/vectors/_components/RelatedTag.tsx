@@ -10,6 +10,7 @@ const RelatedTag = () => {
   async function getRelatedTags() {
     try{
     const supabase = createClient();
+    if (!selectedVector) return;
     const { data: tagsData, error: tagsError } = await supabase
       .from("vector_tags_view")
       .select("*")
@@ -18,7 +19,6 @@ const RelatedTag = () => {
     setTags(tagsData);
   }
   catch(error){
-    console.log(error);
     throw error;
   }
   }

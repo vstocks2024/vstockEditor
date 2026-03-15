@@ -7,16 +7,14 @@ import React, { memo, useEffect,useState } from 'react';
 const VectorModalRightBodyOneLikes=()=>{
   
   const {selectedVector} =  useVectorModal();
-  const [likes,setLikes] = useState(selectedVector.likes);
-  console.log(selectedVector.vector_id);
-  console.log(selectedVector.likes);
+  const [likes,setLikes] = useState(selectedVector?.likes ?? 0);
   useEffect(()=>{
-    setLikes(selectedVector.likes);
+    if (!selectedVector) return;
+    setLikes(selectedVector.likes ?? 0);
     const channels = supabase.channel('custom-update-channel').on(
     'postgres_changes',
     { event:"UPDATE", schema: 'public', table: 'vector_details' ,filter: `vector_id=eq.${selectedVector.vector_id}` },
     (payload) => {
-      console.log('Change received!', payload)
       setLikes(payload.new.likes);
     }
   ).subscribe();

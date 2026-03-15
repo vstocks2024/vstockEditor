@@ -7,7 +7,6 @@ import React, { memo } from "react";
 const VectorOrientationField = () => {
 
 
-  const handleOrientationChange = async (e: React.ChangeEvent<HTMLInputElement>) =>{console.log(e.target.value);};
 
   return (
     <div>

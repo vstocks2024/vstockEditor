@@ -34,7 +34,6 @@ const VectorsTable = () => {
       .eq("vector_id", id);
     if (error) throw new Error(error.message);
     router.refresh();
-    console.log("Vector Delete Successfully");
   }
 
   return (

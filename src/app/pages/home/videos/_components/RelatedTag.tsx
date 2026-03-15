@@ -18,7 +18,6 @@ const RelatedTag = () => {
     setTags(tagsData);
   }
   catch(error){
-    console.log(error);
     throw error;
   }
   }

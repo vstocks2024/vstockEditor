@@ -1,31 +1,10 @@
 "use client";
-import React, { createContext, useContext, useState } from "react";
-type VideoFilterContextType = {
-  openVideoFilter: boolean;
-  setOpenVideoFilter: React.Dispatch<React.SetStateAction<boolean>>;
-};
+import { useVideoStore } from "@/store/videoStore";
 
-const VideoFilterContext = createContext<VideoFilterContextType | undefined>(
-  undefined
-);
-
-export const VideoFilterContextProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const [openVideoFilter, setOpenVideoFilter] = useState<boolean>(false);
-  return (
-    <VideoFilterContext.Provider
-      value={{ openVideoFilter, setOpenVideoFilter }}
-    >
-      {children}
-    </VideoFilterContext.Provider>
-  );
-};
+export const VideoFilterContextProvider = ({ children }: { children: React.ReactNode }) => children;
 
 export default function useVideoFilter() {
-  const context = useContext(VideoFilterContext);
-  if (context === undefined) throw new Error("Context Not Defined");
-  return context;
+  const openVideoFilter = useVideoStore((s) => s.openVideoFilter);
+  const setOpenVideoFilter = useVideoStore((s) => s.setOpenVideoFilter);
+  return { openVideoFilter, setOpenVideoFilter };
 }

@@ -1,38 +1,10 @@
 "use client";
-import { jwtDecode } from "jwt-decode";
-import {createContext,useContext,useState,useEffect} from "react";
-import supabase from "@/utils/supabase/supabaseBrowserClient";
+import { useAuthStore } from "@/store/authStore";
 
-
-const LoggedInAdminContext = createContext();
-export const LoggedInAdminContextProvider = ({ children }) => {
-  const [loggedInAdmin, setLoggedInAdmin] = useState(null);
-  async function getLoggedInAdmin() {
-    const { data: { user } } = await supabase.auth.getUser();
-     const {data:{session}}=await supabase.auth.getSession();
-    if (user && session)  {
-      const decodedToken = jwtDecode(session?.access_token);
-      // console.log("Decoded Token",decodedToken);
-      if (decodedToken.user_role === "admin") {
-        setLoggedInAdmin(user);
-      } else {
-        setLoggedInAdmin(null);
-      }
-    } else {
-      setLoggedInAdmin(null);
-    }
-  }
-  useEffect(() => {
-    getLoggedInAdmin();
-  },[]);
-
-  return (
-    <LoggedInAdminContext.Provider value={{ loggedInAdmin, setLoggedInAdmin }}>
-      {children}
-    </LoggedInAdminContext.Provider>
-  );
-};
+export const LoggedInAdminContextProvider = ({ children }) => children;
 
 export default function useLoggedInAdmin() {
-  return useContext(LoggedInAdminContext);
+  const user = useAuthStore((s) => s.user);
+  const isAdmin = useAuthStore((s) => s.isAdmin);
+  return { loggedInAdmin: isAdmin ? user : null, setLoggedInAdmin: () => {} };
 }

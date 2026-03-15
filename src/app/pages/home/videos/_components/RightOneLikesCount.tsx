@@ -8,15 +8,12 @@ const RightOneLikesCount=()=>{
   
   const {selectedVideo} = useVideoModal();
   const [likes,setLikes] = useState(selectedVideo.likes);
-  console.log(selectedVideo.video_id);
-  console.log(selectedVideo.likes);
   useEffect(()=>{
     setLikes(selectedVideo.likes);
     const channels = supabase.channel('custom-update-channel').on(
     'postgres_changes',
     { event:"UPDATE", schema: 'public', table: 'video_details' ,filter: `video_id=eq.${selectedVideo.video_id}` },
     (payload) => {
-      console.log('Change received!', payload)
       setLikes(payload.new.likes);
     }
   ).subscribe();

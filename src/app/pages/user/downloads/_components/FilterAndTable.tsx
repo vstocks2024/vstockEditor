@@ -1,32 +1,33 @@
 "use client";
 import React, { memo } from "react";
+import { useSearchParams } from "next/navigation";
 import Filter from "./Filter";
 import DownloadedTable from "./DownloadedTable";
-import VectorsPagination from "./VectorsPagination";
-import { useSearchParams } from "next/navigation";
 import DownloadedVideosTable from "./DownloadedVideosTable";
+import VectorsPagination from "./VectorsPagination";
 import VideosPagination from "./VideosPagination";
+import useDownloadDataFetcher from "@/hooks/useDownloadDataFetcher";
 
 const FilterAndTable = () => {
+  useDownloadDataFetcher();
   const searchParams = useSearchParams();
-  const sp = new URLSearchParams(searchParams);
+  const type = searchParams.get("type");
+
   return (
     <div>
-      <div className="block xl:flex xl:flex-row mx-[10px] sm:mx-[50px] md:mx-[80px] lg:mx-[120px] my-6  xl:items-start xl:justify-start">
+      <div className="block xl:flex xl:flex-row mx-[10px] sm:mx-[50px] md:mx-[80px] lg:mx-[120px] my-6 xl:items-start xl:justify-start">
         <Filter />
-        {sp.get("type") === "vectors" ? (
+        {type === "vectors" ? (
           <DownloadedTable />
-        ) : sp.get("type") === "videos" ? (
+        ) : type === "videos" ? (
           <DownloadedVideosTable />
-        ) : (
-          <></>
-        )}
+        ) : null}
       </div>
- {sp.get("type")==="vectors" ?   <VectorsPagination />: sp.get("type") === "videos" ? (
-          <VideosPagination/>
-        ) : (
-          <></>
-        )}
+      {type === "vectors" ? (
+        <VectorsPagination />
+      ) : type === "videos" ? (
+        <VideosPagination />
+      ) : null}
     </div>
   );
 };

@@ -15,13 +15,10 @@ const VectorsTableLikesField=(props:VectorsTableLikesFieldType)=>{
    
  useEffect(()=>{
         // setVal(props.likes);
-        console.log(supabase);
-        console.log("Vectors Like Field",props.likes);
         const channels = supabase.channel('custom-update-channel').on(
         'postgres_changes',
         { event:"UPDATE", schema: 'public', table: 'vector_details' ,filter: `vector_id=eq.${props.vectorId}` },
         (payload) => {
-          console.log('Change received!', payload)
           setVal(payload.new.likes);
         }
       ).subscribe();

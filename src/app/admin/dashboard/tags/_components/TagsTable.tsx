@@ -31,7 +31,6 @@ const TagsTable = () => {
       .eq("id", `${id}`);
     if (error) throw new Error(error.message);
     router.refresh();
-    console.log("Tags Delete Successfully");
   }
 
   return (

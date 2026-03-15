@@ -35,7 +35,6 @@ const DualPricing = () => {
         setMonthly((mRes.data && mRes.data[0]) || null);
         setYearly((yRes.data && yRes.data[0]) || null);
       } catch (error) {
-        console.log(error);
         toast.error("Failed to fetch plans", {
           position: "top-right",
           autoClose: 4000,

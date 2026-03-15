@@ -20,7 +20,6 @@ import SubscriptionPlanDeleteBtn from "./SubscriptionPlanDeleteBtn";
 const PlanTable = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const {subscriptionPlans} = useSubscriptionPlanContext();
-  console.log("subscriptionPlans", subscriptionPlans);
   return (
     <div className="overflow-x-overflow">
      <div className="flex flex-row items-center  justify-end mb-2"> <CreatePlanBtn /></div>

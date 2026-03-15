@@ -54,7 +54,6 @@ const VectorShareDialogBox = ({ children }: { children: React.ReactNode }) => {
   const { loggedInAdmin } = useLoggedInAdmin();
   const [signedUrl, setSignedUrl] = useState<string>("");
   async function handleGetSignedUrl() {
-    console.log(selectedVector.jpeg_path);
     try{
     const { data, error } = await supabase.storage
       .from(`${process.env.NEXT_PUBLIC_SUPABASE_BUCKET_NAME}`)
@@ -63,7 +62,6 @@ const VectorShareDialogBox = ({ children }: { children: React.ReactNode }) => {
     setSignedUrl(data.signedUrl);
   }
   catch(error){
-    console.log(error);
     throw error;
   }
   }

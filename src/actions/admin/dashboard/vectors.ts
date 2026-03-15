@@ -90,7 +90,6 @@ export async function handleVectorFormSubmit(
         message: error.message,
       };
     } else {
-      console.log(data.success, data.vector_id);
       if (
         vectorjpegfile !== undefined &&
         vectorsvgfile !== undefined &&
@@ -128,8 +127,6 @@ export async function handleVectorFormSubmit(
 
         try {
           const results = await Promise.all(uploadPromises);
-          console.log("Files uploaded successfully:", results);
-          console.log(`${data.vector_id}`);
 
           const { data: insertedThreeFiles, error: insertedThreeFilesError } =
             await supabase.rpc("insert_vector_three_files", {
@@ -252,7 +249,6 @@ export async function handleChangeVectorJPEGFile(
           .select();
       if (insertedJPEGDataError) throw new Error(insertedJPEGDataError.message);
       else {
-        console.log(insertedJPEGData);
         revalidatePath("/admin/dashboard/vectors");
         redirect(`/admin/dashboard/vectors/edit/${vectorId}`)
       }
@@ -300,7 +296,6 @@ export async function handleChangeVectorSVGFile(
           .select();
       if (insertedSVGDataError) throw new Error(insertedSVGDataError.message);
       else {
-        console.log(insertedSVGData);
         revalidatePath("/admin/dashboard/vectors");
         redirect(`/admin/dashboard/vectors/edit/${vectorId}`)
       }
@@ -347,7 +342,6 @@ export async function handleChangeVectorAIFile(
           .select();
       if (insertedAIDataError) throw new Error(insertedAIDataError.message);
       else {
-        console.log(insertedAIData);
         revalidatePath("/admin/dashboard/vectors");
         redirect(`/admin/dashboard/vectors/edit/${vectorId}`)
       }

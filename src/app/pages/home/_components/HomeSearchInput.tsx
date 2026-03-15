@@ -11,7 +11,7 @@ import { PiMagnifyingGlass } from "react-icons/pi";
 
 const HomeSearchInput = () => {
   const supabase = createClient();
-  const [items, setItems] = useState<unknown[]>([]);
+  const [items, setItems] = useState<{ vector_id: string; name: string }[]>([]);
   const [isSearching, setIsSearching] = useState(false);
 
   const handleSearch = useDebouncedCallback(async (event) => {

@@ -1,31 +1,10 @@
 "use client";
-import React, { createContext, useContext, useState } from "react";
-type VideoSortByContextType = {
-  openVideoSortBy: boolean;
-  setOpenVideoSortBy: React.Dispatch<React.SetStateAction<boolean>>;
-};
+import { useVideoStore } from "@/store/videoStore";
 
-const VideoSortByContext = createContext<VideoSortByContextType | undefined>(
-  undefined
-);
-
-export const VideoSortByContextProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const [openVideoSortBy, setOpenVideoSortBy] = useState<boolean>(false);
-  return (
-    <VideoSortByContext.Provider
-      value={{ openVideoSortBy, setOpenVideoSortBy }}
-    >
-      {children}
-    </VideoSortByContext.Provider>
-  );
-};
+export const VideoSortByContextProvider = ({ children }: { children: React.ReactNode }) => children;
 
 export default function useVideoSortBy() {
-  const context = useContext(VideoSortByContext);
-  if (context === undefined) throw new Error("Context Not Defined");
-  return context;
+  const openVideoSortBy = useVideoStore((s) => s.openVideoSortBy);
+  const setOpenVideoSortBy = useVideoStore((s) => s.setOpenVideoSortBy);
+  return { openVideoSortBy, setOpenVideoSortBy };
 }

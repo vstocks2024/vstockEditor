@@ -24,7 +24,7 @@ const SimilarVectorCard = ({ props }: { props: SimilarVectorCardPropsType }) => 
   const badgeClass = license === "premium" ? "bg-amber-600 text-white" : "bg-emerald-600 text-white";
 
   function handleClickSimilarVector() {
-    setSelectedVector(result)
+    setSelectedVector(result ?? null)
   }
 
   return (

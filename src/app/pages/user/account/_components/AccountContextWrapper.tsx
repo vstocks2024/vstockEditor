@@ -1,18 +1,6 @@
-import { LoggedInAdminContextProvider } from '@/context/useLoggedInAdmin';
-import { LoggedInUserContextProvider } from '@/context/useLoggedInUser';
-import React, { memo } from 'react'
-import Account from './Account';
+import React, { memo } from "react";
+import Account from "./Account";
 
-const AccountContextWrapper=()=>{
-  
-      return (
-        <LoggedInAdminContextProvider>
-          <LoggedInUserContextProvider>
-            <Account/>
-          </LoggedInUserContextProvider>
-        </LoggedInAdminContextProvider>
-      );
-  
-}
+const AccountContextWrapper = () => <Account />;
 
-export default  memo(AccountContextWrapper);
+export default memo(AccountContextWrapper);

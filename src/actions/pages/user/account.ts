@@ -35,7 +35,6 @@ export async function handleUserAccountDeletion(
       }
     }
   } catch (error) {
-    console.log(error);
     throw error;
   }
   revalidateTag(userId);

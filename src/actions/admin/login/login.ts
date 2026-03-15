@@ -10,7 +10,6 @@ export async function handleAdminLoginFormSubmit(formData: FormData) {
     const supabase = await createClient();
     const email=formData.get("adminEmail")  as string;
     const adminEmail=email.split("@")[0].concat("+supaadmin","@",email.split("@")[1]);
-    console.log(adminEmail);
     const data = {
       email: adminEmail,
       password: formData.get("adminPass") as string,
@@ -20,7 +19,6 @@ export async function handleAdminLoginFormSubmit(formData: FormData) {
   } 
   
   catch (error) {
-    console.log(error);
   }
   revalidatePath("/", "layout");
   permanentRedirect("/admin/dashboard/users");
@@ -40,7 +38,6 @@ export async function handleAdminSignout() {
         });
   }
 } catch (error) {
-    console.log(error);
     throw error;
   }
   revalidatePath("/", "layout");

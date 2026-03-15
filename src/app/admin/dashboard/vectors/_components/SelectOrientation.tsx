@@ -28,7 +28,6 @@ const SelectOrientation = () => {
   //   </div>
   // );
   const handleOrientationChange = async (e: React.ChangeEvent<HTMLInputElement>) =>{
-    console.log(e.target.value);
   };
   return (
     <div>

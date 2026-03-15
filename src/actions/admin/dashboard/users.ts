@@ -36,7 +36,6 @@ else{
   }
    
  } catch (error) {
-   console.log(error);
    throw error;
  }
  revalidateTag(userId);

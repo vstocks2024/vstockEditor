@@ -1,13 +1,6 @@
-import { TemplateMenuContextProvider } from '../../../../context/useTemplateMenu'
-import React from 'react'
-import TemplatesList from './TemplatesList'
+import React from "react";
+import TemplatesList from "./TemplatesList";
 
-const TemplatesListWrapper=()=> {
-  return (
-    <TemplateMenuContextProvider>
-        <TemplatesList/>
-    </TemplateMenuContextProvider>
-  )
-}
+const TemplatesListWrapper = () => <TemplatesList />;
 
-export default TemplatesListWrapper
+export default TemplatesListWrapper;

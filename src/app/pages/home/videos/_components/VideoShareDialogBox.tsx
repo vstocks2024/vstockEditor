@@ -62,13 +62,11 @@ const VideoShareDialogBox = ({ children }: { children: React.ReactNode }) => {
     setSignedUrl(data.signedUrl);
     }
     catch(error){
-      console.log(error);
       throw error;
     }
   }
   async function handleClickShare() {
     try {
-      console.log(selectedVideo.video_id);
       if (loggedInUser && !loggedInAdmin) {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { data, error } = await supabase

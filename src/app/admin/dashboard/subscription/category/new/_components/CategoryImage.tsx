@@ -8,8 +8,6 @@ const CategoryImage=()=>{
        const [message,setMessage]=useState("");
         function handleFileInput(e:React.ChangeEvent<HTMLInputElement>){
          const file=e.target.files?.[0];
-         console.log(file?.name);
-         console.log(file?.type);
          if((file?.type==="image/png" && file?.name.endsWith(".png")) || (file?.type==="image/jpeg" && file?.name.endsWith(".jpg")) || (file?.type==="image/jpeg" && file?.name.endsWith(".jpeg"))){
          // eslint-disable-next-line @typescript-eslint/no-unused-expressions
          if(file?.size ===undefined)  {
