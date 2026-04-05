@@ -1,5 +1,5 @@
 import { permanentRedirect } from "next/navigation";
 
 export default function EditorPage() {
-    permanentRedirect("/pages/home");
+  permanentRedirect("/pages/editor/new");
 }

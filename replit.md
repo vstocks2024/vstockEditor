@@ -30,6 +30,25 @@ A Next.js stock media platform with Supabase auth, Razorpay payments, and Flowbi
 - Auth callback URL (`NEXT_PUBLIC_REDIRECT_DOMAIN_CALLBACK`) is set to the Replit dev domain
 - `allowedDevOrigins` configured in `next.config.ts` to allow Replit's proxied preview iframe
 
+## Canvas Editor
+
+The Fabric.js canvas editor is fully implemented and accessible at `/pages/editor/new` and `/pages/editor/[id]`.
+
+### Key files
+- `src/hooks/useFabricEditor.ts` — Core Fabric.js editor hook (undo/redo, shapes, text, image, drawing, alignment, grouping, layers, zoom, export, grid/snap, keyboard shortcuts)
+- `src/app/pages/editor/_components/EditorApp.tsx` — Main editor layout component
+- `src/app/pages/editor/_components/EditorCanvas.tsx` — Canvas mount (callback ref pattern for cross-component ref sharing)
+- `src/app/pages/editor/_components/EditorToolbar.tsx` — Top toolbar
+- `src/app/pages/editor/_components/LeftPanel.tsx` — Shapes/text/image/draw/bg tabs
+- `src/app/pages/editor/_components/PropertiesPanel.tsx` — Object properties right panel
+- `src/app/pages/editor/_components/LayersPanel.tsx` — Layer management panel
+- `src/app/pages/editor/_components/EditorStatusBar.tsx` — Bottom status bar
+
+### Canvas fix notes
+- Used callback ref in EditorCanvas to forward the `canvasRef` from the hook to the canvas element across component boundaries
+- The canvas wrapper uses `width: max-content` + `minWidth: 100%` with inner `margin: auto` to properly center large canvases in the scroll area (avoids the flexbox overflow clipping bug)
+- Added `background: white` CSS on the canvas element itself so it's visible before Fabric.js initializes
+
 ## Environment Variables
 
 All set via Replit's environment variable system (shared environment):
