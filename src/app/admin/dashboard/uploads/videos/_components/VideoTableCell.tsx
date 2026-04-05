@@ -36,18 +36,18 @@ const VideoTableCell = ({videoPath}:{videoPath:string}) => {
     } finally {
     }
   }
-useEffect(()=>{
-  const currentVideoRef = videoRef.current;
-  if(!currentVideoRef) return; 
-  currentVideoRef.addEventListener("mouseenter", handleVideoPlay);
-  currentVideoRef.addEventListener("mouseleave", handleVideoPause);
-  currentVideoRef.addEventListener("click", handleVideoDownload);
-  return ()=>{
-    currentVideoRef.removeEventListener("mouseenter", handleVideoPlay);
-    currentVideoRef.removeEventListener("mouseleave", handleVideoPause);
-    currentVideoRef.removeEventListener("click", handleVideoDownload);
-  } 
-},[])
+  useEffect(()=>{
+    const currentVideoRef = videoRef.current;
+    if(!currentVideoRef) return; 
+    currentVideoRef.addEventListener("mouseenter", handleVideoPlay);
+    currentVideoRef.addEventListener("mouseleave", handleVideoPause);
+    currentVideoRef.addEventListener("click", handleVideoDownload);
+    return ()=>{
+      currentVideoRef.removeEventListener("mouseenter", handleVideoPlay);
+      currentVideoRef.removeEventListener("mouseleave", handleVideoPause);
+      currentVideoRef.removeEventListener("click", handleVideoDownload);
+    } 
+  },[])
 
   return (
     <TableCell className="w-[300px] text-center bg-[#FAf9FB]">

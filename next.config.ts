@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
 
-  allowedDevOrigins: ["*.replit.dev", "*.worf.replit.dev"],
+  allowedDevOrigins: ["*.replit.dev", "*.worf.replit.dev", "*.picard.replit.dev"],
 };
 
 export default withFlowbiteReact(nextConfig);
