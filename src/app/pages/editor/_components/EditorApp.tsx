@@ -10,7 +10,7 @@ import EditorCanvas from "./EditorCanvas";
 
 export default function EditorApp() {
   const editor = useFabricEditor();
-  const { canvasRef, activeTool, zoom, canvasSize, addImage } = editor;
+  const { wrapperRef, activeTool, zoom, canvasSize, addImage } = editor;
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -40,7 +40,7 @@ export default function EditorApp() {
 
         {/* Canvas */}
         <EditorCanvas
-          canvasRef={canvasRef}
+          wrapperRef={wrapperRef}
           activeTool={activeTool}
           zoom={zoom}
           canvasSize={canvasSize}

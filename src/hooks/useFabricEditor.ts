@@ -86,7 +86,7 @@ const FONTS = [
 ];
 
 export function useFabricEditor() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const fabricRef = useRef<fabric.Canvas | null>(null);
   const undoStack = useRef<string[]>([]);
   const redoStack = useRef<string[]>([]);
@@ -771,8 +771,11 @@ export function useFabricEditor() {
   }, [refreshLayers]);
 
   useEffect(() => {
-    const canvasEl = canvasRef.current;
-    if (!canvasEl || fabricRef.current) return;
+    const wrapper = wrapperRef.current;
+    if (!wrapper || fabricRef.current) return;
+
+    const canvasEl = document.createElement("canvas");
+    wrapper.appendChild(canvasEl);
 
     const canvas = new fabric.Canvas(canvasEl, {
       width: canvasSize.width,
@@ -868,6 +871,7 @@ export function useFabricEditor() {
 
     return () => {
       canvas.dispose();
+      if (canvasEl.parentNode) canvasEl.parentNode.removeChild(canvasEl);
       fabricRef.current = null;
     };
   }, []);
@@ -903,7 +907,7 @@ export function useFabricEditor() {
   }, [undo, redo, copyObject, pasteObject, selectAll, deleteSelected, setActiveTool]);
 
   return {
-    canvasRef,
+    wrapperRef,
     fabricRef,
     activeTool,
     setActiveTool,

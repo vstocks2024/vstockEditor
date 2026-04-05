@@ -2,14 +2,14 @@
 import { ActiveTool } from "@/hooks/useFabricEditor";
 
 interface EditorCanvasProps {
-  canvasRef: React.RefObject<HTMLCanvasElement | null>;
+  wrapperRef: React.RefObject<HTMLDivElement | null>;
   activeTool: ActiveTool;
   zoom: number;
   canvasSize: { width: number; height: number };
   onDrop?: (e: React.DragEvent) => void;
 }
 
-export default function EditorCanvas({ canvasRef, activeTool, canvasSize, onDrop }: EditorCanvasProps) {
+export default function EditorCanvas({ wrapperRef, activeTool, canvasSize, onDrop }: EditorCanvasProps) {
   const getCursor = () => {
     switch (activeTool) {
       case "pan": return "grab";
@@ -45,24 +45,16 @@ export default function EditorCanvas({ canvasRef, activeTool, canvasSize, onDrop
       >
         <div style={{ margin: "auto" }}>
           <div
+            ref={wrapperRef}
             style={{
               boxShadow: "0 25px 50px -12px rgba(0,0,0,0.8)",
               lineHeight: 0,
               position: "relative",
+              width: `${canvasSize.width}px`,
+              height: `${canvasSize.height}px`,
+              background: "white",
             }}
-          >
-            <canvas
-              ref={(el) => {
-                if (el && canvasRef && "current" in canvasRef) {
-                  (canvasRef as React.MutableRefObject<HTMLCanvasElement | null>).current = el;
-                }
-              }}
-              id="fabric-canvas"
-              width={canvasSize.width}
-              height={canvasSize.height}
-              style={{ display: "block", background: "white" }}
-            />
-          </div>
+          />
         </div>
       </div>
     </div>
